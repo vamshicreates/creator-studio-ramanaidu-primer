@@ -67,6 +67,14 @@
     });
   });
 
+  /* Film block */
+  d.querySelectorAll('[data-video]').forEach(function(w){
+    var v=w.querySelector('video'),btn=w.querySelector('.play');
+    v.controls=false;
+    btn.addEventListener('click',function(){w.classList.add('playing');v.controls=true;v.play();});
+    v.addEventListener('ended',function(){w.classList.remove('playing');v.controls=false;});
+  });
+
   /* Tabs (creators) */
   d.querySelectorAll('[data-tabs]').forEach(function(t){
     var btns=t.querySelectorAll('button'),grid=d.getElementById(t.dataset.tabs);

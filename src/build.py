@@ -115,7 +115,7 @@ def page(path, title, desc, body, og='campus-front'):
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/federo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=4">
+<link rel="stylesheet" href="/assets/css/style.css?v=5">
 </head>
 <body>
 <a class="sr" href="#main">Skip to content</a>
@@ -124,7 +124,7 @@ def page(path, title, desc, body, og='campus-front'):
 {body}
 </main>
 {footer()}
-<script src="/assets/js/main.js?v=4" defer></script>
+<script src="/assets/js/main.js?v=5" defer></script>
 </body>
 </html>
 '''
@@ -317,7 +317,9 @@ def s_why(sid='why'):
     li = ''.join(f'<li class="rv"><span class="num">0{i+1}</span><h3 class="d4">{t}</h3><p>{p}</p></li>' for i, (t, p) in enumerate(REASONS))
     return f'''<section class="sec pad-b" id="{sid}" aria-labelledby="wc-h">
   <div class="railed pad-t">{head('Why create', 'Why You Should Become A Content Creator.', side='<p class="lead">Creators are the new superstars.</p>', c='var(--blue)')}</div>
-  <div class="wrap" style="margin-bottom:clamp(28px,3vw,50px)"><div class="video rv" role="img" aria-label="Why create video, dropping soon"><span class="play"></span><span class="lbl">Watch · Why create — video dropping soon</span></div></div>
+  <div class="wrap" style="margin-bottom:clamp(28px,3vw,50px)"><div class="video has-video rv" data-video>
+    <video src="/assets/video/creator-school.mp4" poster="/assets/video/creator-school-poster.webp" preload="none" playsinline controls aria-label="Why become a content creator: Creator School film"></video>
+    <button class="play" aria-label="Play the Creator School film"></button><span class="lbl">Watch · Why create · 0:51</span></div></div>
   <ol class="reasons">{li}</ol>
 </section>'''
 
@@ -506,8 +508,8 @@ def build():
     pages = {
         'index.html': page('/', 'Creator School at Ramanaidu Studios, Hyderabad',
             'Creators’ Studio by Ramanaidu: a 12-week creator program inside Ramanaidu Studios, Hyderabad. Cohort 01 begins 4 Dec 2026.',
-            '\n'.join([s_hero(), s_mentors(), s_masterclasses(), s_why_exists(), s_legacy(), s_welcome(), s_lot(), s_advantages(),
-                       s_why(), s_join(), s_orange(), s_admissions(), s_apply(), s_faq(), s_explore(), FINAL()])),
+            '\n'.join([s_hero(), s_why_exists(), s_legacy(), s_why(), s_mentors(), s_masterclasses(), s_welcome(), s_lot(), s_advantages(),
+                       s_join(), s_orange(), s_admissions(), s_apply(), s_faq(), s_explore(), FINAL()])),
         'why-us.html': page('/why-us', 'Why Ramanaidu Studios | Creator School',
             'Why Ramanaidu Studios started Creator School: 60 years in films, then a film school, now a creator school.',
             '\n'.join([phero('Why Ramanaidu Studios', 'Why Ramanaidu Studios.', 'Sixty years of films, a film school on a working lot, and now a school for content creators.', 'suresh', 'D. Suresh Babu', pos='50% 20%'),

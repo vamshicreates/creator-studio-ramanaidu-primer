@@ -250,6 +250,18 @@ main{display:block}
 .video .play::after{content:"";border-left:18px solid var(--ink);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
 .video .lbl{position:absolute;left:clamp(12px,1.2vw,18px);bottom:clamp(12px,1.2vw,18px);background:var(--paper);border:var(--line);padding:5px 12px;font-size:clamp(12px,.9vw,14px)}
 
+/* Real video in the block */
+.video.has-video{background:#000}
+.video.has-video::before{z-index:1;pointer-events:none;opacity:0;transition:opacity .3s}
+.video video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.video.has-video{place-items:end start}
+.video.has-video .play{position:absolute;left:clamp(14px,1.6vw,28px);bottom:clamp(14px,1.6vw,28px);z-index:2;cursor:pointer;transition:transform .3s var(--ease)}
+.video.has-video .lbl{left:calc(clamp(14px,1.6vw,28px) + clamp(64px,6vw,96px) + 14px);bottom:calc(clamp(14px,1.6vw,28px) + clamp(18px,1.9vw,30px))}
+.video.has-video .play:hover{transform:scale(1.06)}
+.video.has-video .lbl{z-index:2}
+.video.playing .play,.video.playing .lbl{display:none}
+.video:not(.playing) video{pointer-events:none}
+
 /* Profiles */
 .profiles{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.3vw,20px);margin:0 var(--m)}
 .profile{border:var(--line);display:flex;flex-direction:column}
