@@ -1,0 +1,545 @@
+"""Static page generator for Creators' Studio by Ramanaidu (Primer-style redesign).
+
+Run:  python3 src/build.py      (writes the .html pages into the repo root)
+No build step on Vercel: the generated HTML is committed.
+"""
+import json, os, html as H
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DIMS = json.load(open(os.path.join(ROOT, 'src', 'dims.json')))
+SITE = 'https://creator-studio-ramanaidu-primer.vercel.app'
+
+def e(s): return H.escape(s, quote=True)
+
+def img(name, alt, sizes='(max-width: 820px) 100vw, 50vw', eager=False, pos=None):
+    w, h = DIMS[name]
+    srcset = ', '.join(f'/assets/img/{name}-{x}.webp {x}w' for x in (640, 1280, 1920))
+    style = f' style="object-position:{pos}"' if pos else ''
+    load = 'fetchpriority="high" loading="eager"' if eager else 'loading="lazy"'
+    return (f'<img src="/assets/img/{name}-1280.webp" srcset="{srcset}" sizes="{sizes}" '
+            f'width="{w}" height="{h}" alt="{e(alt)}" {load} decoding="async"{style}>')
+
+def cover(name, alt, cls='', **kw):
+    return f'<div class="cover img-rv {cls}">{img(name, alt, **kw)}</div>'
+
+def graph(cells, cls=''):
+    # cells: list of (col,row,colour)
+    sq = ''.join(f'<i class="c-{c}" style="left:calc(var(--cell)*{x});top:calc(var(--cell)*{y})"></i>' for x, y, c in cells)
+    return f'<div class="graph {cls}" aria-hidden="true">{sq}</div>'
+
+DIAG = '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="0" x2="100" y2="100" stroke="#000" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>'
+DIAG2 = '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="100" y1="0" x2="0" y2="100" stroke="#000" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>'
+
+APPLY = '/admissions#apply'
+
+# ---------------------------------------------------------------- chrome
+MENU = [
+    ('Why Creator School', 'var(--yellow)', [('/why-us', 'Why Ramanaidu Studios'), ('/why-create', 'Why become a creator')]),
+    ('The Program', 'var(--blue)', [('/syllabus', 'Syllabus · 6 modules'), ('/syllabus#curriculum', 'The 12-week sprint'), ('/creators', 'Creators who made it big')]),
+    ('Mentors & The Lot', 'var(--orange)', [('/mentors', 'Mentors & masterclasses'), ('/mentors#lot', 'Shoot on the real lot')]),
+    ('Admissions', 'var(--green)', [('/admissions', 'Who it is for & key dates'), ('/admissions#apply', 'Apply & tuition'), ('/faqs', 'FAQs')]),
+]
+
+def nav():
+    groups = ''.join(
+        f'<div><details><summary>{t}<span class="pl" aria-hidden="true"></span></summary><ul style="--c:{c}">'
+        + ''.join(f'<li><a href="{h}">{l}</a></li>' for h, l in links) + '</ul></details></div>'
+        for t, c, links in MENU)
+    return f'''<header class="nav">
+  <div class="navbox">
+    <a class="brand" href="/" aria-label="Creators' Studio by Ramanaidu, home"><img src="/assets/logo-nav.svg" alt="Creators' Studio by Ramanaidu" width="3047" height="905"></a>
+    <div class="blocks" aria-hidden="true"><i></i><i class="y"></i><i></i><i class="o"></i><i class="b"></i><i class="b"></i></div>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span></button>
+    <div class="menu" id="menu" aria-hidden="true">
+      <nav aria-label="Site">{groups}<div><a class="solo" href="/">Home</a></div></nav>
+      <div class="mbtns"><a class="btn fill" href="{APPLY}">Apply for Cohort 01</a><a class="btn" href="/syllabus">See the syllabus</a></div>
+    </div>
+  </div>
+  <div class="nav-cta"><a class="tl" href="/syllabus">Syllabus</a><a class="tl" href="/mentors">Mentors</a><a class="btn" href="{APPLY}">Apply now</a></div>
+</header>
+<div class="scrim" id="scrim"></div>'''
+
+def cta_band(title, sub, extra=''):
+    return f'''<section class="sec" aria-label="Apply">
+  <div class="cta-band">
+    <div class="stripe"></div>
+    <div class="diag">{DIAG2}</div>
+    <div class="mid">
+      <h2 class="d3 rv">{title}</h2>
+      <p class="rv d1s">{sub}</p>
+      <div class="btns rv d2s" style="justify-content:center"><a class="btn fill" href="{APPLY}">Apply for Cohort 01</a>{extra}</div>
+    </div>
+    {graph([(1,3,'y'),(2,3,'y'),(1,7,'o'),(4,6,'b')])}
+  </div>
+  <div class="cta-foot"><div></div><div></div><div></div></div>
+</section>'''
+
+def footer():
+    return f'''<footer class="foot">
+  <div class="l">
+    <a class="logo" href="/" aria-label="Home"><img src="/assets/logo-ink.svg" alt="Creators' Studio by Ramanaidu. Built and operated by Melbourne MAMA Creative Space" width="3047" height="1090" loading="lazy"></a>
+    <div class="cols">
+      <div><h4>Explore</h4>
+        <a href="/why-us">Why Ramanaidu Studios</a><a href="/why-create">Why create</a><a href="/syllabus">Syllabus</a><a href="/syllabus#curriculum">Curriculum</a><a href="/creators">Creators</a></div>
+      <div><h4>&nbsp;</h4>
+        <a href="/mentors">Mentors</a><a href="/mentors#lot">The Lot</a><a href="/admissions">Admissions</a><a href="/faqs">FAQs</a><a href="{APPLY}">Apply</a></div>
+    </div>
+    <div class="small">
+      <p><b style="font-weight:500">Creators’ Studio by Ramanaidu</b><br>Ramanaidu Studios, Jubilee Hills, Hyderabad (Est. 1964)</p>
+      <p style="margin-top:10px">Built &amp; operated by <b style="font-weight:500">Melbourne MAMA Creative Space</b></p>
+    </div>
+    <div class="base"><span>© 2026 Creators’ Studio by Ramanaidu. All Rights Reserved.</span><span>Cohort 01 · Applications open 1 Nov 2026</span></div>
+  </div>
+  <div class="r">{cover('podcast', 'A two-person podcast recording in a studio', sizes='(max-width: 820px) 100vw, 58vw')}</div>
+</footer>'''
+
+FONTS = 'https://fonts.googleapis.com/css2?family=Federo&family=Inter+Tight:wght@400;500;600&display=swap'
+
+def page(path, title, desc, body, og='campus-front'):
+    url = SITE + ('' if path == '/' else path)
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(desc)}">
+<link rel="canonical" href="{url}">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(desc)}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE}/assets/img/{og}-1280.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/federo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css?v=4">
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+{nav()}
+<main id="main">
+{body}
+</main>
+{footer()}
+<script src="/assets/js/main.js?v=4" defer></script>
+</body>
+</html>
+'''
+
+def phero(crumb, title, lead, image, alt, cells=((1,1,'y'),(0,3,'o'),(2,4,'b')), pos=None):
+    return f'''<section class="phero">
+  <div class="phero-grid">
+    {graph(list(cells))}
+    <div class="txt">
+      <p class="crumbs rv"><a href="/">Home</a> / {crumb}</p>
+      <h1 class="d2 rv d1s">{title}</h1>
+      <p class="lead rv d2s">{lead}</p>
+    </div>
+    {cover(image, alt, sizes='(max-width: 820px) 100vw, 40vw', eager=True, pos=pos)}
+  </div>
+</section>'''
+
+def head(eyebrow, title, lead='', c='var(--orange)', side='', cls=''):
+    lp = f'<p class="lead rv d2s">{lead}</p>' if lead else ''
+    if side:
+        return f'<div class="sec-head sh2 {cls}"><div style="display:grid;gap:clamp(14px,1.4vw,22px)"><p class="eyebrow rv" style="--c:{c}">{eyebrow}</p><h2 class="d2 rv d1s">{title}</h2></div><div class="rv d2s">{side}</div></div>'
+    return f'<div class="sec-head {cls}"><p class="eyebrow rv" style="--c:{c}">{eyebrow}</p><h2 class="d2 rv d1s">{title}</h2>{lp}</div>'
+
+# ---------------------------------------------------------------- sections
+def s_hero():
+    return f'''<section class="hero" aria-labelledby="hero-h">
+  <div class="hero-band">
+    {img('campus-front', 'The Ramanaidu Studios building in Jubilee Hills, Hyderabad', sizes='100vw', eager=True, pos='50% 40%')}
+    <span class="tag">Ramanaidu Studios · Jubilee Hills, Hyderabad · Est. 1964</span>
+  </div>
+  <div class="hero-grid">
+    {graph([(3,0,'b'),(2,4,'y'),(0,5,'o')], 'in')}
+    <div class="mid">
+      <h1 class="d1 rv" id="hero-h">Creator School, Built Inside Ramanaidu Studios.</h1>
+      <p class="rv d1s">We train you to become a leading content creator.</p>
+      <div class="btns rv d2s" style="justify-content:center"><a class="btn fill" href="{APPLY}">Apply for Cohort 01</a><a class="btn" href="/syllabus">See the syllabus</a></div>
+      <p class="meta rv d3s"><span><b>Cohort 01</b> begins 4 Dec 2026</span><span>Apply free by 30 Nov 2026</span></p>
+    </div>
+    <div class="diag">{DIAG}</div>
+    <div class="stripe"></div>
+  </div>
+</section>'''
+
+MENTORS = [
+    ('suresh', 'D. Suresh Babu', 'Managing Director, Suresh Productions & Ramanaidu Studios'),
+    ('rana', 'Rana Daggubati', 'Actor, Producer, Spirit Media'),
+    ('mihika', 'Miheeka Daggubati', 'Founder, Mudita Tribe & Antidote Atelier'),
+]
+
+def s_mentors(sid='mentors'):
+    rows = ''.join(f'''<div class="row draw" style="--rw:{w}">
+      <div class="k rv"><span class="num muted">Mentor 0{i+1}</span><h3 class="d4">{n}</h3></div>
+      <div class="v rv d1s"><p>{r}</p><p class="small muted">Direct mentorship &amp; masterclasses</p></div>
+      {cover(k, n, sizes='(max-width: 820px) 120px, 22vw')}
+    </div>''' for i, (k, n, r) in enumerate(MENTORS) for w in [('38%', '62%', '100%')[i]])
+    return f'''<section class="sec" id="{sid}" aria-labelledby="men-h">
+  <div class="railed pad-t">
+    <div class="sec-head"><p class="eyebrow rv" style="--c:var(--blue)">Direct mentorship &amp; masterclasses</p><h2 class="d2 rv d1s" id="men-h">Brains Behind<br>The Cohort.</h2></div>
+  </div>
+  <div class="rows">{rows}</div>
+</section>'''
+
+GUESTS = [('abhigna', 'Abhigna Vuthuluri'), ('kaushik', 'Kaushik K'), ('vamsi', 'Vamsi Kurapati'),
+          ('dedeepya', 'Dedeepya Abbagani'), ('ajay', 'Ajay @ Aye Jude')]
+
+def s_masterclasses():
+    cards = ''.join(f'''<article class="mc">{cover(k, n, sizes='(max-width: 820px) 70vw, 22vw')}
+      <div class="info"><span class="num muted">Masterclass 0{i+1}</span><h3 class="d4">{n}</h3><p class="small muted">Details dropping soon</p></div></article>''' for i, (k, n) in enumerate(GUESTS))
+    cards += '''<article class="mc mystery"><div class="cover"><span aria-hidden="true">?</span></div>
+      <div class="info"><span class="num">Special panel</span><h3 class="d4">To Be Revealed</h3><p class="small">Details dropping soon</p></div></article>'''
+    return f'''<section class="sec pad" id="masterclasses" aria-labelledby="mc-h">
+  <div class="strip-head" style="padding-top:0">
+    <p class="eyebrow rv" style="--c:var(--yellow)">Working creator masterclasses</p>
+    <h2 class="d2 rv d1s" id="mc-h">Learn From Creators<br>Who Are Doing It Now.</h2>
+  </div>
+  <div data-rail>
+    <div class="mrail rv">{cards}</div>
+    <div class="rail-ctrl"><span class="small muted">Drag or use the arrows to explore</span><div class="arrows"><button data-dir="-1" aria-label="Previous">←</button><button data-dir="1" aria-label="Next">→</button></div></div>
+  </div>
+</section>'''
+
+def s_why_exists(sid='suresh'):
+    cats = ''.join(f'<span>{c}</span>' for c in 'Comedy Food Tech Finance Fashion Travel Music Podcasts Education Gaming'.split())
+    slides = [
+        ('suresh-statement', 'D. Suresh Babu speaking',
+         '<span class="qm" aria-hidden="true">“</span><p class="q">Hence we have pioneered a curriculum in content creation for the new age digitalpreneurs. Today, individual creators are the new studios.</p><p class="who"><b>D. Suresh Babu</b><span class="small">Managing Director, Suresh Productions &amp; Ramanaidu Studios</span></p>'),
+        ('podcast', 'A creator recording a podcast in a studio',
+         '<p class="num muted">01 · The belief</p><h3 class="d3">Creators Are The Next Superstars.</h3><p>D. Suresh Babu believes the biggest stars of the next decade will be content creators, standing alongside the film stars this studio has made for 60 years.</p>'),
+        ('founder-content', 'A founder filming content',
+         f'<p class="num muted">02 · The opportunity</p><h3 class="d3">Film Is One Kind Of Content.</h3><p>Cinema is one format. Creators can build across many categories at once, and Creator School brings all of them under one roof.</p><div class="chips">{cats}</div>'),
+        ('phase3', 'A crew shooting on a green-screen set',
+         '<p class="num muted">03 · The promise</p><h3 class="d3">We Will Help You Become A Creator.</h3><p>Six decades of storytelling, a real studio lot and working mentors, put to work for people who want to create.</p>'),
+    ]
+    sl = ''.join(f'<div class="slide" role="group" aria-roledescription="slide" aria-label="{i+1} of {len(slides)}">{cover(k, a, sizes="(max-width: 820px) 100vw, 30vw")}<div class="body">{b}</div></div>' for i, (k, a, b) in enumerate(slides))
+    return f'''<section class="sec" id="{sid}" aria-labelledby="why-h">
+  <div class="railed pad-t">
+    <div class="sec-head sh2" style="padding-bottom:clamp(40px,5vw,80px)"><div style="display:grid;gap:clamp(14px,1.4vw,22px)"><p class="eyebrow rv" style="--c:var(--green)">Why Creator School exists</p><h2 class="d2 rv d1s" id="why-h">Why Ramanaidu Studios Started Creator School.</h2></div>
+    <p class="lead rv d2s">Ramanaidu Studios has made films for 60 years. Creator School is the studio’s own answer to a new kind of storytelling, where individual creators are the new studios.</p></div>
+  </div>
+  <div data-carousel aria-roledescription="carousel" aria-label="Why Creator School exists">
+  <div class="carousel">
+    <div class="side"></div>
+    <div class="stage"><div class="slides">{sl}</div></div>
+  </div>
+  <div class="ctrl"><div class="bar"><div class="prog"></div><span class="count">01 / 04</span></div><button data-prev aria-label="Previous slide">←</button><button data-next aria-label="Next slide">→</button></div>
+  </div>
+</section>'''
+
+def s_legacy(sid='legacy'):
+    return f'''<section class="sec pad-b" id="{sid}" aria-labelledby="leg-h">
+  <div class="railed" style="padding-top:clamp(56px,7vw,120px)">
+    <div class="blocks-head">
+      <div style="display:grid;gap:clamp(14px,1.4vw,22px)"><p class="eyebrow rv" style="--c:var(--yellow)">The Ramanaidu Studios legacy</p>
+      <h2 class="d2 rv d1s" id="leg-h">60 Years In Films. Then A Film School. Now, A Creator School.</h2></div>
+      <p class="rv d2s">Dr. D. Ramanaidu started Suresh Productions in 1964. The same lot that made more than 150 films in 13 Indian languages now opens its doors to content creators.</p>
+    </div>
+  </div>
+  <div class="bgrid">
+    <article class="card rv"><span class="num">01 · 1964 · Films</span><div class="t"><h3 class="d4">Suresh Productions</h3><p>Dr. D. Ramanaidu produces Ramudu Bheemudu with N.T. Rama Rao, the banner’s first film. More than 150 films in 13 Indian languages follow.</p></div></article>
+    {cover('ramanaidu', 'Dr. D. Ramanaidu', sizes='(max-width: 1100px) 50vw, 25vw')}
+    <article class="card rv d1s"><span class="num">02 · Then · Film school</span><div class="t"><h3 class="d4">Ramanaidu Film School</h3><p>The studio starts training the next generation of filmmakers on a working lot.</p></div></article>
+    <article class="card y rv d2s"><span class="num">03 · Now · Creator school</span><div class="t"><h3 class="d4">Creator School</h3><p>The same lot opens its doors to content creators. Cohort 01 begins 4 December 2026.</p></div></article>
+    {cover('phase1', 'A Ramanaidu Film School class in session', sizes='(max-width: 1100px) 50vw, 25vw')}
+    <article class="card b rv"><span class="num">Est. 1964</span><div class="t"><h3 class="d3" style="font-size:clamp(40px,4.4vw,74px)">150+ Films</h3><p>In 13 Indian languages, made on and around this lot.</p></div></article>
+    <div class="empty" aria-hidden="true"></div>
+    {cover('curriculum-phase1', 'Students in the Creator Studios lounge classroom', sizes='(max-width: 1100px) 50vw, 25vw')}
+  </div>
+</section>'''
+
+MODULES = [('creator-room', 'Story architecture'), ('podcast', 'Audience psychology'), ('studio-space', 'Shooting on the Ramanaidu lot'),
+           ('editing', 'Sound & AI pipelines'), ('founder-content', 'Serving a dedicated tribe'), ('phase2', 'Attention distribution'),
+           ('phase1', 'Building media equity'), ('demo-day', 'Demo Day & studio showcase')]
+
+def s_welcome():
+    figs = ''.join(f'<figure>{cover(k, t, sizes="(max-width: 820px) 50vw, 20vw")}<figcaption><span class="num">0{i+1}</span><span>{H.escape(t)}</span></figcaption></figure>' for i, (k, t) in enumerate(MODULES))
+    return f'''<section class="sec" id="hero2" aria-labelledby="wel-h">
+  <div class="rule draw" style="margin:0 var(--m)"></div>
+  <div class="strip-head">
+    <p class="eyebrow rv" style="--c:var(--orange)">Eight things you will learn</p>
+    <h2 class="d2 rv d1s" id="wel-h">Welcome To The<br>Content Creation World.</h2>
+    <div class="btns rv d2s" style="justify-content:center"><a class="btn fill" href="{APPLY}">Apply for Cohort 01</a><a class="btn" href="/syllabus">See the syllabus</a></div>
+  </div>
+  <div class="strip"><div class="strip-track">{figs}{figs.replace('<figure>', '<figure aria-hidden="true">')}</div></div>
+</section>'''
+
+def s_lot(sid='lot'):
+    chips = ''.join(f'<span>{c}</span>' for c in ['Stage 01', 'Bay 04', 'Sony FX', 'Lighting', 'Audio'])
+    return f'''<section class="sec" id="{sid}" aria-labelledby="lot-h">
+  <div class="split">
+    <div class="txt">
+      <div class="top">
+        <p class="eyebrow rv" style="--c:var(--blue)">The lot · Ramanaidu Studios, Jubilee Hills</p>
+        <h2 class="d3 rv d1s" id="lot-h">Shoot On The Real Lot.</h2>
+        <p class="rv d2s">Weeks 9 and 10 are full-day production shoots on Stage 01 and Bay 04. Studio gear is provided on the lot, so a smartphone is enough to start.</p>
+        <div class="chips rv d3s">{chips}</div>
+      </div>
+      <div class="rv"><a class="btn" href="{APPLY}">Book your spot</a></div>
+    </div>
+    <div class="media">{cover('studio-space', 'A student crew shooting with a cinema camera on the lot', sizes='(max-width: 820px) 100vw, 50vw')}</div>
+  </div>
+</section>'''
+
+def s_advantages(sid='advantages'):
+    adv = [
+        ('The Complete Ramanaidu Studios School', 'You learn inside Ramanaidu Studios, with its stages, its gear and 60 years of craft. Not a classroom that borrows the name.', ''),
+        ('Become A Ramanaidu Studios Alumnus', 'Graduate as an alumnus of Ramanaidu Studios, a name the Telugu film industry has trusted since 1964.', ''),
+        ('Create Content Inside The Studio', 'Shoot your own content within the Ramanaidu Studios space, on the same lot where films are made.', 'y'),
+    ]
+    cells = ''.join(f'<div class="{c} rv d{i}s"><span class="num">Advantage 0{i+1}</span><span class="grow"></span><h3 class="d4">{t}</h3><p class="small">{p}</p></div>' for i, (t, p, c) in enumerate(adv))
+    steps = [('Create', 'Make your content in the cohort and inside the studio.'),
+             ('Get Incubated', 'If we like your style, Ramanaidu Studios incubates you.'),
+             ('Become A Partner', 'Partner with us on your content creation journey.'),
+             ('Join The Network', 'Stay associated with the Ramanaidu Studios network.')]
+    st = ''.join(f'<div class="{"o" if i==1 else ""} rv d{i%4}s"><span class="num">Step 0{i+1}</span><span class="grow"></span><h3 class="d4">{t}</h3><p class="small">{p}</p></div>' for i, (t, p) in enumerate(steps))
+    return f'''<section class="sec pad-b" id="{sid}" aria-labelledby="adv-h">
+  <div class="railed pad-t">{head('The Ramanaidu Studios advantage', 'Why Join This Cohort At Ramanaidu Studios.', side='<p class="lead">Other courses give you lessons. This cohort puts you inside Ramanaidu Studios, and keeps you connected long after Demo Day.</p>', c='var(--yellow)')}</div>
+  <div class="cells" style="--n:3">{cells}</div>
+  <div class="sec-head sh2" style="padding-top:clamp(64px,8vw,140px)"><div style="display:grid;gap:clamp(14px,1.4vw,22px)"><p class="eyebrow rv" style="--c:var(--orange)">If we like your content style…</p><h2 class="d2 rv d1s">We Incubate You. You Become Our Partner.</h2></div><p class="lead rv d2s">Creators whose style stands out get incubated by Ramanaidu Studios and partner with us on their content creation journey.</p></div>
+  <div class="cells two-sm" style="--n:4">{st}</div>
+  <div class="wrap rv" style="padding-top:clamp(28px,3vw,48px)"><a class="btn fill" href="{APPLY}">Apply for Cohort 01</a></div>
+</section>'''
+
+REASONS = [('Star Fame, On Their Own Terms', 'Creators build a name that people recognise and trust. Their audiences follow them for who they are.'),
+           ('Income From Brand Deals And Beyond', 'Brands pay creators to reach their audience. Sponsorships, partnerships, products and services all grow from the same community.'),
+           ('Recognition That Lasts', 'Audiences know their faces, their voices and their work.'),
+           ('Creative Independence', 'They choose their topics, set their own schedule and work their own way.'),
+           ('A Voice That Is Heard', 'Their ideas reach an audience that listens and responds.')]
+
+def s_why(sid='why'):
+    li = ''.join(f'<li class="rv"><span class="num">0{i+1}</span><h3 class="d4">{t}</h3><p>{p}</p></li>' for i, (t, p) in enumerate(REASONS))
+    return f'''<section class="sec pad-b" id="{sid}" aria-labelledby="wc-h">
+  <div class="railed pad-t">{head('Why create', 'Why You Should Become A Content Creator.', side='<p class="lead">Creators are the new superstars.</p>', c='var(--blue)')}</div>
+  <div class="wrap" style="margin-bottom:clamp(28px,3vw,50px)"><div class="video rv" role="img" aria-label="Why create video, dropping soon"><span class="play"></span><span class="lbl">Watch · Why create — video dropping soon</span></div></div>
+  <ol class="reasons">{li}</ol>
+</section>'''
+
+def s_join(sid='join'):
+    steps = [('By 30 Nov 2026', 'Apply For Free', 'Applications opened on 1 November. Applying costs nothing.', True),
+             ('Selection', 'Get Selected', 'Tuition is paid only after formal selection.', False),
+             ('4 Dec 2026', 'Start Week 1', 'Walk into Ramanaidu Studios, Hyderabad, for your first week.', False),
+             ('12 weeks', 'Learn & Create', 'Script, shoot, edit and publish, with full-day shoots on the lot.', False),
+             ('Early Apr 2027', 'Demo Day', 'Show your work at the studio showcase.', False)]
+    li = ''.join(f'<li class="rv d{i%4}s{" hl" if h else ""}"><span class="num muted">0{i+1}</span><span class="when">{w}</span><h3 class="d4">{t}</h3><p class="small">{p}</p></li>' for i, (w, t, p, h) in enumerate(steps))
+    return f'''<section class="sec pad-b" id="{sid}" aria-labelledby="join-h">
+  <div class="railed pad-t">{head('How to become a creator', 'Join The Cohort.', side='<p class="lead">Learn and create content the right way.</p>', c='var(--green)')}</div>
+  <ol class="steps" style="--n:5">{li}</ol>
+  <div class="wrap btns rv" style="padding-top:clamp(28px,3vw,48px)"><a class="btn fill" href="{APPLY}">Apply for Cohort 01</a><a class="btn" href="/syllabus">See what you will learn</a></div>
+</section>'''
+
+def s_orange(sid='orange'):
+    stats = [('15,500', 'Content creator labs proposed for schools and colleges', 'o'),
+             ('20 lakh', 'Professionals India’s AVGC sector may need by 2030', ''),
+             ('2–2.5M', 'Monetised creators in India today', ''),
+             ('$1T+', 'Consumer spending creators could influence by 2030, up from $350–400B now', 'y')]
+    cells = ''.join(f'<div class="{c} rv d{i}s"><span class="big">{n}</span><span class="grow"></span><p class="small">{t}</p></div>' for i, (n, t, c) in enumerate(stats))
+    know = ['Creators already influence more than 30% of Indian consumers’ buying decisions.',
+            'Revenue for India’s creator ecosystem could grow from $20–25 billion to $100–125 billion by 2030.',
+            'Today, about 90% of that revenue comes from brands, so the skills to work with brands matter.']
+    kl = ''.join(f'<li class="rv"><span class="num">0{i+1}</span><p class="d4" style="grid-column:2/-1">{k}</p></li>' for i, k in enumerate(know))
+    return f'''<section class="sec pad-b" id="{sid}" aria-labelledby="or-h">
+  <div class="railed pad-t">
+    <div class="sec-head sh2"><div style="display:grid;gap:clamp(14px,1.4vw,22px)"><p class="eyebrow rv" style="--c:var(--orange)">The orange economy</p><h2 class="d2 rv d1s" id="or-h">How The Creator Economy Will Shape India.</h2></div>
+    <div class="rv d2s" style="display:grid;gap:14px"><p>The orange economy is the part of the economy built on creativity: content, film, music, animation, gaming, comics and live events.</p><p>In the Union Budget 2026–27, Finance Minister Nirmala Sitharaman named it a growth priority and proposed AVGC Content Creator Labs in 15,000 secondary schools and 500 colleges, set up with the Indian Institute of Creative Technologies, Mumbai.</p><p class="small muted">Nirmala Sitharaman · Union Finance Minister · Budget speech, 1 Feb 2026</p></div></div>
+  </div>
+  <div class="cells" style="--n:4">{cells}</div>
+  <div class="sec-head" style="padding-top:clamp(48px,5vw,90px);padding-bottom:clamp(18px,2vw,30px)"><p class="eyebrow rv" style="--c:var(--orange)">What you should know</p></div>
+  <ol class="reasons">{kl}</ol>
+  <p class="wrap small muted" style="padding-top:18px;max-width:70em">Sources: Union Budget 2026–27 speech (1 Feb 2026), as reported by ANI, Business Today and Inc42; BCG, “From Content to Commerce: Mapping India’s Creator Economy” (WAVES 2025).</p>
+</section>'''
+
+PROFILES = [('creator-room', 'Aspiring Creators', ['No equipment or followers needed', 'A smartphone is enough to start'], 'var(--yellow)'),
+            ('editing', 'Working Creators', ['Studio gear provided', 'Serve a dedicated tribe, not vanity metrics', 'Shoot on Stage 01 and Bay 04'], 'var(--blue)'),
+            ('founder-content', 'Business Owners & Founders', ['Build audience trust for your brand', 'Build enduring media equity'], 'var(--orange)')]
+
+def s_admissions(sid='admissions'):
+    cards = ''.join(f'''<article class="profile rv d{i}s">{cover(k, t, sizes='(max-width: 820px) 100vw, 33vw')}
+      <div class="body"><span class="num muted">Profile 0{i+1}</span><h3 class="d4">{H.escape(t)}</h3><ul style="--c:{c}">{''.join(f"<li>{x}</li>" for x in pts)}</ul><a class="btn" href="{APPLY}" style="align-self:flex-start">Apply now</a></div></article>''' for i, (k, t, pts, c) in enumerate(PROFILES))
+    dates = [('1 Nov', 'Applications', 'Applications open', '2026'), ('30 Nov', 'Applications', 'Applications close', '2026'),
+             ('4 Dec', 'Week 1', 'Cohort begins', '2026'), ('Early Apr', 'Finale', 'Demo Day & studio showcase', '2027')]
+    dl = ''.join(f'<li class="rv"><span class="d4">{a}</span><span class="small muted" style="text-transform:uppercase;letter-spacing:.06em">{b}</span><span>{c}</span><span class="num">{y}</span></li>' for a, b, c, y in dates)
+    return f'''<section class="sec pad-b" id="{sid}" aria-labelledby="adm-h">
+  <div class="railed pad-t">{head('Admissions profiles', 'Who Is This For?', side='<p class="lead">Building audience trust, whichever door you walk in from.</p>', c='var(--green)')}</div>
+  <div class="profiles">{cards}</div>
+  <div class="sec-head sh2" style="padding-top:clamp(64px,8vw,140px)"><div style="display:grid;gap:clamp(14px,1.4vw,22px)"><p class="eyebrow rv" style="--c:var(--yellow)">Key dates</p><h2 class="d2 rv d1s">Cohort 01.</h2></div><p class="lead rv d2s">Twelve weeks from first idea to Demo Day at Ramanaidu Studios.</p></div>
+  <ol class="dates">{dl}</ol>
+</section>'''
+
+def s_apply():
+    return f'''<section class="sec" id="apply" aria-labelledby="tui-h">
+  <div class="split rev">
+    <div class="media">{cover('phase3', 'A creator crew filming on a green-screen set', sizes='(max-width: 820px) 100vw, 50vw')}</div>
+    <div class="txt">
+      <div class="top">
+        <p class="eyebrow rv" style="--c:var(--yellow)">Admissions &amp; tuition</p>
+        <h2 class="d3 rv d1s" id="tui-h">Apply First.<br>Pay Only If Selected.</h2>
+        <p class="lead rv d2s">The application is free. Tuition is paid only after formal selection.</p>
+        <ul class="small rv d3s" style="display:grid;gap:8px"><li>Applications close <b style="font-weight:500">30 Nov 2026</b></li><li>Cohort 01 begins <b style="font-weight:500">4 Dec 2026</b> at Ramanaidu Studios, Hyderabad</li></ul>
+      </div>
+      <div class="btns rv"><a class="btn fill" href="{APPLY}">Apply for Cohort 01</a><a class="btn" href="/faqs">Read the FAQs</a></div>
+    </div>
+  </div>
+</section>'''
+
+FAQS = [('Who is this for?', 'Aspiring creators, working creators, and founders building audience trust.'),
+        ('Do I need equipment or followers?', 'No. A smartphone is enough to start. Studio gear (Sony FX, lighting, audio) is provided on the lot.'),
+        ('Do I shoot at Ramanaidu Studios?', 'Yes. Weeks 9 and 10 are full-day production shoots on Stage 01 and Bay 04.'),
+        ('Is AI included?', 'Yes. Ethical AI for ideation, transcription indexing, and editing automation, keeping your creative judgment in charge.'),
+        ('How does payment work?', 'The application is free. Tuition is paid only after formal selection.')]
+
+def s_faq(sid='faq', h=True):
+    items = ''.join(f'<details class="rv"{" open" if i==0 else ""}><summary><span class="d4">{q}</span><span class="pl" aria-hidden="true"></span></summary><p class="a">{a}</p></details>' for i, (q, a) in enumerate(FAQS))
+    top = f'<div class="railed pad-t">{head("FAQs", "Before You Hit Record.", side="<p class=lead>Ask away. Here is what applicants ask us most.</p>", c="var(--blue)")}</div>' if h else '<div class="pad-t"></div>'
+    return f'<section class="sec pad-b" id="{sid}" aria-labelledby="faq-h">{top}<div class="faq">{items}</div></section>'
+
+def s_explore():
+    return f'''<section class="sec pad-b" id="explore" aria-labelledby="exp-h">
+  <div class="railed pad-t">{head('Explore Creator School', 'Go Deeper.', side='<p class="lead">Two more things to look at before you apply.</p>', c='var(--orange)')}</div>
+  <div class="explore">
+    <a class="xcard rv" href="/syllabus"><span class="num">01</span><div style="display:grid;gap:12px"><h3 class="d3">The Syllabus.</h3><p>Six modules, from content fundamentals to building revenue streams.</p><span class="go"><span>Explore</span><span>→</span></span></div></a>
+    <a class="xcard rv d1s" href="/creators"><span class="num">02</span><div style="display:grid;gap:12px"><h3 class="d3">Creators Who Made It Big.</h3><p>Telugu, Hindi and international creators who started at zero.</p><span class="go"><span>Explore</span><span>→</span></span></div></a>
+  </div>
+</section>'''
+
+FINAL = lambda: cta_band('Be The First To Crack<br>The Creator Code.', 'Don’t just create content. Learn to create value.', '<a class="btn" href="/syllabus">See the syllabus</a>')
+
+# ---------------------------------------------------------------- syllabus
+def s_learn():
+    path = [('Learn', 'Four stages, six modules', 'k'), ('Understand', 'Content, platforms, yourself', 'c-y'), ('Create', 'Script to promote', 'c-b'), ('Grow', 'Niche & consistency', 'c-o'), ('Monetise', 'Revenue streams', 'c-g')]
+    p = ''.join(f'<div class="{c} rv d{i%4}s"><span class="num">{"→ " if i else ""}{t}</span><span class="small">{s}</span></div>' for i, (t, s, c) in enumerate(path))
+    def ml(items, n=2):
+        return f'<div class="mlist" style="--n:{n}">' + ''.join(f'<div><b>{t}</b><span class="small">{d}</span></div>' for t, d in items) + '</div>'
+    mods = [
+        ('Content, platforms and self-understanding', 'Creator Fundamentals', ml([
+            ('Content fundamentals', 'The three values of content: Inform, Relate, Entertain.'),
+            ('Understand platforms', 'YouTube, Instagram, Facebook, X, LinkedIn.'),
+            ('Understand creators', 'Study other content creators.'),
+            ('Understand yourself', 'Analyse yourself and understand yourself.'),
+            ('Start creating', 'Start creating content.')])),
+        ('Script, shoot, edit, publish, promote', 'Content Creation Skills', ml([
+            ('01 · Script — Writing', 'How to write a good script.'),
+            ('02 · Shoot — Shooting', 'How to shoot effectively and better.'),
+            ('03 · Edit — Editing', 'How to edit effectively.'),
+            ('04 · Publish — Publishing', 'How to put content online.'),
+            ('05 · Promote — Marketing', 'How to promote and market your content.')])),
+        ('Interest, expertise and validation', 'Choosing Your Content', ml([
+            ('1 · Your interest', 'Passion.'),
+            ('2 · Your expertise', 'Strength.'),
+            ('3 · Validate', 'Is there a need? Will people consume it? Are there others creating the same?')], 3)),
+        ('Content planning and platform selection', 'Finding Your Niche', ml([
+            ('What to create', 'Videos.'),
+            ('How many', 'A content calendar, planned monthly, quarterly and yearly.'),
+            ('Which platform', 'Instagram or YouTube. Focus on one platform.'),
+            ('Analyse & improve', 'Analyse your content and improve by listening to your audience.')])),
+        ('Consistency, collaboration, creativity and CTAs', 'Growth', ml([
+            ('Consistency', 'Stick to the number of videos you plan. Stick to the time you publish them.'),
+            ('Collaboration', 'Create content with other creators in your niche.'),
+            ('Creativity', 'Present your content better. Always experiment.'),
+            ('CTAs', 'Have a call to action on every piece of content.')])),
+        ('Building revenue streams', 'Revenue & Monetisation',
+            '<div class="big-stat"><span class="d3">10K</span><span class="small">followers: the minimum target once you build an audience</span></div>' + ml([
+            ('01 · Brand deals', 'Work with brands.'),
+            ('02 · Platform money', 'Earn through the platforms.'),
+            ('03 · Courses & products', 'Sell your own courses and products.'),
+            ('04 · Affiliate marketing', 'Earn on what you recommend.'),
+            ('05 · Your services', 'Calls, consultation and workshops.'),
+            ('06 · Consult for brands', 'Advise brands on content.')], 3)),
+    ]
+    cols = ['var(--yellow)', 'var(--blue)', 'var(--orange)', 'var(--green)', 'var(--yellow)', 'var(--blue)']
+    m = ''.join(f'<article class="module" id="module-{i+1}"><div class="k rv"><p class="eyebrow" style="--c:{cols[i]}">Module 0{i+1}</p><h3 class="d3">{t}</h3><p class="muted">{s}</p></div><div class="rv d1s">{body}</div></article>' for i, (s, t, body) in enumerate(mods))
+    return f'''<section class="sec pad-b" id="learn" aria-labelledby="learn-h">
+  <div class="railed pad-t">{head('The syllabus · 6 modules', 'What You Will Learn.', side='<p class="lead">Understand content, find your niche, grow and monetise.</p>', c='var(--blue)')}</div>
+  <div class="path">{p}</div>
+  <div style="height:clamp(40px,5vw,80px)"></div>
+  {m}
+  <div class="wrap rv" style="padding-top:clamp(20px,2vw,32px)"><a class="btn fill" href="{APPLY}">Apply for Cohort 01</a></div>
+</section>'''
+
+def s_curriculum():
+    ph = [('curriculum-phase1', 'Phase 1 · Weeks 1–4', 'Creator Economy & Story Architecture', ['Audience psychology', 'Narrative architecture', 'Attention distribution']),
+          ('curriculum-phase2', 'Phase 2 · Weeks 5–8', 'Production Craft, Sound & AI Pipelines', ['Production craft and sound', 'Ethical AI for ideation', 'Transcription indexing and editing automation, with your creative judgment in charge']),
+          ('curriculum-phase3', 'Phase 3 · Weeks 9–10', 'The Studio Shoot On Ramanaidu Lot', ['Full-day production shoots on Stage 01 and Bay 04', 'Sony FX, lighting and audio provided on the lot']),
+          ('curriculum-phase4', 'Phase 4 · Weeks 11–12', 'Monetization & Demo Day', ['Direct and indirect revenue streams', 'Build enduring media equity', 'Demo Day & studio showcase'])]
+    cards = ''.join(f'''<article class="phase rv d{i}s">{cover(k, t + ' concept image', sizes='(max-width: 820px) 100vw, 25vw')}<div class="body"><span class="num muted">{w}</span><h3 class="d4">{t}</h3><ul class="small">{''.join(f"<li>{x}</li>" for x in pts)}</ul><a class="arrow-link small" href="{APPLY}">Apply now →</a></div></article>''' for i, (k, w, t, pts) in enumerate(ph))
+    return f'''<section class="sec pad-b" id="curriculum" aria-labelledby="cur-h">
+  <div class="railed pad-t">{head('12-week curriculum sprint', 'The 12-Week Sprint.', side='<p class="lead">Students graduate with work they made, not slides.</p>', c='var(--orange)')}</div>
+  <div class="pgrid">{cards}</div>
+  <p class="wrap small muted" style="padding-top:16px">Classroom images are AI-generated concepts, not photographs of the actual facilities.</p>
+</section>'''
+
+def s_program():
+    pil = [('Fundamentals', 'Audience psychology, narrative architecture, and attention distribution.', ''),
+           ('Ideology', 'Create with purpose. Serve a dedicated tribe over empty views and vanity metrics.', 'y'),
+           ('Monetisation', 'Build enduring media equity via direct and indirect revenue streams.', '')]
+    cells = ''.join(f'<div class="{c} rv d{i}s"><span class="num">0{i+1}</span><span class="big" aria-hidden="true">“</span><span class="grow"></span><h3 class="d4">{t}</h3><p class="small">{p}</p></div>' for i, (t, p, c) in enumerate(pil))
+    return f'''<section class="sec pad-b" id="program" aria-labelledby="pil-h">
+  <div class="railed pad-t">{head('Core philosophy · 3 value pillars', 'People Pay For Value.', side='<p class="lead">Content is how you share it.</p>', c='var(--green)')}</div>
+  <div class="cells" style="--n:3">{cells}</div>
+</section>'''
+
+# ---------------------------------------------------------------- creators
+CREATORS = json.load(open(os.path.join(ROOT, 'src', 'creators.json')))
+
+def s_creators():
+    colors = ['c-y', 'c-b', 'c-o', 'c-g']
+    out = []
+    for i, c in enumerate(CREATORS):
+        rows = ''.join(f'<dt>{k}</dt><dd>{v}{f"<small>{n}</small>" if n else ""}</dd>' for k, v, n in c['facts'])
+        out.append(f'''<article class="cr rv" data-group="{c['group']}"><div class="top"><span class="ini {colors[i%4]}" aria-hidden="true">{c['ini']}</span><div style="display:grid;gap:4px"><span class="num muted">{e(c['cat'])}</span><h3 class="d4">{e(c['name'])}</h3><span class="small muted">{c['handle']}</span></div></div>
+      <dl>{rows}</dl><p class="story">{e(c['story'])}</p></article>''')
+    return f'''<section class="sec pad-b" id="creators" aria-labelledby="made-h">
+  <div class="railed pad-t">{head('They started at zero', 'Learn From Their Journeys.', side='<p class="lead">Telugu, Hindi and international creators who turned a channel into a career, and often a company.</p>', c='var(--yellow)')}</div>
+  <div class="tabs" role="tablist" data-tabs="cgrid"><button role="tab" aria-selected="true" data-group="all">All</button><button role="tab" aria-selected="false" data-group="telugu">Telugu creators</button><button role="tab" aria-selected="false" data-group="hindi">Hindi creators</button><button role="tab" aria-selected="false" data-group="intl">International</button></div>
+  <div class="cgrid" id="cgrid">{''.join(out)}</div>
+  <p class="wrap small muted" style="padding-top:18px;max-width:70em">Subscriber counts are approximate, as of late 2026. Earnings are third-party estimates, not figures the creators have shared, and are labelled with their source: Forbes Top Creators 2025, exchange4media (2025 media estimates of net worth), Celebrity Net Worth, and NetWorthSpot models of YouTube ad revenue. “Not public” means no reliable estimate was found.</p>
+</section>'''
+
+# ---------------------------------------------------------------- pages
+def build():
+    pages = {
+        'index.html': page('/', 'Creator School at Ramanaidu Studios, Hyderabad',
+            'Creators’ Studio by Ramanaidu: a 12-week creator program inside Ramanaidu Studios, Hyderabad. Cohort 01 begins 4 Dec 2026.',
+            '\n'.join([s_hero(), s_mentors(), s_masterclasses(), s_why_exists(), s_legacy(), s_welcome(), s_lot(), s_advantages(),
+                       s_why(), s_join(), s_orange(), s_admissions(), s_apply(), s_faq(), s_explore(), FINAL()])),
+        'why-us.html': page('/why-us', 'Why Ramanaidu Studios | Creator School',
+            'Why Ramanaidu Studios started Creator School: 60 years in films, then a film school, now a creator school.',
+            '\n'.join([phero('Why Ramanaidu Studios', 'Why Ramanaidu Studios.', 'Sixty years of films, a film school on a working lot, and now a school for content creators.', 'suresh', 'D. Suresh Babu', pos='50% 20%'),
+                       s_why_exists('suresh'), s_legacy(), s_advantages(), FINAL()]), og='suresh'),
+        'why-create.html': page('/why-create', 'Why become a creator | Creator School',
+            'Why become a content creator, how to join Cohort 01, and how the orange economy will shape India.',
+            '\n'.join([phero('Why create', 'Creators Are The New Superstars.', 'Fame on your own terms, income from brands, and a voice that is heard. Here is why, and how to start.', 'podcast', 'A creator recording a podcast'),
+                       s_why(), s_join(), s_orange(), FINAL()]), og='podcast'),
+        'syllabus.html': page('/syllabus', 'Syllabus | Creator School',
+            'Six modules and a 12-week sprint: content fundamentals, creation skills, niche, growth and monetisation, with shoots on the Ramanaidu lot.',
+            '\n'.join([phero('Syllabus', 'The Syllabus.', 'Six modules, a 12-week sprint and three value pillars. Learn, understand, create, grow and monetise.', 'curriculum-phase3', 'A Creator Studios classroom concept'),
+                       s_learn(), s_curriculum(), s_program(), FINAL()]), og='curriculum-phase3'),
+        'creators.html': page('/creators', 'Creators who made it big | Creator School',
+            'Telugu, Hindi and international creators who started at zero: their start, audience, earnings estimates and businesses.',
+            '\n'.join([phero('Creators', 'Creators Who Made It Big.', 'Thirteen creators who started at zero. Learn from their journeys.', 'creator-room', 'A creator at a desk with a cinema camera'),
+                       s_creators(), FINAL()]), og='creator-room'),
+        'mentors.html': page('/mentors', 'Mentors and the lot | Creator School',
+            'Mentors D. Suresh Babu, Rana Daggubati and Miheeka Daggubati, working-creator masterclasses, and full-day shoots on the Ramanaidu lot.',
+            '\n'.join([phero('Mentors', 'Mentors & The Lot.', 'Direct mentorship, working-creator masterclasses and full-day shoots on a real studio lot.', 'rana', 'Rana Daggubati', pos='50% 22%'),
+                       s_mentors(), s_masterclasses(), s_lot(), FINAL()]), og='rana'),
+        'admissions.html': page('/admissions', 'Admissions | Creator School',
+            'Who Creator School is for, Cohort 01 key dates, and how admissions and tuition work: apply free, pay only if selected.',
+            '\n'.join([phero('Admissions', 'Admissions.', 'Apply free by 30 November 2026. Tuition is paid only after formal selection.', 'editing', 'Creators editing together'),
+                       s_admissions(), s_apply(), FINAL()]), og='editing'),
+        'faqs.html': page('/faqs', 'FAQs | Creator School',
+            'Answers to common questions about Creator School at Ramanaidu Studios: equipment, shoots, AI and payment.',
+            '\n'.join([phero('FAQs', 'Before You Hit Record.', 'Answers to the questions applicants ask us most.', 'phase2', 'A Creator School session', cells=((2,1,'b'),(0,2,'y'))),
+                       s_faq(h=False), FINAL()]), og='phase2'),
+    }
+    for name, html in pages.items():
+        open(os.path.join(ROOT, name), 'w', encoding='utf-8').write(html)
+    print('built', len(pages), 'pages')
+
+if __name__ == '__main__':
+    build()
