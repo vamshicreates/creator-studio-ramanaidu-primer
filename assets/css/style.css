@@ -143,7 +143,7 @@ main{display:block}
 .hero .meta b{color:var(--ink);font-weight:500}
 
 .tx-g{color:var(--green)}
-.ul-y{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:.12em;text-underline-offset:.1em;text-decoration-skip-ink:none}
+.ul-y{text-decoration:underline;text-decoration-color:var(--blue);text-decoration-thickness:.12em;text-underline-offset:.1em;text-decoration-skip-ink:none}
 
 /* Page hero for inner pages */
 .phero{padding-top:calc(var(--navh) + 2*var(--m))}
