@@ -508,7 +508,7 @@ def build():
     pages = {
         'index.html': page('/', 'Creator School at Ramanaidu Studios, Hyderabad',
             'Creators’ Studio by Ramanaidu: a 12-week creator program inside Ramanaidu Studios, Hyderabad. Cohort 01 begins 4 Dec 2026.',
-            '\n'.join([s_hero(), s_why_exists(), s_legacy(), s_why(), s_mentors(), s_masterclasses(), s_welcome(), s_lot(), s_advantages(),
+            '\n'.join([s_hero(), s_why_exists(), s_why(), s_legacy(), s_mentors(), s_masterclasses(), s_welcome(), s_lot(), s_advantages(),
                        s_join(), s_orange(), s_admissions(), s_apply(), s_faq(), s_explore(), FINAL()])),
         'why-us.html': page('/why-us', 'Why Ramanaidu Studios | Creator School',
             'Why Ramanaidu Studios started Creator School: 60 years in films, then a film school, now a creator school.',
