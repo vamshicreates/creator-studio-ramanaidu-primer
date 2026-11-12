@@ -142,6 +142,9 @@ main{display:block}
 .hero .meta{display:flex;gap:clamp(10px,1.4vw,22px);flex-wrap:wrap;justify-content:center;font-size:clamp(12px,.9vw,14px);color:var(--muted)}
 .hero .meta b{color:var(--ink);font-weight:500}
 
+.tx-g{color:var(--green)}
+.ul-y{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:.12em;text-underline-offset:.1em;text-decoration-skip-ink:none}
+
 /* Page hero for inner pages */
 .phero{padding-top:calc(var(--navh) + 2*var(--m))}
 .phero-grid{display:grid;grid-template-columns:var(--rail) 1.15fr 1fr;border-top:var(--line);border-bottom:var(--line);margin-top:clamp(28px,4vw,70px)}

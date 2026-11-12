@@ -115,7 +115,7 @@ def page(path, title, desc, body, og='campus-front'):
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/federo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=11">
+<link rel="stylesheet" href="/assets/css/style.css?v=12">
 </head>
 <body>
 <a class="sr" href="#main">Skip to content</a>
@@ -124,7 +124,7 @@ def page(path, title, desc, body, og='campus-front'):
 {body}
 </main>
 {footer()}
-<script src="/assets/js/main.js?v=11" defer></script>
+<script src="/assets/js/main.js?v=12" defer></script>
 </body>
 </html>
 '''
@@ -157,7 +157,7 @@ def s_hero():
   <div class="hero-grid">
     {graph([(3,0,'b'),(2,4,'y'),(0,5,'o')], 'in')}
     <div class="mid">
-      <h1 class="d1 rv" id="hero-h">Creator School, Built Inside Ramanaidu Studios.</h1>
+      <h1 class="d1 rv" id="hero-h">Creator School, <span class="ul-y">Built</span> Inside <span class="tx-g">Ramanaidu Studios</span>.</h1>
       <p class="rv d1s">We train you to become a leading content creator.</p>
       <div class="btns rv d2s" style="justify-content:center"><a class="btn fill" href="{APPLY}">Apply for Cohort 01</a><a class="btn" href="/syllabus">See the syllabus</a></div>
       <p class="meta rv d3s"><span><b>Cohort 01</b> begins 4 Dec 2026</span><span>Apply free by 30 Nov 2026</span></p>
