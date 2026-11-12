@@ -115,7 +115,7 @@ def page(path, title, desc, body, og='campus-front'):
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/federo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=8">
+<link rel="stylesheet" href="/assets/css/style.css?v=9">
 </head>
 <body>
 <a class="sr" href="#main">Skip to content</a>
@@ -124,7 +124,7 @@ def page(path, title, desc, body, og='campus-front'):
 {body}
 </main>
 {footer()}
-<script src="/assets/js/main.js?v=8" defer></script>
+<script src="/assets/js/main.js?v=9" defer></script>
 </body>
 </html>
 '''
@@ -493,9 +493,26 @@ def s_creators():
     colors = ['c-y', 'c-b', 'c-o', 'c-g']
     out = []
     for i, c in enumerate(CREATORS):
-        rows = ''.join(f'<dt>{k}</dt><dd>{v}{f"<small>{n}</small>" if n else ""}</dd>' for k, v, n in c['facts'])
-        out.append(f'''<article class="cr rv" data-group="{c['group']}"><div class="top"><span class="ini {colors[i%4]}" aria-hidden="true">{c['ini']}</span><div style="display:grid;gap:4px"><span class="num muted">{e(c['cat'])}</span><h3 class="d4">{e(c['name'])}</h3><span class="small muted">{c['handle']}</span></div></div>
-      <dl>{rows}</dl><p class="story">{e(c['story'])}</p></article>''')
+        f = {k: (v, n) for k, v, n in c['facts']}
+        subk = 'Subscribers' if 'Subscribers' in f else 'Followers'
+        subs = f[subk][0]
+        mk = next(k for k in f if k.startswith('Est.'))
+        mv, msrc = f[mk]
+        bk = 'Business' if 'Business' in f else 'Beyond'
+        bv = f[bk][0]
+        started = f['Started'][0]
+        if mv == 'Not public':
+            money = f'<div class="st money np"><span class="lbl">{mk}</span><span class="big sm">Not public</span></div>'
+        else:
+            per = 'year' in mv
+            amt = mv.replace(' crore', ' Cr').replace(' in a year', '').replace(' a year', '')
+            money = (f'<div class="st money"><span class="lbl">{mk}</span><span class="big">{e(amt)}'
+                     + ('<small> /yr</small>' if per else '') + f'</span><span class="src">{e(msrc)}</span></div>')
+        out.append(f'''<article class="cr rv" data-group="{c['group']}">
+      <div class="top"><span class="ini {colors[i%4]}" aria-hidden="true">{c['ini']}</span><div style="display:grid;gap:2px"><span class="cat">{e(c['cat'])} · since {e(started)}</span><h3 class="d4">{e(c['name'])}</h3><span class="small muted">{e(c['handle'])}</span></div></div>
+      <div class="stats"><div class="st"><span class="lbl">{subk}</span><span class="big">{e(subs)}</span></div>{money}</div>
+      <div class="biz"><span class="lbl">{bk}</span><b>{e(bv)}</b></div>
+      <p class="story">{e(c['story'])}</p></article>''')
     return f'''<section class="sec pad-b" id="creators" aria-labelledby="made-h">
   <div class="railed pad-t">{head('They started at zero', 'Learn From Their Journeys.', side='<p class="lead">Telugu, Hindi and international creators who turned a channel into a career, and often a company.</p>', c='var(--yellow)')}</div>
   <div class="tabs" role="tablist" data-tabs="cgrid"><button role="tab" aria-selected="true" data-group="all">All</button><button role="tab" aria-selected="false" data-group="telugu">Telugu creators</button><button role="tab" aria-selected="false" data-group="hindi">Hindi creators</button><button role="tab" aria-selected="false" data-group="intl">International</button></div>
