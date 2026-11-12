@@ -115,7 +115,7 @@ def page(path, title, desc, body, og='campus-front'):
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/federo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=10">
+<link rel="stylesheet" href="/assets/css/style.css?v=11">
 </head>
 <body>
 <a class="sr" href="#main">Skip to content</a>
@@ -124,7 +124,7 @@ def page(path, title, desc, body, og='campus-front'):
 {body}
 </main>
 {footer()}
-<script src="/assets/js/main.js?v=10" defer></script>
+<script src="/assets/js/main.js?v=11" defer></script>
 </body>
 </html>
 '''
@@ -151,10 +151,8 @@ def head(eyebrow, title, lead='', c='var(--orange)', side='', cls=''):
 # ---------------------------------------------------------------- sections
 def s_hero():
     return f'''<section class="hero" aria-labelledby="hero-h">
-  <div class="hero-band">
-    {img('campus-front', 'The Ramanaidu Studios building in Jubilee Hills, Hyderabad', sizes='100vw', eager=True, pos='50% 6%')}
-    <span class="band-word" aria-hidden="true">CREATORS</span>
-    <span class="tag">Ramanaidu Studios · Jubilee Hills, Hyderabad · Est. 1964</span>
+  <div class="hero-band illus">
+    {img('hello-creators', 'Hello Creators: an illustrated group of seven creators waving', sizes='100vw', eager=True)}
   </div>
   <div class="hero-grid">
     {graph([(3,0,'b'),(2,4,'y'),(0,5,'o')], 'in')}
