@@ -339,7 +339,9 @@ main{display:block}
 /* Syllabus */
 .path{display:grid;grid-template-columns:repeat(5,1fr);margin:0 var(--m);border:var(--line)}
 .path .k{background:var(--ink);color:var(--paper)}
-.path>div{padding:clamp(14px,1.5vw,24px);display:grid;gap:8px}
+.path>div{padding:clamp(18px,2vw,34px) clamp(16px,1.7vw,28px);display:grid;gap:clamp(8px,.8vw,14px);align-content:start}
+.path .pth{font-size:clamp(26px,2.7vw,46px);line-height:1.05}
+.path .psub{font-size:clamp(14px,1.1vw,18px);font-weight:500}
 .path>div+div{border-left:var(--line)}
 .module{display:grid;grid-template-columns:1fr 1.5fr;gap:clamp(20px,4vw,70px);margin:0 var(--m);padding:clamp(20px,2.2vw,36px) 0 clamp(28px,3vw,50px);border-top:var(--line)}
 .module .k{display:grid;gap:10px;align-content:start;position:sticky;top:calc(var(--navh) + 2*var(--m))}

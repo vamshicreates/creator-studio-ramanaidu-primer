@@ -115,7 +115,7 @@ def page(path, title, desc, body, og='campus-front'):
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/federo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=6">
+<link rel="stylesheet" href="/assets/css/style.css?v=7">
 </head>
 <body>
 <a class="sr" href="#main">Skip to content</a>
@@ -124,7 +124,7 @@ def page(path, title, desc, body, og='campus-front'):
 {body}
 </main>
 {footer()}
-<script src="/assets/js/main.js?v=6" defer></script>
+<script src="/assets/js/main.js?v=7" defer></script>
 </body>
 </html>
 '''
@@ -415,7 +415,7 @@ FINAL = lambda: cta_band('Be The First To Crack<br>The Creator Code.', 'Don’t 
 # ---------------------------------------------------------------- syllabus
 def s_learn():
     path = [('Learn', 'Four stages, six modules', 'k'), ('Understand', 'Content, platforms, yourself', 'c-y'), ('Create', 'Script to promote', 'c-b'), ('Grow', 'Niche & consistency', 'c-o'), ('Monetise', 'Revenue streams', 'c-g')]
-    p = ''.join(f'<div class="{c} rv d{i%4}s"><span class="num">{"→ " if i else ""}{t}</span><span class="small">{s}</span></div>' for i, (t, s, c) in enumerate(path))
+    p = ''.join(f'<div class="{c} rv d{i%4}s"><span class="d3 pth">{"→ " if i else ""}{t}</span><span class="psub">{s}</span></div>' for i, (t, s, c) in enumerate(path))
     def ml(items, n=2):
         return f'<div class="mlist" style="--n:{n}">' + ''.join(f'<div><b>{t}</b><span class="small">{d}</span></div>' for t, d in items) + '</div>'
     mods = [
