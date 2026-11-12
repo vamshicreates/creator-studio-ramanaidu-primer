@@ -55,7 +55,7 @@ def nav():
       <div class="mbtns"><a class="btn fill" href="{APPLY}">Apply for Cohort 01</a><a class="btn" href="/syllabus">See the syllabus</a></div>
     </div>
   </div>
-  <div class="nav-cta"><a class="tl" href="/syllabus">Syllabus</a><a class="tl" href="/mentors">Mentors</a><a class="btn" href="{APPLY}">Apply now</a></div>
+  <div class="nav-cta"><a class="tl" href="/syllabus">Syllabus</a><a class="tl" href="/creators">Creators</a><a class="tl" href="/mentors">Mentors</a><a class="btn" href="{APPLY}">Apply now</a></div>
 </header>
 <div class="scrim" id="scrim"></div>'''
 
@@ -115,7 +115,7 @@ def page(path, title, desc, body, og='campus-front'):
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/federo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=7">
+<link rel="stylesheet" href="/assets/css/style.css?v=8">
 </head>
 <body>
 <a class="sr" href="#main">Skip to content</a>
@@ -124,7 +124,7 @@ def page(path, title, desc, body, og='campus-front'):
 {body}
 </main>
 {footer()}
-<script src="/assets/js/main.js?v=7" defer></script>
+<script src="/assets/js/main.js?v=8" defer></script>
 </body>
 </html>
 '''
