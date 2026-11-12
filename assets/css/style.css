@@ -53,8 +53,8 @@ h1,h2,h3,h4,p{margin:0}
 /* ---------- Buttons ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:clamp(38px,2.9vw,48px);padding:0 clamp(26px,2.6vw,42px);border:var(--line);border-radius:999px;font-size:clamp(13px,1vw,16px);white-space:nowrap;transition:background .25s,color .25s}
 .btn:hover{background:var(--ink);color:var(--paper)}
-.btn.fill{background:var(--ink);color:var(--paper)}
-.btn.fill:hover{background:var(--paper);color:var(--ink)}
+.btn.fill{background:var(--green);color:var(--ink);font-weight:600}
+.btn.fill:hover{background:var(--ink);color:var(--paper)}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .arrow-link{display:inline-flex;gap:.5em;align-items:center;border-bottom:var(--line);padding-bottom:2px}
 
