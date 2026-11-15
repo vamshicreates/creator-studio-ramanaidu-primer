@@ -387,19 +387,49 @@ def s_orange(sid='orange'):
   <p class="wrap small muted" style="padding-top:18px;max-width:70em">Sources: Union Budget 2026–27 speech (1 Feb 2026), as reported by ANI, Business Today and Inc42; BCG, “From Content to Commerce: Mapping India’s Creator Economy” (WAVES 2025).</p>
 </section>'''
 
-PROFILES = [('creator-room', 'Aspiring Creators', ['No equipment or followers needed', 'A smartphone is enough to start'], 'var(--yellow)'),
-            ('editing', 'Working Creators', ['Studio gear provided', 'Serve a dedicated tribe, not vanity metrics', 'Shoot on Stage 01 and Bay 04'], 'var(--blue)'),
-            ('founder-content', 'Business Owners & Founders', ['Build audience trust for your brand', 'Build enduring media equity'], 'var(--orange)')]
+BEST = [('01', 'Keep your job', 'No need to quit anything. Class is on Sundays, so your week stays yours.', 'y'),
+        ('02', 'Learn and get better', 'Learn the craft, publish between classes, and improve with feedback every week.', 'b'),
+        ('03', 'Build a base', 'Over months, grow an audience in the content space, in your own domain.', 'g')]
+
+CATS = [dict(id='for-professionals', img='creator-room', name='Working Professionals', inc='Software engineers, marketers, designers, accountants', c='var(--yellow)',
+             line='You have a job you know well. Build a content base beside it without quitting.',
+             rows=[('You are', 'Someone in tech, marketing, finance, design or another job, who wants a creator side-base.'),
+                   ('For example', 'A software engineer who explains tech in simple Telugu, or a marketer who breaks down campaigns.'),
+                   ('How it fits your week', 'Class on Sundays, and publishing in the hours between, around your work.'),
+                   ('You leave with', 'A niche from your own field, a calendar that fits around work, and your first published pieces.')]),
+        dict(id='for-teachers', img='demo-day', name='Teachers & Experts', inc='School teachers, tutors, trainers, coaches', c='var(--blue)',
+             line='You already explain well. Learn to do it on camera and reach many more people.',
+             rows=[('You are', 'Someone who teaches, coaches or advises: a school teacher, tutor, trainer or coach.'),
+                   ('For example', 'A school teacher who turns lessons into short videos that students can watch anywhere.'),
+                   ('What you add', 'Scripting, shooting and editing, so your teaching reaches beyond a single classroom.'),
+                   ('You leave with', 'A script-to-publish workflow, comfort on camera, and a plan to earn from classes, courses or consulting.')]),
+        dict(id='for-makers', img='studio-space', name='Makers', inc='Tailors, cooks, artists, craftspeople', c='var(--orange)',
+             line='You make things by hand. Your daily work is already the story people want to see.',
+             rows=[('You are', 'A tailor, cook, artist or craftsperson who works with their hands every day.'),
+                   ('For example', 'A tailor who shows how each outfit is made, from cloth to finished piece.'),
+                   ('How it fits your week', 'Film your work as you do it. The craft is the content, so there is little extra to invent.'),
+                   ('You leave with', 'A way to show your process, a steady posting habit, and an audience that can become customers.')]),
+        dict(id='for-owners', img='founder-content', name='Business Owners', inc='Salons, restaurants, clinics, shops', c='var(--green)',
+             line='You run a business and want customers to know you, not just see your ads.',
+             rows=[('You are', 'The owner of a salon, restaurant, clinic or shop who wants to speak to customers directly.'),
+                   ('For example', 'A clinic owner who answers patients’ common questions on camera.'),
+                   ('What you add', 'Making simple videos in-house, and briefing creators well when you work with them.'),
+                   ('You leave with', 'A content engine for your business, trust with customers, and a clear creator brief.')])]
 
 def s_admissions(sid='admissions'):
-    cards = ''.join(f'''<article class="profile rv d{i}s">{cover(k, t, sizes='(max-width: 820px) 100vw, 33vw')}
-      <div class="body"><span class="num muted">Profile 0{i+1}</span><h3 class="d4">{H.escape(t)}</h3><ul style="--c:{c}">{''.join(f"<li>{x}</li>" for x in pts)}</ul><a class="btn" href="{APPLY}" style="align-self:flex-start">Apply now</a></div></article>''' for i, (k, t, pts, c) in enumerate(PROFILES))
+    best = ''.join(f'<div class="{c} rv d{i}s"><span class="big">{n}</span><span class="grow"></span><h3 class="d4">{t}</h3><p class="small">{p}</p></div>' for i, (n, t, p, c) in enumerate(BEST))
+    cards = ''.join(f'''<article class="profile rv d{i}s">{cover(k["img"], k["name"], sizes='(max-width: 820px) 100vw, 25vw')}
+      <div class="body"><span class="num muted">Profile 0{i+1}</span><h3 class="d4">{H.escape(k["name"])}</h3><ul style="--c:{k["c"]}"><li>{k["inc"]}</li></ul><a class="btn" href="#{k["id"]}" style="align-self:flex-start">See details</a></div></article>''' for i, k in enumerate(CATS))
+    det = ''.join(f'''<article class="cat rv" id="{k["id"]}"><div class="k" style="background:{k["c"]}"><span class="num">Profile 0{i+1}</span><h3 class="d3">{H.escape(k["name"])}</h3><p>{k["line"]}</p></div><dl class="cd">{''.join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in k["rows"])}</dl></article>''' for i, k in enumerate(CATS))
     dates = [('1 Nov', 'Applications', 'Applications open', '2026'), ('30 Nov', 'Applications', 'Applications close', '2026'),
              ('4 Dec', 'Week 1', 'Cohort begins', '2026'), ('Early Apr', 'Finale', 'Demo Day & studio showcase', '2027')]
     dl = ''.join(f'<li class="rv"><span class="d4">{a}</span><span class="small muted" style="text-transform:uppercase;letter-spacing:.06em">{b}</span><span>{c}</span><span class="num">{y}</span></li>' for a, b, c, y in dates)
     return f'''<section class="sec pad-b" id="{sid}" aria-labelledby="adm-h">
-  <div class="railed pad-t">{head('Admissions profiles', 'Who Is This For?', side='<p class="lead">Building audience trust, whichever door you walk in from.</p>', c='var(--green)')}</div>
-  <div class="profiles">{cards}</div>
+  <div class="railed pad-t">{head('Who it is for', 'Who Is This Course Best For?', side='<p class="lead">Anyone, in any domain, alongside their job. Software engineer, marketer, teacher, tailor, business owner: if you want to become a creator, this is for you.</p>', c='var(--green)')}</div>
+  <div class="cells" style="--n:3">{best}</div>
+  <div class="sec-head sh2" style="padding-top:clamp(64px,8vw,140px)"><div style="display:grid;gap:clamp(14px,1.4vw,22px)"><p class="eyebrow rv" style="--c:var(--orange)">Four kinds of people this fits</p><h2 class="d2 rv d1s">Find Your Door In.</h2></div><p class="lead rv d2s">Keep your day work, learn on Sundays, publish in between, and build your content base over time.</p></div>
+  <div class="profiles p4">{cards}</div>
+  <div class="cats">{det}</div>
   <div class="sec-head sh2" style="padding-top:clamp(64px,8vw,140px)"><div style="display:grid;gap:clamp(14px,1.4vw,22px)"><p class="eyebrow rv" style="--c:var(--yellow)">Key dates</p><h2 class="d2 rv d1s">Cohort 01.</h2></div><p class="lead rv d2s">Twelve weeks from first idea to Demo Day at Ramanaidu Studios.</p></div>
   <ol class="dates">{dl}</ol>
 </section>'''
@@ -420,7 +450,7 @@ def s_apply():
   </div>
 </section>'''
 
-FAQS = [('Who is this for?', 'Aspiring creators, working creators, and founders building audience trust.'),
+FAQS = [('Who is this for?', 'Anyone who wants to become a creator in their own domain while keeping their job: working professionals, teachers and experts, makers, and business owners.'),
         ('Do I need equipment or followers?', 'No. A smartphone is enough to start. Studio gear (Sony FX, lighting, audio) is provided on the lot.'),
         ('Do I shoot at Ramanaidu Studios?', 'Yes. Weeks 9 and 10 are full-day production shoots on Stage 01 and Bay 04.'),
         ('Is AI included?', 'Yes. Ethical AI for ideation, transcription indexing, and editing automation, keeping your creative judgment in charge.'),
