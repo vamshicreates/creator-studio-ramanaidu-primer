@@ -7,7 +7,7 @@ import json, os, html as H
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIMS = json.load(open(os.path.join(ROOT, 'src', 'dims.json')))
-SITE = 'https://creator-studio-ramanaidu-primer.vercel.app'
+SITE = 'https://creator-school-ramanaidu-studios.vercel.app'
 
 def e(s): return H.escape(s, quote=True)
 
