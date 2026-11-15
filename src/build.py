@@ -48,6 +48,7 @@ ICONS = {
  'zap': '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
  'mic': '<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/>',
  'flag': '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/>',
+ 'quote': '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
  'eye': '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
  'heart': '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
  'share': '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>',
@@ -144,7 +145,7 @@ def page(path, title, desc, body, og='campus-front'):
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/federo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=36">
+<link rel="stylesheet" href="/assets/css/style.css?v=38">
 </head>
 <body>
 <a class="sr" href="#main">Skip to content</a>
@@ -267,29 +268,23 @@ def s_brands():
 
 def s_why_exists(sid='suresh'):
     cats = ''.join(f'<span>{c}</span>' for c in 'Comedy Food Tech Finance Fashion Travel Music Podcasts Education Gaming'.split())
-    slides = [
-        ('suresh-statement', 'D. Suresh Babu speaking',
-         '<span class="qm" aria-hidden="true">“</span><p class="q">Hence we have pioneered a curriculum in content creation for the new age digitalpreneurs. Today, individual creators are the new studios.</p><p class="who"><b>D. Suresh Babu</b><span class="small">Managing Director, Suresh Productions &amp; Ramanaidu Studios</span></p>'),
-        ('podcast', 'A creator recording a podcast in a studio',
-         '<p class="num muted">01 · The belief</p><h3 class="d3">Creators Are The Next Superstars.</h3><p>D. Suresh Babu believes the biggest stars of the next decade will be content creators, standing alongside the film stars this studio has made for 60 years.</p>'),
-        ('founder-content', 'A founder filming content',
-         f'<p class="num muted">02 · The opportunity</p><h3 class="d3">Film Is One Kind Of Content.</h3><p>Cinema is one format. Creators can build across many categories at once, and Creator School brings all of them under one roof.</p><div class="chips">{cats}</div>'),
-        ('phase3', 'A crew shooting on a green-screen set',
-         '<p class="num muted">03 · The promise</p><h3 class="d3">We Will Help You Become A Creator.</h3><p>Six decades of storytelling, a real studio lot and working mentors, put to work for people who want to create.</p>'),
+    quad = [
+        ('y', 'quote', 'Statement', 'Individual creators are the <mark>new studios.</mark>',
+         '<p class="small hm">Hence we have pioneered a curriculum in content creation for the new age digitalpreneurs.</p><p class="small"><b style="font-weight:500">D. Suresh Babu</b><br>Managing Director, Suresh Productions &amp; Ramanaidu Studios</p>'),
+        ('b', 'star', 'Belief', 'Creators Are The <mark>Next Superstars.</mark>',
+         '<p class="small hm">D. Suresh Babu believes the biggest stars of the next decade will be content creators, standing alongside the film stars this studio has made for 60 years.</p>'),
+        ('o', 'layers', 'Opportunity', 'Film Is <mark>One Kind</mark> Of Content.',
+         f'<p class="small hm">Cinema is one format. Creators can build across many categories at once, and Creator School brings all of them under one roof.</p><div class="chips hm">{cats}</div>'),
+        ('g', 'flag', 'Promise', 'We Will Help You <mark>Become A Creator.</mark>',
+         '<p class="small hm">Six decades of storytelling, a real studio lot and working mentors, put to work for people who want to create.</p>'),
     ]
-    sl = ''.join(f'<div class="slide" role="group" aria-roledescription="slide" aria-label="{i+1} of {len(slides)}">{cover(k, a, sizes="(max-width: 820px) 100vw, 30vw")}<div class="body">{b}</div></div>' for i, (k, a, b) in enumerate(slides))
-    return f'''<section class="sec" id="{sid}" aria-labelledby="why-h">
+    q = ''.join(f'<div class="{c} rv d{i}s"><div class="top"><span class="num">0{i+1} · {lab}</span>{ico(ic)}</div><span class="grow"></span><h3 class="d3">{h}</h3>{body}</div>' for i, (c, ic, lab, h, body) in enumerate(quad))
+    return f'''<section class="sec pad-b" id="{sid}" aria-labelledby="why-h">
   <div class="railed pad-t">
     <div class="sec-head sh2" style="padding-bottom:clamp(40px,5vw,80px)"><div style="display:grid;gap:clamp(14px,1.4vw,22px)"><p class="eyebrow rv" style="--c:var(--green)">Why Creator School exists</p><h2 class="d2 rv d1s" id="why-h">Why Ramanaidu Studios Started Creator School.</h2></div>
     <p class="lead rv d2s hm">Ramanaidu Studios has made films for 60 years. Creator School is the studio’s own answer to a new kind of storytelling, where individual creators are the new studios.</p></div>
   </div>
-  <div data-carousel aria-roledescription="carousel" aria-label="Why Creator School exists">
-  <div class="carousel">
-    <div class="side"></div>
-    <div class="stage"><div class="slides">{sl}</div></div>
-  </div>
-  <div class="ctrl"><div class="bar"><div class="prog"></div><span class="count">01 / 04</span></div><button data-prev aria-label="Previous slide">←</button><button data-next aria-label="Next slide">→</button></div>
-  </div>
+  <div class="cells quad">{q}</div>
 </section>'''
 
 def s_legacy(sid='legacy'):
@@ -314,19 +309,13 @@ MODULES = [('creator-room', 'Story architecture'), ('podcast', 'Audience psychol
            ('phase1', 'Building media equity'), ('demo-day', 'Demo Day & studio showcase')]
 
 def s_welcome():
-    tcol = ['y', 'b', 'o', 'g', 'o', 'y', 'g', 'b']
-    ticon = ['layers', 'eye', 'camera', 'sliders', 'heart', 'share', 'trending', 'award']
-    def tile(i):
-        return f'<div class="mod-tile {tcol[i]}" aria-hidden="true"><span class="sq a"></span><span class="sq b"></span><span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">{ICONS[ticon[i]]}</svg></span></div>'
-    figs = ''.join(f'<figure>{tile(i)}<figcaption><span class="num">0{i+1}</span><span>{H.escape(t)}</span></figcaption></figure>' for i, (k, t) in enumerate(MODULES))
     return f'''<section class="sec" id="hero2" aria-labelledby="wel-h">
   <div class="rule draw" style="margin:0 var(--m)"></div>
   <div class="strip-head">
-    <p class="eyebrow rv" style="--c:var(--orange)">Eight things you will learn</p>
+    <p class="eyebrow rv" style="--c:var(--orange)">Cohort 01 · Hyderabad</p>
     <h2 class="d2 rv d1s" id="wel-h">Welcome To The<br>Content Creation World.</h2>
     <div class="btns rv d2s" style="justify-content:center"><a class="btn fill" href="{APPLY}">Apply for Cohort 01</a><a class="btn" href="/syllabus">See the syllabus</a></div>
   </div>
-  <div class="strip"><div class="strip-track">{figs}{figs.replace('<figure>', '<figure aria-hidden="true">')}</div></div>
 </section>'''
 
 def s_lot(sid='lot'):
