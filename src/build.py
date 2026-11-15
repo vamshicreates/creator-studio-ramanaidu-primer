@@ -145,7 +145,7 @@ def page(path, title, desc, body, og='campus-front'):
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/federo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=38">
+<link rel="stylesheet" href="/assets/css/style.css?v=39">
 </head>
 <body>
 <a class="sr" href="#main">Skip to content</a>
@@ -309,13 +309,13 @@ MODULES = [('creator-room', 'Story architecture'), ('podcast', 'Audience psychol
            ('phase1', 'Building media equity'), ('demo-day', 'Demo Day & studio showcase')]
 
 def s_welcome():
-    return f'''<section class="sec" id="hero2" aria-labelledby="wel-h">
-  <div class="rule draw" style="margin:0 var(--m)"></div>
-  <div class="strip-head">
-    <p class="eyebrow rv" style="--c:var(--orange)">Cohort 01 · Hyderabad</p>
-    <h2 class="d2 rv d1s" id="wel-h">Welcome To The<br>Content Creation World.</h2>
-    <div class="btns rv d2s" style="justify-content:center"><a class="btn fill" href="{APPLY}">Apply for Cohort 01</a><a class="btn" href="/syllabus">See the syllabus</a></div>
-  </div>
+    tcol = ['y', 'b', 'o', 'g', 'o', 'y', 'g', 'b']
+    ticon = ['layers', 'eye', 'camera', 'sliders', 'heart', 'share', 'trending', 'award']
+    cells = ''.join(f'<div class="{tcol[i]} rv d{i%4}s"><div class="top"><span class="num">0{i+1}</span>{ico(ticon[i])}</div><span class="grow"></span><h3 class="d4">{H.escape(t)}</h3></div>' for i, (k, t) in enumerate(MODULES))
+    return f'''<section class="sec pad-b" id="hero2" aria-labelledby="wel-h">
+  <div class="railed pad-t">{head('What you will learn', 'Welcome To The Content Creation World.', side='<p class="lead hm">From story to audience to brand deals, taught inside a working studio.</p>', c='var(--orange)')}</div>
+  <div class="cells learn" style="--n:4">{cells}</div>
+  <div class="wrap btns rv" style="padding-top:clamp(28px,3vw,48px)"><a class="btn fill" href="{APPLY}">Apply for Cohort 01</a><a class="btn" href="/syllabus">See the full syllabus</a></div>
 </section>'''
 
 def s_lot(sid='lot'):
@@ -373,7 +373,7 @@ def s_why(sid='why'):
 
 def s_join(sid='join'):
     steps = [('By 30 Nov 2026', 'Apply For Free', 'Applications opened on 1 November. Applying costs nothing.', True),
-             ('Selection', 'Get Selected', 'Tuition is paid only after formal selection.', False),
+             ('Selection', 'Get Selected', 'Formal selection decides who joins Cohort 01.', False),
              ('4 Dec 2026', 'Start Week 1', 'Walk into Ramanaidu Studios, Hyderabad, for your first week.', False),
              ('12 weeks', 'Learn & Create', 'Script, shoot, edit and publish, with full-day shoots on the lot.', False),
              ('Early Apr 2027', 'Demo Day', 'Show your work at the studio showcase.', False)]
@@ -631,8 +631,8 @@ def build():
     pages = {
         'index.html': page('/', 'Creator School at Ramanaidu Studios, Hyderabad',
             'Creators’ Studio by Ramanaidu: a 12-week creator program inside Ramanaidu Studios, Hyderabad. Cohort 01 begins 4 Dec 2026.',
-            '\n'.join([s_hero(), s_why_exists(), s_why(), s_legacy(), s_mentors(), s_masterclasses(), s_brands(), s_welcome(), s_advantages(),
-                       s_join(), s_orange(), s_whofor(), s_admissions(), s_apply(), s_faq(), s_explore(), FINAL()])),
+            '\n'.join([s_hero(), s_why_exists(), s_why(), s_orange(), s_legacy(), s_mentors(), s_masterclasses(), s_welcome(), s_brands(), s_advantages(),
+                       s_whofor(), s_join(), s_apply(), s_faq(), FINAL()])),
         'why-us.html': page('/why-us', 'Why Ramanaidu Studios | Creator School',
             'Why Ramanaidu Studios started Creator School: 60 years in films, then a film school, now a creator school.',
             '\n'.join([phero('Why Ramanaidu Studios', 'Why Ramanaidu Studios.', 'Sixty years of films, a film school on a working lot, and now a school for content creators.', 'suresh', 'D. Suresh Babu', pos='50% 20%'),
