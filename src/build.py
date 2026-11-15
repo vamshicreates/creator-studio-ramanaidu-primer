@@ -115,7 +115,7 @@ def page(path, title, desc, body, og='campus-front'):
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/federo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=18">
+<link rel="stylesheet" href="/assets/css/style.css?v=19">
 </head>
 <body>
 <a class="sr" href="#main">Skip to content</a>
@@ -124,7 +124,7 @@ def page(path, title, desc, body, og='campus-front'):
 {body}
 </main>
 {footer()}
-<script src="/assets/js/main.js?v=18" defer></script>
+<script src="/assets/js/main.js?v=19" defer></script>
 </body>
 </html>
 '''
@@ -221,14 +221,14 @@ def s_brands():
                 else f'<span class="wm">{name}</span>')
         cells += f'<div class="brand {cls}"><div class="logo">{mark}</div><p class="small muted">{cat}</p></div>'
     steps = ''.join(f'<li><span class="num muted">0{i+1}</span><b>{t}</b><span class="small muted">{d}</span></li>' for i, (t, d) in enumerate([
-        ('Collaborate', 'Work with real brands on real briefs during your cohort.'),
-        ('Create', 'Plan, shoot and publish content made for a brand, not just for yourself.'),
-        ('Get exposure', 'Build a portfolio and relationships that stay with you after the cohort.'),
+        ('Pick a brand', 'Choose a brand you like and come up with ideas, scripts and concepts in your own style.'),
+        ('Pitch it', 'When we are confident in your idea, we share it with the brand.'),
+        ('Make it', 'If the brand likes it, you execute the video, with real exposure and a portfolio piece.'),
     ]))
     return f'''<section class="sec" id="brands" aria-labelledby="br-h">
   <div class="railed pad-t">
     <div class="sec-head sh2"><div style="display:grid;gap:clamp(14px,1.4vw,22px)"><p class="eyebrow rv" style="--c:var(--orange)">Create for brands</p><h2 class="d2 rv d1s" id="br-h">Content Creation Is Not Just For Yourself.</h2></div>
-    <p class="lead rv d2s">When you join the cohort, you get hands-on experience and exposure creating content for brands, by collaborating and associating with them.</p></div>
+    <p class="lead rv d2s">Pick a brand you like and create for it in your own style. If the brand likes your idea, you make it together, so you get hands-on experience and exposure working with brands.</p></div>
     <div class="cells brands rv" style="--n:3">{cells}</div>
     <ol class="brand-steps rv">{steps}</ol>
   </div>
@@ -481,12 +481,12 @@ def s_learn():
             ('04 · Affiliate marketing', 'Earn on what you recommend.'),
             ('05 · Your services', 'Calls, consultation and workshops.'),
             ('06 · Consult for brands', 'Advise brands on content.')], 3)),
-        ('Hands-on work with real brands', 'Brand Collaboration', ml([
-            ('01 · Read the brief', 'Understand a brand, its audience and what it wants from content.'),
-            ('02 · Associate with the brand', 'Collaborate and associate with real brands during your cohort.'),
-            ('03 · Create for the brand', 'Script, shoot, edit and publish content made for a brand, not just for yourself.'),
-            ('04 · Deliver and get feedback', 'Present your work to the brand and improve on their feedback.'),
-            ('05 · Build your portfolio', 'Leave the cohort with brand work and relationships you can build on.')], 3)),
+        ('How a working creator creates for a brand', 'Brand Collaboration', ml([
+            ('01 · Pick a brand you like', 'Choose any brand you genuinely connect with.'),
+            ('02 · Build the concept', 'Come up with the idea, script, concept and shoot plan, all in your own style.'),
+            ('03 · Pitch it', 'We review your idea. Once we are confident in it, we share it with the brand.'),
+            ('04 · Execute if the brand likes it', 'If the brand says yes, you make the video with them.'),
+            ('05 · Use everything you learned', 'If a brand approached you tomorrow, you would know exactly how to create for it.')], 3)),
     ]
     cols = ['var(--yellow)', 'var(--blue)', 'var(--orange)', 'var(--green)', 'var(--yellow)', 'var(--blue)', 'var(--orange)']
     m = ''.join(f'<article class="module" id="module-{i+1}"><div class="k rv"><p class="eyebrow" style="--c:{cols[i]}">Module 0{i+1}</p><h3 class="d3">{t}</h3><p class="muted">{s}</p></div><div class="rv d1s">{body}</div></article>' for i, (s, t, body) in enumerate(mods))
