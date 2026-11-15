@@ -140,7 +140,7 @@ def page(path, title, desc, body, og='campus-front'):
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/federo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=29">
+<link rel="stylesheet" href="/assets/css/style.css?v=30">
 </head>
 <body>
 <a class="sr" href="#main">Skip to content</a>
@@ -254,7 +254,7 @@ def s_brands():
     ]))
     return f'''<section class="sec" id="brands" aria-labelledby="br-h">
   <div class="railed pad-t">
-    <div class="sec-head sh2"><div style="display:grid;gap:clamp(14px,1.4vw,22px)"><p class="eyebrow rv" style="--c:var(--orange)">Create for brands</p><h2 class="d2 rv d1s" id="br-h">Content Creation Is Not Just For Yourself.</h2></div>
+    <div class="sec-head sh2"><div style="display:grid;gap:clamp(14px,1.4vw,22px)"><p class="eyebrow rv" style="--c:var(--orange)">Create for brands</p><h2 class="d2 rv d1s" id="br-h" style="color:var(--blue)">Content Creation Is Not Just For Yourself.</h2></div>
     <p class="lead rv d2s hm">Pick a brand you like and create for it in your own style. If the brand likes your idea, you make it together, so you get hands-on experience and exposure working with brands.</p></div>
     <div class="cells brands rv" style="--n:3">{cells}</div>
     <ol class="brand-steps rv">{steps}</ol>
