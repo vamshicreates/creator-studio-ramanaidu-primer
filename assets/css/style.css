@@ -531,3 +531,6 @@ main{display:block}
   .cells.brands{--n:2!important}
   .ic{width:44px;height:44px}
 }
+
+/* Video frame: blue border so it stands out */
+.video,.video.has-video{border:clamp(4px,.5vw,8px) solid var(--blue);box-shadow:0 0 0 1px var(--ink)}
