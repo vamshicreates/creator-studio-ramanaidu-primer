@@ -37,7 +37,7 @@ MENU = [
     ('Why Creator School', 'var(--yellow)', [('/why-us', 'Why Ramanaidu Studios'), ('/why-create', 'Why become a creator')]),
     ('The Program', 'var(--blue)', [('/syllabus', 'Syllabus · 7 modules'), ('/syllabus#curriculum', 'The 12-week sprint'), ('/creators', 'Creators who made it big')]),
     ('Mentors & The Lot', 'var(--orange)', [('/mentors', 'Mentors & masterclasses'), ('/mentors#lot', 'Shoot on the real lot')]),
-    ('Admissions', 'var(--green)', [('/admissions', 'Who it is for & key dates'), ('/admissions#apply', 'Apply & tuition'), ('/faqs', 'FAQs')]),
+    ('Admissions', 'var(--green)', [('/who-is-this-for', 'Who it is for'), ('/admissions', 'Key dates'), ('/admissions#apply', 'Apply & tuition'), ('/faqs', 'FAQs')]),
 ]
 
 def nav():
@@ -82,7 +82,7 @@ def footer():
       <div><h4>Explore</h4>
         <a href="/why-us">Why Ramanaidu Studios</a><a href="/why-create">Why create</a><a href="/syllabus">Syllabus</a><a href="/syllabus#curriculum">Curriculum</a><a href="/creators">Creators</a></div>
       <div><h4>&nbsp;</h4>
-        <a href="/mentors">Mentors</a><a href="/mentors#lot">The Lot</a><a href="/admissions">Admissions</a><a href="/faqs">FAQs</a><a href="{APPLY}">Apply</a></div>
+        <a href="/mentors">Mentors</a><a href="/mentors#lot">The Lot</a><a href="/who-is-this-for">Who it is for</a><a href="/admissions">Admissions</a><a href="/faqs">FAQs</a><a href="{APPLY}">Apply</a></div>
     </div>
     <div class="small">
       <p><b style="font-weight:500">Creators’ Studio by Ramanaidu</b><br>Ramanaidu Studios, Jubilee Hills, Hyderabad (Est. 1964)</p>
@@ -115,7 +115,7 @@ def page(path, title, desc, body, og='campus-front'):
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/federo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=21">
+<link rel="stylesheet" href="/assets/css/style.css?v=22">
 </head>
 <body>
 <a class="sr" href="#main">Skip to content</a>
@@ -416,21 +416,35 @@ CATS = [dict(id='for-professionals', img='creator-room', name='Working Professio
                    ('What you add', 'Making simple videos in-house, and briefing creators well when you work with them.'),
                    ('You leave with', 'A content engine for your business, trust with customers, and a clear creator brief.')])]
 
-def s_admissions(sid='admissions'):
+WHO_URL = '/who-is-this-for'
+
+def s_whofor_full(sid='who-detail'):
     best = ''.join(f'<div class="{c} rv d{i}s"><span class="big">{n}</span><span class="grow"></span><h3 class="d4">{t}</h3><p class="small">{p}</p></div>' for i, (n, t, p, c) in enumerate(BEST))
     cards = ''.join(f'''<article class="profile rv d{i}s">{cover(k["img"], k["name"], sizes='(max-width: 820px) 100vw, 25vw')}
       <div class="body"><span class="num muted">Profile 0{i+1}</span><h3 class="d4">{H.escape(k["name"])}</h3><ul style="--c:{k["c"]}"><li>{k["inc"]}</li></ul><a class="btn" href="#{k["id"]}" style="align-self:flex-start">See details</a></div></article>''' for i, k in enumerate(CATS))
     det = ''.join(f'''<article class="cat rv" id="{k["id"]}"><div class="k" style="background:{k["c"]}"><span class="num">Profile 0{i+1}</span><h3 class="d3">{H.escape(k["name"])}</h3><p>{k["line"]}</p></div><dl class="cd">{''.join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in k["rows"])}</dl></article>''' for i, k in enumerate(CATS))
-    dates = [('1 Nov', 'Applications', 'Applications open', '2026'), ('30 Nov', 'Applications', 'Applications close', '2026'),
-             ('4 Dec', 'Week 1', 'Cohort begins', '2026'), ('Early Apr', 'Finale', 'Demo Day & studio showcase', '2027')]
-    dl = ''.join(f'<li class="rv"><span class="d4">{a}</span><span class="small muted" style="text-transform:uppercase;letter-spacing:.06em">{b}</span><span>{c}</span><span class="num">{y}</span></li>' for a, b, c, y in dates)
-    return f'''<section class="sec pad-b" id="{sid}" aria-labelledby="adm-h">
-  <div class="railed pad-t">{head('Who it is for', 'Who Is This Course Best For?', side='<p class="lead">Anyone, in any domain, alongside their job. Software engineer, marketer, teacher, tailor, business owner: if you want to become a creator, this is for you.</p>', c='var(--green)')}</div>
+    return f'''<section class="sec pad-b" id="{sid}" aria-labelledby="who-h">
   <div class="cells" style="--n:3">{best}</div>
   <div class="sec-head sh2" style="padding-top:clamp(64px,8vw,140px)"><div style="display:grid;gap:clamp(14px,1.4vw,22px)"><p class="eyebrow rv" style="--c:var(--orange)">Four kinds of people this fits</p><h2 class="d2 rv d1s">Find Your Door In.</h2></div><p class="lead rv d2s">Keep your day work, learn on Sundays, publish in between, and build your content base over time.</p></div>
   <div class="profiles p4">{cards}</div>
   <div class="cats">{det}</div>
-  <div class="sec-head sh2" style="padding-top:clamp(64px,8vw,140px)"><div style="display:grid;gap:clamp(14px,1.4vw,22px)"><p class="eyebrow rv" style="--c:var(--yellow)">Key dates</p><h2 class="d2 rv d1s">Cohort 01.</h2></div><p class="lead rv d2s">Twelve weeks from first idea to Demo Day at Ramanaidu Studios.</p></div>
+</section>'''
+
+def s_whofor(sid='who'):
+    cols = ['y', 'b', 'o', 'g']
+    cs = ''.join(f'<a class="{cols[i]} rv d{i}s" href="{WHO_URL}#{k["id"]}"><span class="big">0{i+1}</span><span class="grow"></span><h3 class="d4">{H.escape(k["name"])}</h3><p class="small">{k["inc"]}</p></a>' for i, k in enumerate(CATS))
+    return f'''<section class="sec pad-b" id="{sid}" aria-labelledby="who-h">
+  <div class="railed pad-t">{head('Who it is for', 'Who Is This Course For?', side='<p class="lead">Anyone, in any domain, alongside their job.</p>', c='var(--green)')}</div>
+  <div class="cells" style="--n:4">{cs}</div>
+  <div class="wrap btns rv" style="padding-top:clamp(28px,3vw,48px)"><a class="btn fill" href="{WHO_URL}">Learn more</a><a class="btn" href="{APPLY}">Apply for Cohort 01</a></div>
+</section>'''
+
+def s_admissions(sid='admissions'):
+    dates = [('1 Nov', 'Applications', 'Applications open', '2026'), ('30 Nov', 'Applications', 'Applications close', '2026'),
+             ('4 Dec', 'Week 1', 'Cohort begins', '2026'), ('Early Apr', 'Finale', 'Demo Day & studio showcase', '2027')]
+    dl = ''.join(f'<li class="rv"><span class="d4">{a}</span><span class="small muted" style="text-transform:uppercase;letter-spacing:.06em">{b}</span><span>{c}</span><span class="num">{y}</span></li>' for a, b, c, y in dates)
+    return f'''<section class="sec pad-b" id="{sid}" aria-labelledby="adm-h">
+  <div class="railed pad-t"><div class="sec-head sh2"><div style="display:grid;gap:clamp(14px,1.4vw,22px)"><p class="eyebrow rv" style="--c:var(--yellow)">Key dates</p><h2 class="d2 rv d1s" id="adm-h">Cohort 01.</h2></div><p class="lead rv d2s">Twelve weeks from first idea to Demo Day at Ramanaidu Studios.</p></div></div>
   <ol class="dates">{dl}</ol>
 </section>'''
 
@@ -592,7 +606,7 @@ def build():
         'index.html': page('/', 'Creator School at Ramanaidu Studios, Hyderabad',
             'Creators’ Studio by Ramanaidu: a 12-week creator program inside Ramanaidu Studios, Hyderabad. Cohort 01 begins 4 Dec 2026.',
             '\n'.join([s_hero(), s_why_exists(), s_why(), s_legacy(), s_mentors(), s_masterclasses(), s_brands(), s_welcome(), s_lot(), s_advantages(),
-                       s_join(), s_orange(), s_admissions(), s_apply(), s_faq(), s_explore(), FINAL()])),
+                       s_join(), s_orange(), s_whofor(), s_admissions(), s_apply(), s_faq(), s_explore(), FINAL()])),
         'why-us.html': page('/why-us', 'Why Ramanaidu Studios | Creator School',
             'Why Ramanaidu Studios started Creator School: 60 years in films, then a film school, now a creator school.',
             '\n'.join([phero('Why Ramanaidu Studios', 'Why Ramanaidu Studios.', 'Sixty years of films, a film school on a working lot, and now a school for content creators.', 'suresh', 'D. Suresh Babu', pos='50% 20%'),
@@ -616,7 +630,11 @@ def build():
         'admissions.html': page('/admissions', 'Admissions | Creator School',
             'Who Creator School is for, Cohort 01 key dates, and how admissions and tuition work: apply free, pay only if selected.',
             '\n'.join([phero('Admissions', 'Admissions.', 'Apply free by 30 November 2026. Tuition is paid only after formal selection.', 'editing', 'Creators editing together'),
-                       s_admissions(), s_apply(), FINAL()]), og='editing'),
+                       s_whofor(), s_admissions(), s_apply(), FINAL()]), og='editing'),
+        'who-is-this-for.html': page('/who-is-this-for', 'Who Is This For | Creator School',
+            'Who Creator School is for: anyone who wants to become a creator in any domain while keeping their job. Working professionals, teachers, makers and business owners.',
+            '\n'.join([phero('Who it is for', 'Who Is This Course For?', 'Anyone, in any domain, alongside their job. Software engineer, marketer, teacher, tailor, business owner: if you want to become a creator, this is for you.', 'creator-room', 'A creator at a desk with a camera', cells=((1,1,'g'),(0,3,'y'),(2,4,'o'))),
+                       s_whofor_full(), s_apply(), FINAL()]), og='creator-room'),
         'faqs.html': page('/faqs', 'FAQs | Creator School',
             'Answers to common questions about Creator School at Ramanaidu Studios: equipment, shoots, AI and payment.',
             '\n'.join([phero('FAQs', 'Before You Hit Record.', 'Answers to the questions applicants ask us most.', 'phase2', 'A Creator School session', cells=((2,1,'b'),(0,2,'y'))),
