@@ -120,7 +120,6 @@ def footer():
     </div>
     <div class="base"><span>© 2026 Creators’ Studio by Ramanaidu. All Rights Reserved.</span><span>Cohort 01 · Applications open 1 Nov 2026</span></div>
   </div>
-  <div class="r">{cover('podcast', 'A two-person podcast recording in a studio', sizes='(max-width: 820px) 100vw, 58vw')}</div>
 </footer>'''
 
 FONTS = 'https://fonts.googleapis.com/css2?family=Federo&family=Inter+Tight:wght@400;500;600&display=swap'
@@ -145,7 +144,7 @@ def page(path, title, desc, body, og='campus-front'):
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/federo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=33">
+<link rel="stylesheet" href="/assets/css/style.css?v=34">
 </head>
 <body>
 <a class="sr" href="#main">Skip to content</a>

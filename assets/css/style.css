@@ -565,3 +565,7 @@ main{display:block}
   .flow .fs{padding:20px var(--m)}
   .split .media:has(.flow){padding:0;border:0}
 }
+
+/* Footer: photo removed, single column */
+.foot{grid-template-columns:1fr}
+.foot .l{max-width:none}
