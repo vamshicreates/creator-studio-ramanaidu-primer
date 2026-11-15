@@ -428,8 +428,11 @@ main{display:block}
   .phero-grid .cover{border-left:0;border-top:var(--line)}
   .sec-head.sh2,.blocks-head{grid-template-columns:1fr}
   .blocks-head{margin-right:0;border-right:0}
-  .row{grid-template-columns:1fr 120px;grid-template-areas:"k c" "v c"}
-  .row .k{grid-area:k}.row .v{grid-area:v}.row .cover{grid-area:c;align-self:start}
+  .row{grid-template-columns:1fr;grid-template-areas:"c" "k" "v";gap:14px;padding:28px 0 34px}
+  .row .k{grid-area:k}.row .v{grid-area:v;gap:6px}.row .cover{grid-area:c;align-self:start;justify-self:stretch;aspect-ratio:4/5;max-height:560px;border:var(--line)}
+  .row .cover img{object-position:50% 18%}
+  .row .k .d4{font-size:32px}
+  .row .v p:first-child{font-size:18px;line-height:1.4}
   .row::before{width:100%!important}
   .carousel{grid-template-columns:1fr}
   .carousel .side{height:14px;border-right:0;border-bottom:var(--line)}

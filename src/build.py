@@ -140,7 +140,7 @@ def page(path, title, desc, body, og='campus-front'):
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/federo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=27">
+<link rel="stylesheet" href="/assets/css/style.css?v=28">
 </head>
 <body>
 <a class="sr" href="#main">Skip to content</a>
@@ -202,7 +202,7 @@ def s_mentors(sid='mentors'):
     rows = ''.join(f'''<div class="row draw" style="--rw:{w}">
       <div class="k rv"><span class="num muted">Mentor 0{i+1}</span><h3 class="d4">{n}</h3></div>
       <div class="v rv d1s"><p>{r}</p><p class="small muted">Direct mentorship &amp; masterclasses</p></div>
-      {cover(k, n, sizes='(max-width: 820px) 120px, 22vw')}
+      {cover(k, n, sizes='(max-width: 820px) 100vw, 22vw')}
     </div>''' for i, (k, n, r) in enumerate(MENTORS) for w in [('38%', '62%', '100%')[i]])
     return f'''<section class="sec" id="{sid}" aria-labelledby="men-h">
   <div class="railed pad-t">
