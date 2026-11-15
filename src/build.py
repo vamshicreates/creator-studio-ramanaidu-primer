@@ -115,7 +115,7 @@ def page(path, title, desc, body, og='campus-front'):
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/federo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=19">
+<link rel="stylesheet" href="/assets/css/style.css?v=20">
 </head>
 <body>
 <a class="sr" href="#main">Skip to content</a>
@@ -124,7 +124,7 @@ def page(path, title, desc, body, og='campus-front'):
 {body}
 </main>
 {footer()}
-<script src="/assets/js/main.js?v=19" defer></script>
+<script src="/assets/js/main.js?v=20" defer></script>
 </body>
 </html>
 '''
@@ -186,22 +186,24 @@ def s_mentors(sid='mentors'):
   <div class="rows">{rows}</div>
 </section>'''
 
-GUESTS = [('abhigna', 'Abhigna Vuthuluri'), ('kaushik', 'Kaushik K'), ('vamsi', 'Vamsi Kurapati'),
-          ('dedeepya', 'Dedeepya Abbagani'), ('ajay', 'Ajay @ Aye Jude')]
+GUESTS = [
+    ('dedeepya', 'Dedeepya Abbagani', 'Working creator', 4, 'Finding your niche, and sticking with it'),
+    ('ajay', 'Ajay (Aye Jude)', 'Pilot turned travel and aviation vlogger', 6, 'Turning real experiences into stories people watch'),
+    ('abhigna', 'Abhigna Vuthuluri', 'Actor, YouTuber and lifestyle creator', 8, 'Building a personal brand: consistency and collaboration'),
+    ('vamsi', 'Vamsi Kurapati', 'Telugu business podcast host', 11, 'From content to business: monetising what you build'),
+]
 
 def s_masterclasses():
     cards = ''.join(f'''<article class="mc">{cover(k, n, sizes='(max-width: 820px) 70vw, 22vw')}
-      <div class="info"><span class="num muted">Masterclass 0{i+1}</span><h3 class="d4">{n}</h3><p class="small muted">Details dropping soon</p></div></article>''' for i, (k, n) in enumerate(GUESTS))
-    cards += '''<article class="mc mystery"><div class="cover"><span aria-hidden="true">?</span></div>
-      <div class="info"><span class="num">Special panel</span><h3 class="d4">To Be Revealed</h3><p class="small">Details dropping soon</p></div></article>'''
+      <div class="info"><span class="num">Week {w} · Guest lecture 0{i+1}</span><h3 class="d4">{n}</h3><p class="small muted">{r}</p><p class="small"><b>Topic:</b> {t}</p><p class="small muted">2-hour interaction with the cohort</p></div></article>''' for i, (k, n, r, w, t) in enumerate(GUESTS))
     return f'''<section class="sec pad" id="masterclasses" aria-labelledby="mc-h">
   <div class="strip-head" style="padding-top:0">
-    <p class="eyebrow rv" style="--c:var(--yellow)">Working creator masterclasses</p>
+    <p class="eyebrow rv" style="--c:var(--yellow)">Guest lectures · 4 working creators</p>
     <h2 class="d2 rv d1s" id="mc-h">Learn From Creators<br>Who Are Doing It Now.</h2>
   </div>
   <div data-rail>
     <div class="mrail rv">{cards}</div>
-    <div class="rail-ctrl"><span class="small muted">Drag or use the arrows to explore</span><div class="arrows"><button data-dir="-1" aria-label="Previous">←</button><button data-dir="1" aria-label="Next">→</button></div></div>
+    <div class="rail-ctrl"><span class="small muted">Four 2-hour Sunday sessions, in weeks 4, 6, 8 and 11</span><div class="arrows"><button data-dir="-1" aria-label="Previous">←</button><button data-dir="1" aria-label="Next">→</button></div></div>
   </div>
 </section>'''
 
@@ -499,10 +501,10 @@ def s_learn():
 </section>'''
 
 def s_curriculum():
-    ph = [('curriculum-phase1', 'Phase 1 · Weeks 1–4', 'Creator Economy & Story Architecture', ['Audience psychology', 'Narrative architecture', 'Attention distribution']),
-          ('curriculum-phase2', 'Phase 2 · Weeks 5–8', 'Production Craft, Sound & AI Pipelines', ['Production craft and sound', 'Ethical AI for ideation', 'Transcription indexing and editing automation, with your creative judgment in charge']),
+    ph = [('curriculum-phase1', 'Phase 1 · Weeks 1–4', 'Creator Economy & Story Architecture', ['Audience psychology', 'Narrative architecture', 'Attention distribution', 'Week 4 guest lecture: Dedeepya Abbagani']),
+          ('curriculum-phase2', 'Phase 2 · Weeks 5–8', 'Production Craft, Sound & AI Pipelines', ['Production craft and sound', 'Ethical AI for ideation', 'Transcription indexing and editing automation, with your creative judgment in charge', 'Guest lectures: Aye Jude (week 6), Abhigna Vuthuluri (week 8)']),
           ('curriculum-phase3', 'Phase 3 · Weeks 9–10', 'The Studio Shoot On Ramanaidu Lot', ['Full-day production shoots on Stage 01 and Bay 04', 'Sony FX, lighting and audio provided on the lot']),
-          ('curriculum-phase4', 'Phase 4 · Weeks 11–12', 'Monetization & Demo Day', ['Direct and indirect revenue streams', 'Build enduring media equity', 'Demo Day & studio showcase'])]
+          ('curriculum-phase4', 'Phase 4 · Weeks 11–12', 'Monetization & Demo Day', ['Direct and indirect revenue streams', 'Build enduring media equity', 'Week 11 guest lecture: Vamsi Kurapati', 'Demo Day & studio showcase'])]
     cards = ''.join(f'''<article class="phase rv d{i}s">{cover(k, t + ' concept image', sizes='(max-width: 820px) 100vw, 25vw')}<div class="body"><span class="num muted">{w}</span><h3 class="d4">{t}</h3><ul class="small">{''.join(f"<li>{x}</li>" for x in pts)}</ul><a class="arrow-link small" href="{APPLY}">Apply now →</a></div></article>''' for i, (k, w, t, pts) in enumerate(ph))
     return f'''<section class="sec pad-b" id="curriculum" aria-labelledby="cur-h">
   <div class="railed pad-t">{head('12-week curriculum sprint', 'The 12-Week Sprint.', side='<p class="lead">Students graduate with work they made, not slides.</p>', c='var(--orange)')}</div>
