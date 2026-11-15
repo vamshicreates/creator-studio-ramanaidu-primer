@@ -140,7 +140,7 @@ def page(path, title, desc, body, og='campus-front'):
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/federo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=30">
+<link rel="stylesheet" href="/assets/css/style.css?v=31">
 </head>
 <body>
 <a class="sr" href="#main">Skip to content</a>
@@ -247,7 +247,7 @@ def s_brands():
         mark = (f'<img src="{src}" alt="{plain} logo" loading="lazy" decoding="async" referrerpolicy="no-referrer">' if src
                 else f'<span class="wm">{name}</span>')
         cells += f'<div class="brand {cls}"><div class="logo">{mark}</div><p class="small muted">{cat}</p></div>'
-    steps = ''.join(f'<li><span class="num muted">0{i+1}</span><b>{t}</b><span class="small muted">{d}</span></li>' for i, (t, d) in enumerate([
+    steps = ''.join(f'<li><div class="top"><span class="num muted">0{i+1}</span>{ico(["store", "send", "video"][i])}</div><b>{t}</b><span class="small muted">{d}</span></li>' for i, (t, d) in enumerate([
         ('Pick a brand', 'Choose a brand you like and come up with ideas, scripts and concepts in your own style.'),
         ('Pitch it', 'When we are confident in your idea, we share it with the brand.'),
         ('Make it', 'If the brand likes it, you execute the video, with real exposure and a portfolio piece.'),
