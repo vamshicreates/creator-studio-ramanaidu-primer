@@ -534,3 +534,7 @@ main{display:block}
 
 /* Video frame: blue border so it stands out */
 .video,.video.has-video{border:clamp(4px,.5vw,8px) solid var(--blue);box-shadow:0 0 0 1px var(--ink)}
+
+/* Coloured icon circles, site palette only */
+.ic.c-y{background:var(--yellow)}.ic.c-b{background:var(--blue)}.ic.c-o{background:var(--orange)}.ic.c-g{background:var(--green)}
+.cells .y .ic,.cells .b .ic,.cells .o .ic,.cells .g .ic,.cells .k .ic{background:var(--paper)}
