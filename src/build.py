@@ -115,7 +115,7 @@ def page(path, title, desc, body, og='campus-front'):
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/federo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=15">
+<link rel="stylesheet" href="/assets/css/style.css?v=16">
 </head>
 <body>
 <a class="sr" href="#main">Skip to content</a>
@@ -124,7 +124,7 @@ def page(path, title, desc, body, og='campus-front'):
 {body}
 </main>
 {footer()}
-<script src="/assets/js/main.js?v=15" defer></script>
+<script src="/assets/js/main.js?v=16" defer></script>
 </body>
 </html>
 '''
@@ -202,6 +202,34 @@ def s_masterclasses():
   <div data-rail>
     <div class="mrail rv">{cards}</div>
     <div class="rail-ctrl"><span class="small muted">Drag or use the arrows to explore</span><div class="arrows"><button data-dir="-1" aria-label="Previous">←</button><button data-dir="1" aria-label="Next">→</button></div></div>
+  </div>
+</section>'''
+
+def s_brands():
+    brands = [
+        ('Kingdom of White', 'https://kingdomofwhite.com/cdn/shop/files/Logo_1_c10dad6c-20b7-41b9-aea2-802278a1ccc6.png?crop=center&height=89&v=1763111153&width=400', 'lg-img', 'Fashion'),
+        ('Mivi', 'https://www.mivi.in/assets/mivi-logo-navbar.png', 'lg-img', 'Audio'),
+        ('Curapod', '/assets/img/brands/curapod.svg', 'lg-img', 'Health tech'),
+        ('Nude Cosmetics', None, 'lg-txt', 'Beauty'),
+        ('Broadway Lifestyle &amp; Experience', 'https://broadwaylive.in/static/assets/static/broadway-footer-logo.18241cc16189.jpg', 'lg-img lg-inv', 'Retail experience'),
+    ]
+    cells = ''
+    for name, src, cls, cat in brands:
+        plain = name.replace('&amp;', '&')
+        mark = (f'<img src="{src}" alt="{plain} logo" loading="lazy" decoding="async" referrerpolicy="no-referrer">' if src
+                else f'<span class="wm">{name}</span>')
+        cells += f'<div class="brand {cls}"><div class="logo">{mark}</div><p class="small muted">{cat}</p></div>'
+    steps = ''.join(f'<li><span class="num muted">0{i+1}</span><b>{t}</b><span class="small muted">{d}</span></li>' for i, (t, d) in enumerate([
+        ('Collaborate', 'Work with real brands on real briefs during your cohort.'),
+        ('Create', 'Plan, shoot and publish content made for a brand, not just for yourself.'),
+        ('Get exposure', 'Build a portfolio and relationships that stay with you after the cohort.'),
+    ]))
+    return f'''<section class="sec" id="brands" aria-labelledby="br-h">
+  <div class="railed pad-t">
+    <div class="sec-head sh2"><div style="display:grid;gap:clamp(14px,1.4vw,22px)"><p class="eyebrow rv" style="--c:var(--orange)">Create for brands</p><h2 class="d2 rv d1s" id="br-h">Content Creation Is Not Just For Yourself.</h2></div>
+    <p class="lead rv d2s">When you join the cohort, you get hands-on experience and exposure creating content for brands, by collaborating and associating with them.</p></div>
+    <div class="cells brands rv" style="--n:5">{cells}</div>
+    <ol class="brand-steps rv">{steps}</ol>
   </div>
 </section>'''
 
@@ -524,7 +552,7 @@ def build():
     pages = {
         'index.html': page('/', 'Creator School at Ramanaidu Studios, Hyderabad',
             'Creators’ Studio by Ramanaidu: a 12-week creator program inside Ramanaidu Studios, Hyderabad. Cohort 01 begins 4 Dec 2026.',
-            '\n'.join([s_hero(), s_why_exists(), s_why(), s_legacy(), s_mentors(), s_masterclasses(), s_welcome(), s_lot(), s_advantages(),
+            '\n'.join([s_hero(), s_why_exists(), s_why(), s_legacy(), s_mentors(), s_masterclasses(), s_brands(), s_welcome(), s_lot(), s_advantages(),
                        s_join(), s_orange(), s_admissions(), s_apply(), s_faq(), s_explore(), FINAL()])),
         'why-us.html': page('/why-us', 'Why Ramanaidu Studios | Creator School',
             'Why Ramanaidu Studios started Creator School: 60 years in films, then a film school, now a creator school.',
