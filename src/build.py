@@ -66,7 +66,7 @@ APPLY = '/admissions#apply'
 MENU = [
     ('Why Creator School', 'var(--yellow)', [('/why-us', 'Why Ramanaidu Studios'), ('/why-create', 'Why become a creator')]),
     ('The Program', 'var(--blue)', [('/syllabus', 'Syllabus · 7 modules'), ('/syllabus#curriculum', 'The 12-week sprint'), ('/creators', 'Creators who made it big')]),
-    ('Mentors & The Lot', 'var(--orange)', [('/mentors', 'Mentors & masterclasses'), ('/mentors#lot', 'Shoot on the real lot')]),
+    ('Mentors', 'var(--orange)', [('/mentors', 'Mentors & masterclasses')]),
     ('Admissions', 'var(--green)', [('/who-is-this-for', 'Who it is for'), ('/admissions', 'Key dates'), ('/admissions#apply', 'Apply & tuition'), ('/faqs', 'FAQs')]),
 ]
 
@@ -112,7 +112,7 @@ def footer():
       <div><h4>Explore</h4>
         <a href="/why-us">Why Ramanaidu Studios</a><a href="/why-create">Why create</a><a href="/syllabus">Syllabus</a><a href="/syllabus#curriculum">Curriculum</a><a href="/creators">Creators</a></div>
       <div><h4>&nbsp;</h4>
-        <a href="/mentors">Mentors</a><a href="/mentors#lot">The Lot</a><a href="/who-is-this-for">Who it is for</a><a href="/admissions">Admissions</a><a href="/faqs">FAQs</a><a href="{APPLY}">Apply</a></div>
+        <a href="/mentors">Mentors</a><a href="/who-is-this-for">Who it is for</a><a href="/admissions">Admissions</a><a href="/faqs">FAQs</a><a href="{APPLY}">Apply</a></div>
     </div>
     <div class="small">
       <p><b style="font-weight:500">Creators’ Studio by Ramanaidu</b><br>Ramanaidu Studios, Jubilee Hills, Hyderabad (Est. 1964)</p>
@@ -144,7 +144,7 @@ def page(path, title, desc, body, og='campus-front'):
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/federo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=35">
+<link rel="stylesheet" href="/assets/css/style.css?v=36">
 </head>
 <body>
 <a class="sr" href="#main">Skip to content</a>
@@ -642,7 +642,7 @@ def build():
     pages = {
         'index.html': page('/', 'Creator School at Ramanaidu Studios, Hyderabad',
             'Creators’ Studio by Ramanaidu: a 12-week creator program inside Ramanaidu Studios, Hyderabad. Cohort 01 begins 4 Dec 2026.',
-            '\n'.join([s_hero(), s_why_exists(), s_why(), s_legacy(), s_mentors(), s_masterclasses(), s_brands(), s_welcome(), s_lot(), s_advantages(),
+            '\n'.join([s_hero(), s_why_exists(), s_why(), s_legacy(), s_mentors(), s_masterclasses(), s_brands(), s_welcome(), s_advantages(),
                        s_join(), s_orange(), s_whofor(), s_admissions(), s_apply(), s_faq(), s_explore(), FINAL()])),
         'why-us.html': page('/why-us', 'Why Ramanaidu Studios | Creator School',
             'Why Ramanaidu Studios started Creator School: 60 years in films, then a film school, now a creator school.',
@@ -663,7 +663,7 @@ def build():
         'mentors.html': page('/mentors', 'Mentors and the lot | Creator School',
             'Mentors D. Suresh Babu, Rana Daggubati and Miheeka Daggubati, working-creator masterclasses, and full-day shoots on the Ramanaidu lot.',
             '\n'.join([phero('Mentors', 'Mentors & The Lot.', 'Direct mentorship, working-creator masterclasses and full-day shoots on a real studio lot.', 'rana', 'Rana Daggubati', pos='50% 22%'),
-                       s_mentors(), s_masterclasses(), s_lot(), FINAL()]), og='rana'),
+                       s_mentors(), s_masterclasses(), FINAL()]), og='rana'),
         'admissions.html': page('/admissions', 'Admissions | Creator School',
             'Who Creator School is for, Cohort 01 key dates, and how admissions and tuition work: apply free, pay only if selected.',
             '\n'.join([phero('Admissions', 'Admissions.', 'Apply free by 30 November 2026. Tuition is paid only after formal selection.', 'editing', 'Creators editing together'),
