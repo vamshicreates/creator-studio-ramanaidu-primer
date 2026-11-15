@@ -48,6 +48,11 @@ ICONS = {
  'zap': '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
  'mic': '<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/>',
  'flag': '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/>',
+ 'eye': '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
+ 'heart': '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
+ 'share': '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>',
+ 'sliders': '<line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/>',
+ 'layers': '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
 }
 import itertools
 _ICC = itertools.cycle(['c-y', 'c-b', 'c-o', 'c-g'])
@@ -140,7 +145,7 @@ def page(path, title, desc, body, og='campus-front'):
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/federo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=31">
+<link rel="stylesheet" href="/assets/css/style.css?v=32">
 </head>
 <body>
 <a class="sr" href="#main">Skip to content</a>
@@ -310,7 +315,11 @@ MODULES = [('creator-room', 'Story architecture'), ('podcast', 'Audience psychol
            ('phase1', 'Building media equity'), ('demo-day', 'Demo Day & studio showcase')]
 
 def s_welcome():
-    figs = ''.join(f'<figure>{cover(k, t, sizes="(max-width: 820px) 50vw, 20vw")}<figcaption><span class="num">0{i+1}</span><span>{H.escape(t)}</span></figcaption></figure>' for i, (k, t) in enumerate(MODULES))
+    tcol = ['y', 'b', 'o', 'g', 'o', 'y', 'g', 'b']
+    ticon = ['layers', 'eye', 'camera', 'sliders', 'heart', 'share', 'trending', 'award']
+    def tile(i):
+        return f'<div class="mod-tile {tcol[i]}" aria-hidden="true"><span class="sq a"></span><span class="sq b"></span><span class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">{ICONS[ticon[i]]}</svg></span></div>'
+    figs = ''.join(f'<figure>{tile(i)}<figcaption><span class="num">0{i+1}</span><span>{H.escape(t)}</span></figcaption></figure>' for i, (k, t) in enumerate(MODULES))
     return f'''<section class="sec" id="hero2" aria-labelledby="wel-h">
   <div class="rule draw" style="margin:0 var(--m)"></div>
   <div class="strip-head">

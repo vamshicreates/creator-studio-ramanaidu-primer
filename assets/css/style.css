@@ -541,3 +541,13 @@ main{display:block}
 /* Coloured icon circles, site palette only */
 .ic.c-y{background:var(--yellow)}.ic.c-b{background:var(--blue)}.ic.c-o{background:var(--orange)}.ic.c-g{background:var(--green)}
 .cells .y .ic,.cells .b .ic,.cells .o .ic,.cells .g .ic,.cells .k .ic{background:var(--paper)}
+
+/* Module tiles: coded visuals in the site palette */
+.mod-tile{position:relative;aspect-ratio:4/5;border:var(--line);display:grid;place-items:center;overflow:hidden;color:var(--ink)}
+.mod-tile.y{background:var(--yellow)}.mod-tile.b{background:var(--blue)}.mod-tile.o{background:var(--orange)}.mod-tile.g{background:var(--green)}
+.mod-tile::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(0,0,0,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.16) 1px,transparent 1px);background-size:25% 20%}
+.mod-tile .ring{position:relative;width:52%;aspect-ratio:1;border-radius:50%;background:var(--paper);border:var(--line);display:grid;place-items:center}
+.mod-tile .ring svg{width:50%;height:50%}
+.mod-tile .sq{position:absolute;width:12%;aspect-ratio:1;border:var(--line)}
+.mod-tile .sq.a{left:12.5%;top:10%;background:var(--paper)}
+.mod-tile .sq.b{right:12.5%;bottom:10%;background:var(--ink)}
