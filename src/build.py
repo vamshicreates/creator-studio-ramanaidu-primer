@@ -140,7 +140,7 @@ def page(path, title, desc, body, og='campus-front'):
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/federo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=26">
+<link rel="stylesheet" href="/assets/css/style.css?v=27">
 </head>
 <body>
 <a class="sr" href="#main">Skip to content</a>
@@ -302,10 +302,6 @@ def s_legacy(sid='legacy'):
     {cover('ramanaidu', 'Dr. D. Ramanaidu', sizes='(max-width: 1100px) 50vw, 25vw')}
     <article class="card rv d1s"><span class="num">02 · Then · Film school</span><div class="t"><h3 class="d4">Ramanaidu Film School</h3><p>The studio starts training the next generation of filmmakers on a working lot.</p></div></article>
     <article class="card y rv d2s"><span class="num">03 · Now · Creator school</span><div class="t"><h3 class="d4">Creator School</h3><p>The same lot opens its doors to content creators. Cohort 01 begins 4 December 2026.</p></div></article>
-    {cover('phase1', 'A Ramanaidu Film School class in session', sizes='(max-width: 1100px) 50vw, 25vw')}
-    <article class="card b rv"><span class="num">Est. 1964</span><div class="t"><h3 class="d3" style="font-size:clamp(40px,4.4vw,74px)">150+ Films</h3><p>In 13 Indian languages, made on and around this lot.</p></div></article>
-    <div class="empty" aria-hidden="true"></div>
-    {cover('curriculum-phase1', 'Students in the Creator Studios lounge classroom', sizes='(max-width: 1100px) 50vw, 25vw')}
   </div>
 </section>'''
 
