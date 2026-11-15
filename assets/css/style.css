@@ -461,7 +461,7 @@ main{display:block}
 .cells.brands>.brand{align-items:center;justify-content:space-between;text-align:center;min-height:clamp(150px,14vw,230px);background:#fff}
 .brand .logo{flex:1;display:flex;align-items:center;justify-content:center;width:100%}
 .brand .logo img{max-width:80%;max-height:clamp(34px,3.6vw,60px);width:auto;height:auto;object-fit:contain}
-.brand.lg-inv .logo img{filter:invert(1);mix-blend-mode:multiply}
+.cells.brands>.brand.lg-dark{background:#000;color:#fff}.cells.brands>.brand.lg-dark .muted{color:#9a9a9a}
 .brand .wm{font-family:var(--display);font-size:clamp(20px,2.2vw,34px);letter-spacing:-.03em;line-height:1}
 .brand-steps{list-style:none;margin:0 var(--m);padding:0;display:grid;grid-template-columns:repeat(3,1fr);border-left:var(--line);border-bottom:var(--line)}
 .brand-steps li{border-right:var(--line);padding:clamp(16px,1.7vw,28px);display:flex;flex-direction:column;gap:8px}

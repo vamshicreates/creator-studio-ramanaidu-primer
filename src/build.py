@@ -115,7 +115,7 @@ def page(path, title, desc, body, og='campus-front'):
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/federo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=16">
+<link rel="stylesheet" href="/assets/css/style.css?v=17">
 </head>
 <body>
 <a class="sr" href="#main">Skip to content</a>
@@ -124,7 +124,7 @@ def page(path, title, desc, body, og='campus-front'):
 {body}
 </main>
 {footer()}
-<script src="/assets/js/main.js?v=16" defer></script>
+<script src="/assets/js/main.js?v=17" defer></script>
 </body>
 </html>
 '''
@@ -207,11 +207,12 @@ def s_masterclasses():
 
 def s_brands():
     brands = [
-        ('Kingdom of White', 'https://kingdomofwhite.com/cdn/shop/files/Logo_1_c10dad6c-20b7-41b9-aea2-802278a1ccc6.png?crop=center&height=89&v=1763111153&width=400', 'lg-img', 'Fashion'),
+        ('Kingdom of White', 'https://kingdomofwhite.com/cdn/shop/files/Logo_1_c10dad6c-20b7-41b9-aea2-802278a1ccc6.png?crop=center&height=89&v=1763111153&width=400', 'lg-img lg-dark', 'Fashion'),
         ('Mivi', 'https://www.mivi.in/assets/mivi-logo-navbar.png', 'lg-img', 'Audio'),
         ('Curapod', '/assets/img/brands/curapod.svg', 'lg-img', 'Health tech'),
         ('Nude Cosmetics', None, 'lg-txt', 'Beauty'),
-        ('Broadway Lifestyle &amp; Experience', 'https://broadwaylive.in/static/assets/static/broadway-footer-logo.18241cc16189.jpg', 'lg-img lg-inv', 'Retail experience'),
+        ('Broadway Lifestyle &amp; Experience', 'https://broadwaylive.in/static/assets/static/broadway-footer-logo.18241cc16189.jpg', 'lg-img lg-dark', 'Retail experience'),
+        ('Localoka', 'https://www.localokalife.com/public/images/popup-logo.png', 'lg-img', 'Local lifestyle'),
     ]
     cells = ''
     for name, src, cls, cat in brands:
@@ -228,7 +229,7 @@ def s_brands():
   <div class="railed pad-t">
     <div class="sec-head sh2"><div style="display:grid;gap:clamp(14px,1.4vw,22px)"><p class="eyebrow rv" style="--c:var(--orange)">Create for brands</p><h2 class="d2 rv d1s" id="br-h">Content Creation Is Not Just For Yourself.</h2></div>
     <p class="lead rv d2s">When you join the cohort, you get hands-on experience and exposure creating content for brands, by collaborating and associating with them.</p></div>
-    <div class="cells brands rv" style="--n:5">{cells}</div>
+    <div class="cells brands rv" style="--n:3">{cells}</div>
     <ol class="brand-steps rv">{steps}</ol>
   </div>
 </section>'''
