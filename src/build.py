@@ -30,6 +30,28 @@ def graph(cells, cls=''):
 DIAG = '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="0" y1="0" x2="100" y2="100" stroke="#000" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>'
 DIAG2 = '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line x1="100" y1="0" x2="0" y2="100" stroke="#000" stroke-width="1" vector-effect="non-scaling-stroke"/></svg>'
 
+ICONS = {
+ 'briefcase': '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+ 'book': '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+ 'scissors': '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/>',
+ 'store': '<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+ 'users': '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+ 'video': '<polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/>',
+ 'camera': '<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',
+ 'star': '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>',
+ 'trending': '<polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/>',
+ 'calendar': '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+ 'award': '<circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>',
+ 'check': '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>',
+ 'send': '<line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>',
+ 'dollar': '<line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
+ 'zap': '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+ 'mic': '<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/>',
+ 'flag': '<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/>',
+}
+def ico(n, cls=''):
+    return f'<span class="ic {cls}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">{ICONS[n]}</svg></span>'
+
 APPLY = '/admissions#apply'
 
 # ---------------------------------------------------------------- chrome
@@ -115,7 +137,7 @@ def page(path, title, desc, body, og='campus-front'):
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/federo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=22">
+<link rel="stylesheet" href="/assets/css/style.css?v=24">
 </head>
 <body>
 <a class="sr" href="#main">Skip to content</a>
@@ -195,7 +217,7 @@ GUESTS = [
 
 def s_masterclasses():
     cards = ''.join(f'''<article class="mc">{cover(k, n, sizes='(max-width: 820px) 70vw, 22vw')}
-      <div class="info"><span class="num">Week {w} · Guest lecture 0{i+1}</span><h3 class="d4">{n}</h3><p class="small muted">{r}</p><p class="small"><b>Topic:</b> {t}</p><p class="small muted">2-hour interaction with the cohort</p></div></article>''' for i, (k, n, r, w, t) in enumerate(GUESTS))
+      <div class="info"><span class="num">Week {w} · Guest lecture 0{i+1}</span><h3 class="d4">{n}</h3><p class="small muted">{r}</p><p class="small"><b>Topic:</b> {t}</p><p class="small muted hm">2-hour interaction with the cohort</p></div></article>''' for i, (k, n, r, w, t) in enumerate(GUESTS))
     return f'''<section class="sec pad" id="masterclasses" aria-labelledby="mc-h">
   <div class="strip-head" style="padding-top:0">
     <p class="eyebrow rv" style="--c:var(--yellow)">Guest lectures · 4 working creators</p>
@@ -230,7 +252,7 @@ def s_brands():
     return f'''<section class="sec" id="brands" aria-labelledby="br-h">
   <div class="railed pad-t">
     <div class="sec-head sh2"><div style="display:grid;gap:clamp(14px,1.4vw,22px)"><p class="eyebrow rv" style="--c:var(--orange)">Create for brands</p><h2 class="d2 rv d1s" id="br-h">Content Creation Is Not Just For Yourself.</h2></div>
-    <p class="lead rv d2s">Pick a brand you like and create for it in your own style. If the brand likes your idea, you make it together, so you get hands-on experience and exposure working with brands.</p></div>
+    <p class="lead rv d2s hm">Pick a brand you like and create for it in your own style. If the brand likes your idea, you make it together, so you get hands-on experience and exposure working with brands.</p></div>
     <div class="cells brands rv" style="--n:3">{cells}</div>
     <ol class="brand-steps rv">{steps}</ol>
   </div>
@@ -252,7 +274,7 @@ def s_why_exists(sid='suresh'):
     return f'''<section class="sec" id="{sid}" aria-labelledby="why-h">
   <div class="railed pad-t">
     <div class="sec-head sh2" style="padding-bottom:clamp(40px,5vw,80px)"><div style="display:grid;gap:clamp(14px,1.4vw,22px)"><p class="eyebrow rv" style="--c:var(--green)">Why Creator School exists</p><h2 class="d2 rv d1s" id="why-h">Why Ramanaidu Studios Started Creator School.</h2></div>
-    <p class="lead rv d2s">Ramanaidu Studios has made films for 60 years. Creator School is the studio’s own answer to a new kind of storytelling, where individual creators are the new studios.</p></div>
+    <p class="lead rv d2s hm">Ramanaidu Studios has made films for 60 years. Creator School is the studio’s own answer to a new kind of storytelling, where individual creators are the new studios.</p></div>
   </div>
   <div data-carousel aria-roledescription="carousel" aria-label="Why Creator School exists">
   <div class="carousel">
@@ -269,7 +291,7 @@ def s_legacy(sid='legacy'):
     <div class="blocks-head">
       <div style="display:grid;gap:clamp(14px,1.4vw,22px)"><p class="eyebrow rv" style="--c:var(--yellow)">The Ramanaidu Studios legacy</p>
       <h2 class="d2 rv d1s" id="leg-h">60 Years In Films. Then A Film School. Now, A Creator School.</h2></div>
-      <p class="rv d2s">Dr. D. Ramanaidu started Suresh Productions in 1964. The same lot that made more than 150 films in 13 Indian languages now opens its doors to content creators.</p>
+      <p class="rv d2s hm">Dr. D. Ramanaidu started Suresh Productions in 1964. The same lot that made more than 150 films in 13 Indian languages now opens its doors to content creators.</p>
     </div>
   </div>
   <div class="bgrid">
@@ -323,16 +345,16 @@ def s_advantages(sid='advantages'):
         ('Become A Ramanaidu Studios Alumnus', 'Graduate as an alumnus of Ramanaidu Studios, a name the Telugu film industry has trusted since 1964.', ''),
         ('Create Content Inside The Studio', 'Shoot your own content within the Ramanaidu Studios space, on the same lot where films are made.', 'y'),
     ]
-    cells = ''.join(f'<div class="{c} rv d{i}s"><span class="num">Advantage 0{i+1}</span><span class="grow"></span><h3 class="d4">{t}</h3><p class="small">{p}</p></div>' for i, (t, p, c) in enumerate(adv))
+    cells = ''.join(f'<div class="{c} rv d{i}s"><div class="top"><span class="num">Advantage 0{i+1}</span>{ico(["building" if False else "award", "star", "camera"][i])}</div><span class="grow"></span><h3 class="d4">{t}</h3><p class="small">{p}</p></div>' for i, (t, p, c) in enumerate(adv))
     steps = [('Create', 'Make your content in the cohort and inside the studio.'),
              ('Get Incubated', 'If we like your style, Ramanaidu Studios incubates you.'),
              ('Become A Partner', 'Partner with us on your content creation journey.'),
              ('Join The Network', 'Stay associated with the Ramanaidu Studios network.')]
-    st = ''.join(f'<div class="{"o" if i==1 else ""} rv d{i%4}s"><span class="num">Step 0{i+1}</span><span class="grow"></span><h3 class="d4">{t}</h3><p class="small">{p}</p></div>' for i, (t, p) in enumerate(steps))
+    st = ''.join(f'<div class="{"o" if i==1 else ""} rv d{i%4}s"><div class="top"><span class="num">Step 0{i+1}</span>{ico(["camera", "zap", "users", "flag"][i])}</div><span class="grow"></span><h3 class="d4">{t}</h3><p class="small">{p}</p></div>' for i, (t, p) in enumerate(steps))
     return f'''<section class="sec pad-b" id="{sid}" aria-labelledby="adv-h">
-  <div class="railed pad-t">{head('The Ramanaidu Studios advantage', 'Why Join This Cohort At Ramanaidu Studios.', side='<p class="lead">Other courses give you lessons. This cohort puts you inside Ramanaidu Studios, and keeps you connected long after Demo Day.</p>', c='var(--yellow)')}</div>
+  <div class="railed pad-t">{head('The Ramanaidu Studios advantage', 'Why Join This Cohort At Ramanaidu Studios.', side='<p class="lead hm">Other courses give you lessons. This cohort puts you inside Ramanaidu Studios, and keeps you connected long after Demo Day.</p>', c='var(--yellow)')}</div>
   <div class="cells" style="--n:3">{cells}</div>
-  <div class="sec-head sh2" style="padding-top:clamp(64px,8vw,140px)"><div style="display:grid;gap:clamp(14px,1.4vw,22px)"><p class="eyebrow rv" style="--c:var(--orange)">If we like your content style…</p><h2 class="d2 rv d1s">We Incubate You. You Become Our Partner.</h2></div><p class="lead rv d2s">Creators whose style stands out get incubated by Ramanaidu Studios and partner with us on their content creation journey.</p></div>
+  <div class="sec-head sh2" style="padding-top:clamp(64px,8vw,140px)"><div style="display:grid;gap:clamp(14px,1.4vw,22px)"><p class="eyebrow rv" style="--c:var(--orange)">If we like your content style…</p><h2 class="d2 rv d1s">We Incubate You. You Become Our Partner.</h2></div><p class="lead rv d2s hm">Creators whose style stands out get incubated by Ramanaidu Studios and partner with us on their content creation journey.</p></div>
   <div class="cells two-sm" style="--n:4">{st}</div>
   <div class="wrap rv" style="padding-top:clamp(28px,3vw,48px)"><a class="btn fill" href="{APPLY}">Apply for Cohort 01</a></div>
 </section>'''
@@ -344,7 +366,7 @@ REASONS = [('Star Fame, On Their Own Terms', 'Creators build a name that people 
            ('A Voice That Is Heard', 'Their ideas reach an audience that listens and responds.')]
 
 def s_why(sid='why'):
-    li = ''.join(f'<li class="rv"><span class="num">0{i+1}</span><h3 class="d4">{t}</h3><p>{p}</p></li>' for i, (t, p) in enumerate(REASONS))
+    li = ''.join(f'<li class="rv">{ico(["star", "dollar", "award", "flag", "mic"][i], "sm")}<h3 class="d4">{t}</h3><p>{p}</p></li>' for i, (t, p) in enumerate(REASONS))
     return f'''<section class="sec pad-b" id="{sid}" aria-labelledby="wc-h">
   <div class="railed pad-t">{head('Why create', 'Why You Should Become A Content Creator.', side='<p class="lead">Creators are the new superstars.</p>', c='var(--blue)')}</div>
   <div class="wrap" style="margin-bottom:clamp(28px,3vw,50px)"><div class="video has-video rv" data-video>
@@ -359,7 +381,7 @@ def s_join(sid='join'):
              ('4 Dec 2026', 'Start Week 1', 'Walk into Ramanaidu Studios, Hyderabad, for your first week.', False),
              ('12 weeks', 'Learn & Create', 'Script, shoot, edit and publish, with full-day shoots on the lot.', False),
              ('Early Apr 2027', 'Demo Day', 'Show your work at the studio showcase.', False)]
-    li = ''.join(f'<li class="rv d{i%4}s{" hl" if h else ""}"><span class="num muted">0{i+1}</span><span class="when">{w}</span><h3 class="d4">{t}</h3><p class="small">{p}</p></li>' for i, (w, t, p, h) in enumerate(steps))
+    li = ''.join(f'<li class="rv d{i%4}s{" hl" if h else ""}"><div class="top"><span class="num muted">0{i+1}</span>{ico(["send", "check", "calendar", "video", "award"][i])}</div><span class="when">{w}</span><h3 class="d4">{t}</h3><p class="small">{p}</p></li>' for i, (w, t, p, h) in enumerate(steps))
     return f'''<section class="sec pad-b" id="{sid}" aria-labelledby="join-h">
   <div class="railed pad-t">{head('How to become a creator', 'Join The Cohort.', side='<p class="lead">Learn and create content the right way.</p>', c='var(--green)')}</div>
   <ol class="steps" style="--n:5">{li}</ol>
@@ -371,7 +393,7 @@ def s_orange(sid='orange'):
              ('20 lakh', 'Professionals India’s AVGC sector may need by 2030', ''),
              ('2–2.5M', 'Monetised creators in India today', ''),
              ('$1T+', 'Consumer spending creators could influence by 2030, up from $350–400B now', 'y')]
-    cells = ''.join(f'<div class="{c} rv d{i}s"><span class="big">{n}</span><span class="grow"></span><p class="small">{t}</p></div>' for i, (n, t, c) in enumerate(stats))
+    cells = ''.join(f'<div class="{c} rv d{i}s"><div class="top"><span class="big">{n}</span>{ico(["book", "briefcase", "video", "trending"][i])}</div><span class="grow"></span><p class="small">{t}</p></div>' for i, (n, t, c) in enumerate(stats))
     know = ['Creators already influence more than 30% of Indian consumers’ buying decisions.',
             'Revenue for India’s creator ecosystem could grow from $20–25 billion to $100–125 billion by 2030.',
             'Today, about 90% of that revenue comes from brands, so the skills to work with brands matter.']
@@ -379,14 +401,16 @@ def s_orange(sid='orange'):
     return f'''<section class="sec pad-b" id="{sid}" aria-labelledby="or-h">
   <div class="railed pad-t">
     <div class="sec-head sh2"><div style="display:grid;gap:clamp(14px,1.4vw,22px)"><p class="eyebrow rv" style="--c:var(--orange)">The orange economy</p><h2 class="d2 rv d1s" id="or-h">How The Creator Economy Will Shape India.</h2></div>
-    <div class="rv d2s" style="display:grid;gap:14px"><p>The orange economy is the part of the economy built on creativity: content, film, music, animation, gaming, comics and live events.</p><p>In the Union Budget 2026–27, Finance Minister Nirmala Sitharaman named it a growth priority and proposed AVGC Content Creator Labs in 15,000 secondary schools and 500 colleges, set up with the Indian Institute of Creative Technologies, Mumbai.</p><p class="small muted">Nirmala Sitharaman · Union Finance Minister · Budget speech, 1 Feb 2026</p></div></div>
+    <div class="rv d2s" style="display:grid;gap:14px"><p>The orange economy is the part of the economy built on creativity: content, film, music, animation, gaming, comics and live events.</p><p class="hm">In the Union Budget 2026–27, Finance Minister Nirmala Sitharaman named it a growth priority and proposed AVGC Content Creator Labs in 15,000 secondary schools and 500 colleges, set up with the Indian Institute of Creative Technologies, Mumbai.</p><p class="small muted hm">Nirmala Sitharaman · Union Finance Minister · Budget speech, 1 Feb 2026</p></div></div>
   </div>
   <div class="cells" style="--n:4">{cells}</div>
   <div class="sec-head" style="padding-top:clamp(48px,5vw,90px);padding-bottom:clamp(18px,2vw,30px)"><p class="eyebrow rv" style="--c:var(--orange)">What you should know</p></div>
   <ol class="reasons">{kl}</ol>
-  <p class="wrap small muted" style="padding-top:18px;max-width:70em">Sources: Union Budget 2026–27 speech (1 Feb 2026), as reported by ANI, Business Today and Inc42; BCG, “From Content to Commerce: Mapping India’s Creator Economy” (WAVES 2025).</p>
+  <p class="wrap small muted hm" style="padding-top:18px;max-width:70em">Sources: Union Budget 2026–27 speech (1 Feb 2026), as reported by ANI, Business Today and Inc42; BCG, “From Content to Commerce: Mapping India’s Creator Economy” (WAVES 2025).</p>
 </section>'''
 
+CAT_ICONS = ['briefcase', 'book', 'scissors', 'store']
+BEST_ICONS = ['briefcase', 'book', 'users']
 BEST = [('01', 'Keep your job', 'No need to quit anything. Class is on Sundays, so your week stays yours.', 'y'),
         ('02', 'Learn and get better', 'Learn the craft, publish between classes, and improve with feedback every week.', 'b'),
         ('03', 'Build a base', 'Over months, grow an audience in the content space, in your own domain.', 'g')]
@@ -419,10 +443,10 @@ CATS = [dict(id='for-professionals', img='creator-room', name='Working Professio
 WHO_URL = '/who-is-this-for'
 
 def s_whofor_full(sid='who-detail'):
-    best = ''.join(f'<div class="{c} rv d{i}s"><span class="big">{n}</span><span class="grow"></span><h3 class="d4">{t}</h3><p class="small">{p}</p></div>' for i, (n, t, p, c) in enumerate(BEST))
+    best = ''.join(f'<div class="{c} rv d{i}s"><div class="top"><span class="big">{n}</span>{ico(BEST_ICONS[i])}</div><span class="grow"></span><h3 class="d4">{t}</h3><p class="small">{p}</p></div>' for i, (n, t, p, c) in enumerate(BEST))
     cards = ''.join(f'''<article class="profile rv d{i}s">{cover(k["img"], k["name"], sizes='(max-width: 820px) 100vw, 25vw')}
       <div class="body"><span class="num muted">Profile 0{i+1}</span><h3 class="d4">{H.escape(k["name"])}</h3><ul style="--c:{k["c"]}"><li>{k["inc"]}</li></ul><a class="btn" href="#{k["id"]}" style="align-self:flex-start">See details</a></div></article>''' for i, k in enumerate(CATS))
-    det = ''.join(f'''<article class="cat rv" id="{k["id"]}"><div class="k" style="background:{k["c"]}"><span class="num">Profile 0{i+1}</span><h3 class="d3">{H.escape(k["name"])}</h3><p>{k["line"]}</p></div><dl class="cd">{''.join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in k["rows"])}</dl></article>''' for i, k in enumerate(CATS))
+    det = ''.join(f'''<article class="cat rv" id="{k["id"]}"><div class="k" style="background:{k["c"]}"><div class="top"><span class="num">Profile 0{i+1}</span>{ico(CAT_ICONS[i])}</div><h3 class="d3">{H.escape(k["name"])}</h3><p>{k["line"]}</p></div><dl class="cd">{''.join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in k["rows"])}</dl></article>''' for i, k in enumerate(CATS))
     return f'''<section class="sec pad-b" id="{sid}" aria-labelledby="who-h">
   <div class="cells" style="--n:3">{best}</div>
   <div class="sec-head sh2" style="padding-top:clamp(64px,8vw,140px)"><div style="display:grid;gap:clamp(14px,1.4vw,22px)"><p class="eyebrow rv" style="--c:var(--orange)">Four kinds of people this fits</p><h2 class="d2 rv d1s">Find Your Door In.</h2></div><p class="lead rv d2s">Keep your day work, learn on Sundays, publish in between, and build your content base over time.</p></div>
@@ -432,7 +456,7 @@ def s_whofor_full(sid='who-detail'):
 
 def s_whofor(sid='who'):
     cols = ['y', 'b', 'o', 'g']
-    cs = ''.join(f'<a class="{cols[i]} rv d{i}s" href="{WHO_URL}#{k["id"]}"><span class="big">0{i+1}</span><span class="grow"></span><h3 class="d4">{H.escape(k["name"])}</h3><p class="small">{k["inc"]}</p></a>' for i, k in enumerate(CATS))
+    cs = ''.join(f'<a class="{cols[i]} rv d{i}s" href="{WHO_URL}#{k["id"]}"><div class="top"><span class="big">0{i+1}</span>{ico(CAT_ICONS[i])}</div><span class="grow"></span><h3 class="d4">{H.escape(k["name"])}</h3><p class="small">{k["inc"]}</p></a>' for i, k in enumerate(CATS))
     return f'''<section class="sec pad-b" id="{sid}" aria-labelledby="who-h">
   <div class="railed pad-t">{head('Who it is for', 'Who Is This Course For?', side='<p class="lead">Anyone, in any domain, alongside their job.</p>', c='var(--green)')}</div>
   <div class="cells" style="--n:4">{cs}</div>
