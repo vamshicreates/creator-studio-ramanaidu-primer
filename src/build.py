@@ -140,7 +140,7 @@ def page(path, title, desc, body, og='campus-front'):
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/federo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=28">
+<link rel="stylesheet" href="/assets/css/style.css?v=29">
 </head>
 <body>
 <a class="sr" href="#main">Skip to content</a>
@@ -224,7 +224,7 @@ def s_masterclasses():
     return f'''<section class="sec pad" id="masterclasses" aria-labelledby="mc-h">
   <div class="strip-head" style="padding-top:0">
     <p class="eyebrow rv" style="--c:var(--yellow)">Guest lectures · 4 working creators</p>
-    <h2 class="d2 rv d1s" id="mc-h">Learn From Creators<br>Who Are Doing It Now.</h2>
+    <h2 class="d2 rv d1s" id="mc-h">Learn From <span style="color:var(--blue)">Creators</span><br>Who Are Doing It Now.</h2>
   </div>
   <div data-rail>
     <div class="mrail rv">{cards}</div>
