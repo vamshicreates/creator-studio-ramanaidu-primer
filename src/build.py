@@ -35,7 +35,7 @@ APPLY = '/admissions#apply'
 # ---------------------------------------------------------------- chrome
 MENU = [
     ('Why Creator School', 'var(--yellow)', [('/why-us', 'Why Ramanaidu Studios'), ('/why-create', 'Why become a creator')]),
-    ('The Program', 'var(--blue)', [('/syllabus', 'Syllabus · 6 modules'), ('/syllabus#curriculum', 'The 12-week sprint'), ('/creators', 'Creators who made it big')]),
+    ('The Program', 'var(--blue)', [('/syllabus', 'Syllabus · 7 modules'), ('/syllabus#curriculum', 'The 12-week sprint'), ('/creators', 'Creators who made it big')]),
     ('Mentors & The Lot', 'var(--orange)', [('/mentors', 'Mentors & masterclasses'), ('/mentors#lot', 'Shoot on the real lot')]),
     ('Admissions', 'var(--green)', [('/admissions', 'Who it is for & key dates'), ('/admissions#apply', 'Apply & tuition'), ('/faqs', 'FAQs')]),
 ]
@@ -115,7 +115,7 @@ def page(path, title, desc, body, og='campus-front'):
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/federo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=17">
+<link rel="stylesheet" href="/assets/css/style.css?v=18">
 </head>
 <body>
 <a class="sr" href="#main">Skip to content</a>
@@ -124,7 +124,7 @@ def page(path, title, desc, body, og='campus-front'):
 {body}
 </main>
 {footer()}
-<script src="/assets/js/main.js?v=17" defer></script>
+<script src="/assets/js/main.js?v=18" defer></script>
 </body>
 </html>
 '''
@@ -433,7 +433,7 @@ def s_explore():
     return f'''<section class="sec pad-b" id="explore" aria-labelledby="exp-h">
   <div class="railed pad-t">{head('Explore Creator School', 'Go Deeper.', side='<p class="lead">Two more things to look at before you apply.</p>', c='var(--orange)')}</div>
   <div class="explore">
-    <a class="xcard rv" href="/syllabus"><span class="num">01</span><div style="display:grid;gap:12px"><h3 class="d3">The Syllabus.</h3><p>Six modules, from content fundamentals to building revenue streams.</p><span class="go"><span>Explore</span><span>→</span></span></div></a>
+    <a class="xcard rv" href="/syllabus"><span class="num">01</span><div style="display:grid;gap:12px"><h3 class="d3">The Syllabus.</h3><p>Seven modules, from content fundamentals to collaborating with real brands.</p><span class="go"><span>Explore</span><span>→</span></span></div></a>
     <a class="xcard rv d1s" href="/creators"><span class="num">02</span><div style="display:grid;gap:12px"><h3 class="d3">Creators Who Made It Big.</h3><p>Telugu, Hindi and international creators who started at zero.</p><span class="go"><span>Explore</span><span>→</span></span></div></a>
   </div>
 </section>'''
@@ -442,7 +442,7 @@ FINAL = lambda: cta_band('Be The First To Crack<br>The Creator Code.', 'Don’t 
 
 # ---------------------------------------------------------------- syllabus
 def s_learn():
-    path = [('Learn', 'Four stages, six modules', 'k'), ('Understand', 'Content, platforms, yourself', 'c-y'), ('Create', 'Script to promote', 'c-b'), ('Grow', 'Niche & consistency', 'c-o'), ('Monetise', 'Revenue streams', 'c-g')]
+    path = [('Learn', 'Four stages, seven modules', 'k'), ('Understand', 'Content, platforms, yourself', 'c-y'), ('Create', 'Script to promote', 'c-b'), ('Grow', 'Niche & consistency', 'c-o'), ('Monetise', 'Revenue streams', 'c-g')]
     p = ''.join(f'<div class="{c} rv d{i%4}s"><span class="d3 pth">{"→ " if i else ""}{t}</span><span class="psub">{s}</span></div>' for i, (t, s, c) in enumerate(path))
     def ml(items, n=2):
         return f'<div class="mlist" style="--n:{n}">' + ''.join(f'<div><b>{t}</b><span class="small">{d}</span></div>' for t, d in items) + '</div>'
@@ -481,11 +481,17 @@ def s_learn():
             ('04 · Affiliate marketing', 'Earn on what you recommend.'),
             ('05 · Your services', 'Calls, consultation and workshops.'),
             ('06 · Consult for brands', 'Advise brands on content.')], 3)),
+        ('Hands-on work with real brands', 'Brand Collaboration', ml([
+            ('01 · Read the brief', 'Understand a brand, its audience and what it wants from content.'),
+            ('02 · Associate with the brand', 'Collaborate and associate with real brands during your cohort.'),
+            ('03 · Create for the brand', 'Script, shoot, edit and publish content made for a brand, not just for yourself.'),
+            ('04 · Deliver and get feedback', 'Present your work to the brand and improve on their feedback.'),
+            ('05 · Build your portfolio', 'Leave the cohort with brand work and relationships you can build on.')], 3)),
     ]
-    cols = ['var(--yellow)', 'var(--blue)', 'var(--orange)', 'var(--green)', 'var(--yellow)', 'var(--blue)']
+    cols = ['var(--yellow)', 'var(--blue)', 'var(--orange)', 'var(--green)', 'var(--yellow)', 'var(--blue)', 'var(--orange)']
     m = ''.join(f'<article class="module" id="module-{i+1}"><div class="k rv"><p class="eyebrow" style="--c:{cols[i]}">Module 0{i+1}</p><h3 class="d3">{t}</h3><p class="muted">{s}</p></div><div class="rv d1s">{body}</div></article>' for i, (s, t, body) in enumerate(mods))
     return f'''<section class="sec pad-b" id="learn" aria-labelledby="learn-h">
-  <div class="railed pad-t">{head('The syllabus · 6 modules', 'What You Will Learn.', side='<p class="lead">Understand content, find your niche, grow and monetise.</p>', c='var(--blue)')}</div>
+  <div class="railed pad-t">{head('The syllabus · 7 modules', 'What You Will Learn.', side='<p class="lead">Understand content, find your niche, grow and monetise.</p>', c='var(--blue)')}</div>
   <div class="path">{p}</div>
   <div style="height:clamp(40px,5vw,80px)"></div>
   {m}
@@ -564,8 +570,8 @@ def build():
             '\n'.join([phero('Why create', 'Creators Are The New Superstars.', 'Fame on your own terms, income from brands, and a voice that is heard. Here is why, and how to start.', 'podcast', 'A creator recording a podcast'),
                        s_why(), s_join(), s_orange(), FINAL()]), og='podcast'),
         'syllabus.html': page('/syllabus', 'Syllabus | Creator School',
-            'Six modules and a 12-week sprint: content fundamentals, creation skills, niche, growth and monetisation, with shoots on the Ramanaidu lot.',
-            '\n'.join([phero('Syllabus', 'The Syllabus.', 'Six modules, a 12-week sprint and three value pillars. Learn, understand, create, grow and monetise.', 'curriculum-phase3', 'A Creator Studios classroom concept'),
+            'Seven modules and a 12-week sprint: content fundamentals, creation skills, niche, growth, monetisation and brand collaboration, with shoots on the Ramanaidu lot.',
+            '\n'.join([phero('Syllabus', 'The Syllabus.', 'Seven modules, a 12-week sprint and three value pillars. Learn, understand, create, grow and monetise.', 'curriculum-phase3', 'A Creator Studios classroom concept'),
                        s_learn(), s_curriculum(), s_program(), FINAL()]), og='curriculum-phase3'),
         'creators.html': page('/creators', 'Creators who made it big | Creator School',
             'Telugu, Hindi and international creators who started at zero: their start, audience, earnings estimates and businesses.',
