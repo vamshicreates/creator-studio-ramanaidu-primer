@@ -144,7 +144,7 @@ def page(path, title, desc, body, og='campus-front'):
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/federo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=34">
+<link rel="stylesheet" href="/assets/css/style.css?v=35">
 </head>
 <body>
 <a class="sr" href="#main">Skip to content</a>
@@ -181,7 +181,7 @@ def head(eyebrow, title, lead='', c='var(--orange)', side='', cls=''):
 def s_hero():
     return f'''<section class="hero" aria-labelledby="hero-h">
   <div class="hero-band illus">
-    {img('hello-creators', 'Hello Creators: an illustrated group of seven creators waving', sizes='100vw', eager=True)}
+    {img('hello-creators-glass', 'Hello Creators: seven creator tools, a microphone, camera, clapperboard, ring light, headphones, notepad and phone tripod, on a glass shelf', sizes='100vw', eager=True)}
   </div>
   <div class="hero-grid">
     {graph([(3,0,'b'),(2,4,'y'),(0,5,'o')], 'in')}
