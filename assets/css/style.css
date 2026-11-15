@@ -551,3 +551,17 @@ main{display:block}
 .mod-tile .sq{position:absolute;width:12%;aspect-ratio:1;border:var(--line)}
 .mod-tile .sq.a{left:12.5%;top:10%;background:var(--paper)}
 .mod-tile .sq.b{right:12.5%;bottom:10%;background:var(--ink)}
+
+/* Apply flow: coded visual in the site palette */
+.flow{height:100%;min-height:clamp(260px,30vw,520px);display:grid;grid-template-rows:repeat(4,1fr);border:var(--line)}
+.flow .fs{display:grid;grid-template-columns:clamp(28px,3vw,44px) auto 1fr;align-items:center;gap:clamp(12px,1.6vw,24px);padding:clamp(14px,1.6vw,26px) clamp(16px,1.8vw,30px);border-bottom:var(--line)}
+.flow .fs:last-child{border-bottom:0}
+.flow .fs.y{background:var(--yellow)}.flow .fs.b{background:var(--blue)}.flow .fs.o{background:var(--orange)}.flow .fs.g{background:var(--green)}
+.flow .fs .ic{background:var(--paper);width:clamp(48px,4.2vw,68px);height:clamp(48px,4.2vw,68px)}
+.flow .fs h3{margin:0}
+.flow .fs p{margin:2px 0 0}
+@media (max-width:820px){
+  .flow{min-height:0;grid-template-rows:none}
+  .flow .fs{padding:20px var(--m)}
+  .split .media:has(.flow){padding:0;border:0}
+}

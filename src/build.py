@@ -145,7 +145,7 @@ def page(path, title, desc, body, og='campus-front'):
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/federo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=32">
+<link rel="stylesheet" href="/assets/css/style.css?v=33">
 </head>
 <body>
 <a class="sr" href="#main">Skip to content</a>
@@ -480,10 +480,16 @@ def s_admissions(sid='admissions'):
   <ol class="dates">{dl}</ol>
 </section>'''
 
+_FLOW = [('y', 'send', '01', 'Apply', 'Free. Closes 30 Nov 2026'), ('b', 'check', '02', 'Get selected', 'Formal selection'),
+         ('o', 'dollar', '03', 'Then pay tuition', 'Only if selected'), ('g', 'calendar', '04', 'Start Cohort 01', '4 Dec 2026')]
+APPLY_FLOW = '<div class="flow" role="list">' + ''.join(
+    f'<div class="fs {c} rv d{i%4}s" role="listitem"><span class="num">{n}</span>{ico(ic)}<div><h3 class="d4">{t}</h3><p class="small">{d}</p></div></div>'
+    for i, (c, ic, n, t, d) in enumerate(_FLOW)) + '</div>'
+
 def s_apply():
     return f'''<section class="sec" id="apply" aria-labelledby="tui-h">
   <div class="split rev">
-    <div class="media">{cover('phase3', 'A creator crew filming on a green-screen set', sizes='(max-width: 820px) 100vw, 50vw')}</div>
+    <div class="media">{APPLY_FLOW}</div>
     <div class="txt">
       <div class="top">
         <p class="eyebrow rv" style="--c:var(--yellow)">Admissions &amp; tuition</p>
