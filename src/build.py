@@ -403,7 +403,7 @@ def s_orange(sid='orange'):
     <div class="rv d2s" style="display:grid;gap:14px"><p>The orange economy is the part of the economy built on creativity: content, film, music, animation, gaming, comics and live events.</p><p class="hm">In the Union Budget 2026–27, the Government of India named it a growth priority and proposed AVGC Content Creator Labs in 15,000 secondary schools and 500 colleges, set up with the Indian Institute of Creative Technologies, Mumbai.</p><p class="small muted hm">Government of India · Union Budget 2026–27, 1 Feb 2026</p></div></div>
   </div>
   <div class="cells stats" style="--n:4">{cells}</div>
-  <div class="sec-head" style="padding-top:clamp(48px,5vw,90px);padding-bottom:clamp(18px,2vw,30px)"><p class="eyebrow rv" style="--c:var(--orange)">What you should know</p></div>
+  <div class="sec-head" style="padding-top:clamp(48px,5vw,90px);padding-bottom:clamp(18px,2vw,30px)"><h2 class="d2 rv" style="color:var(--orange)">What You Should Know.</h2></div>
   <ol class="reasons">{kl}</ol>
   <p class="wrap small muted hm" style="padding-top:18px;max-width:70em">Sources: Union Budget 2026–27 speech (1 Feb 2026), as reported by ANI, Business Today and Inc42; BCG, “From Content to Commerce: Mapping India’s Creator Economy” (WAVES 2025).</p>
 </section>'''
