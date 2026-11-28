@@ -340,7 +340,7 @@ def s_advantages(sid='advantages'):
         ('Become A Ramanaidu Studios Alumnus', 'Graduate as an alumnus of Ramanaidu Studios, a name the Telugu film industry has trusted since 1964.', ''),
         ('Create Content Inside The Studio', 'Shoot your own content within the Ramanaidu Studios space, on the same lot where films are made.', 'y'),
     ]
-    cells = ''.join(f'<div class="{c} rv d{i}s"><div class="top"><span class="num">Advantage 0{i+1}</span>{ico(["building" if False else "award", "star", "camera"][i])}</div><span class="grow"></span><h3 class="d4">{t}</h3><p class="small">{p}</p></div>' for i, (t, p, c) in enumerate(adv))
+    cells = ''.join(f'<div class="{c} rv d{i}s"><div class="top"><span class="num adv-tag">Advantage 0{i+1}</span>{ico(["building" if False else "award", "star", "camera"][i])}</div><span class="grow"></span><h3 class="d4">{t}</h3><p class="small">{p}</p></div>' for i, (t, p, c) in enumerate(adv))
     steps = [('Create', 'Make your content in the cohort and inside the studio.'),
              ('Get Incubated', 'If we like your style, Ramanaidu Studios incubates you.'),
              ('Become A Partner', 'Partner with us on your content creation journey.'),
