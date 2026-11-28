@@ -287,7 +287,7 @@ def s_why_exists(sid='suresh'):
     q = ''.join(f'<div class="{c} rv d{i}s"><div class="top"><span class="num adv-tag">{lab}</span>{ico(ic)}</div><span class="grow"></span><h3 class="d3">{h}</h3>{body}</div>' for i, (c, ic, lab, h, body) in enumerate(quad))
     return f'''<section class="sec pad-b" id="{sid}" aria-labelledby="why-h">
   <div class="railed pad-t">
-    <div class="sec-head sh2" style="padding-bottom:clamp(40px,5vw,80px)"><div style="display:grid;gap:clamp(14px,1.4vw,22px)"><p class="eyebrow rv" style="--c:var(--green)">Why Creator School exists</p><h2 class="d2 rv d1s" id="why-h">Why Ramanaidu Studios Started <span class="tx-g">Creator Studios</span>.</h2></div>
+    <div class="sec-head sh2" style="padding-bottom:clamp(40px,5vw,80px)"><div style="display:grid;gap:clamp(14px,1.4vw,22px)"><p class="eyebrow rv" style="--c:var(--green)">Why Creator Studios exists</p><h2 class="d2 rv d1s" id="why-h">Why Ramanaidu Studios Started <span class="tx-g">Creator Studios</span>.</h2></div>
     <p class="lead rv d2s hm">Ramanaidu Studios has made films for 60 years. Creator School is the studio’s own answer to a new kind of storytelling, where individual creators are the new studios.</p></div>
   </div>
   <div class="cells quad">{q}</div>
