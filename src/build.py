@@ -309,20 +309,6 @@ def s_legacy(sid='legacy'):
   </div>
 </section>'''
 
-MODULES = [('creator-room', 'Story architecture'), ('podcast', 'Audience psychology'), ('studio-space', 'Shooting on the Ramanaidu lot'),
-           ('editing', 'Sound & AI pipelines'), ('founder-content', 'Serving a dedicated tribe'), ('phase2', 'Attention distribution'),
-           ('phase1', 'Building media equity'), ('demo-day', 'Demo Day & studio showcase')]
-
-def s_welcome():
-    tcol = ['y', 'b', 'o', 'g', 'o', 'y', 'g', 'b']
-    ticon = ['layers', 'eye', 'camera', 'sliders', 'heart', 'share', 'trending', 'award']
-    cells = ''.join(f'<div class="{tcol[i]} rv d{i%4}s"><div class="top"><span class="num">{i+1}</span>{ico(ticon[i])}</div><span class="grow"></span><h3 class="d4">{H.escape(t)}</h3></div>' for i, (k, t) in enumerate(MODULES))
-    return f'''<section class="sec pad-b" id="hero2" aria-labelledby="wel-h">
-  <div class="railed pad-t">{head('What you will learn', 'Welcome To The Content Creation World.', side='<p class="lead hm">From story to audience to brand deals, taught inside a working studio.</p>', c='var(--orange)')}</div>
-  <div class="cells learn" style="--n:4">{cells}</div>
-  <div class="wrap btns rv" style="padding-top:clamp(28px,3vw,48px)"><a class="btn fill" href="{APPLY}">Apply for Cohort 1</a><a class="btn" href="/syllabus">See the full syllabus</a></div>
-</section>'''
-
 def s_lot(sid='lot'):
     chips = ''.join(f'<span>{c}</span>' for c in ['Stage 01', 'Bay 04', 'Sony FX', 'Lighting', 'Audio'])
     return f'''<section class="sec" id="{sid}" aria-labelledby="lot-h">
@@ -634,7 +620,7 @@ def build():
     pages = {
         'index.html': page('/', 'Creator School at Ramanaidu Studios, Hyderabad',
             'Creators’ Studio by Ramanaidu: a 12-week creator program inside Ramanaidu Studios, Hyderabad. Cohort 1 begins 4 Dec 2026.',
-            '\n'.join([s_hero(), s_why_exists(), s_why(), s_orange(), s_legacy(), s_mentors(), s_masterclasses(), s_welcome(), s_brands(), s_advantages(),
+            '\n'.join([s_hero(), s_why_exists(), s_why(), s_orange(), s_legacy(), s_mentors(), s_masterclasses(), s_brands(), s_advantages(),
                        s_whofor(), s_join(), s_apply(), s_faq(), FINAL()])),
         'why-us.html': page('/why-us', 'Why Ramanaidu Studios | Creator School',
             'Why Ramanaidu Studios started Creator School: 60 years in films, then a film school, now a creator school.',
