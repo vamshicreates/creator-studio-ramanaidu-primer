@@ -11,9 +11,9 @@ SITE = 'https://creator-school-ramanaidu-studios.vercel.app'
 
 def e(s): return H.escape(s, quote=True)
 
-def img(name, alt, sizes='(max-width: 820px) 100vw, 50vw', eager=False, pos=None):
+def img(name, alt, sizes='(max-width: 820px) 100vw, 50vw', eager=False, pos=None, widths=(640, 1280, 1920)):
     w, h = DIMS[name]
-    srcset = ', '.join(f'/assets/img/{name}-{x}.webp {x}w' for x in (640, 1280, 1920))
+    srcset = ', '.join(f'/assets/img/{name}-{x}.webp {x}w' for x in widths)
     style = f' style="object-position:{pos}"' if pos else ''
     load = 'fetchpriority="high" loading="eager"' if eager else 'loading="lazy"'
     return (f'<img src="/assets/img/{name}-1280.webp" srcset="{srcset}" sizes="{sizes}" '
@@ -182,7 +182,7 @@ def head(eyebrow, title, lead='', c='var(--orange)', side='', cls=''):
 def s_hero():
     return f'''<section class="hero" aria-labelledby="hero-h">
   <div class="hero-band illus">
-    {img('hello-creators-glass', 'Hello Creators: seven creator tools, a microphone, camera, clapperboard, ring light, headphones, notepad and phone tripod, on a glass shelf', sizes='100vw', eager=True)}
+    {img('hello-aspiring-creators', 'Hello Aspiring Creators: a microphone, camera, clapperboard, ring light, headphones, notepad and phone tripod on a glass shelf', sizes='100vw', eager=True, widths=(640, 1280, 1920, 2560))}
   </div>
   <div class="hero-grid">
     {graph([(3,0,'b'),(2,4,'y'),(0,5,'o')], 'in')}
