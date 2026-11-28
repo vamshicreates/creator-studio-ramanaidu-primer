@@ -193,6 +193,11 @@ main{display:block}
 .card p{font-size:clamp(13px,1vw,16px)}
 .bgrid .cover{aspect-ratio:3/4}
 .bgrid .empty{aspect-ratio:3/4}
+.bgrid.lg3{grid-template-columns:repeat(3,1fr)}
+.bgrid.lg3 .card{aspect-ratio:auto;justify-content:flex-start}
+.bgrid.lg3 .card .t{margin-top:auto}
+.lg-logo{--p:clamp(14px,1.8vw,28px);position:relative;background:#fff;border:var(--line);aspect-ratio:16/10}
+.lg-logo img{position:absolute;inset:var(--p);width:calc(100% - 2*var(--p));height:calc(100% - 2*var(--p));object-fit:contain}
 
 /* ---------- Strip (Primer "100% real" marquee) ---------- */
 .strip-head{text-align:center;padding:clamp(56px,7vw,120px) var(--m) clamp(32px,4vw,64px);display:grid;justify-items:center;gap:clamp(12px,1.2vw,18px)}
@@ -404,6 +409,7 @@ main{display:block}
   .profiles.p4{grid-template-columns:repeat(2,1fr)}
   .bgrid{grid-template-columns:repeat(2,1fr)}
   .bgrid .empty{display:none}
+  .bgrid.lg3{grid-template-columns:repeat(3,1fr)}
   .pgrid{grid-template-columns:repeat(2,1fr)}
   .cgrid{grid-template-columns:repeat(2,1fr)}
   .steps{grid-template-columns:repeat(3,1fr)}
@@ -471,6 +477,7 @@ main{display:block}
 }
 @media (max-width:520px){
   .bgrid{grid-template-columns:1fr 1fr;gap:8px}
+  .bgrid.lg3{grid-template-columns:1fr}
   .card{aspect-ratio:auto;min-height:220px}
   .navbox .blocks{display:none}
 }
