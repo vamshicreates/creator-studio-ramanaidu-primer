@@ -143,6 +143,8 @@ main{display:block}
 .hero .meta b{color:var(--ink);font-weight:500}
 
 .tx-g{color:var(--green)}
+.ul-pencil{color:var(--green);position:relative;display:inline-block}
+.ul-pencil::after{content:"";position:absolute;left:-.06em;right:-.08em;bottom:-.1em;height:.3em;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 240 24%22 preserveAspectRatio=%22none%22%3E%3Cdefs%3E%3Cfilter id=%22p%22 x=%22-5%25%22 y=%22-50%25%22 width=%22110%25%22 height=%22200%25%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.9%22 numOctaves=%222%22 seed=%223%22/%3E%3CfeDisplacementMap in=%22SourceGraphic%22 scale=%222.2%22/%3E%3C/filter%3E%3C/defs%3E%3Cg fill=%22none%22 stroke=%22%23E5322D%22 stroke-linecap=%22round%22 filter=%22url%28%23p%29%22%3E%3Cpath d=%22M5 14 C 50 9, 110 11, 165 9 S 220 8, 235 10%22 stroke-width=%2211%22 opacity=%22.92%22/%3E%3Cpath d=%22M12 17 C 70 13, 130 15, 190 12 S 226 12, 232 13%22 stroke-width=%227%22 opacity=%22.75%22/%3E%3C/g%3E%3C/svg%3E") no-repeat center/100% 100%;pointer-events:none}
 .ul-y{text-decoration:underline;text-decoration-color:var(--blue);text-decoration-thickness:.12em;text-underline-offset:.1em;text-decoration-skip-ink:none}
 
 /* Page hero for inner pages */

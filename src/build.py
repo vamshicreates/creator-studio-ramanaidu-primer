@@ -509,7 +509,7 @@ def s_explore():
   </div>
 </section>'''
 
-FINAL = lambda: cta_band('Be The First To Crack<br>The Creator Code.', 'Don’t just create content. Learn to create value.', '<a class="btn" href="/syllabus">See the syllabus</a>')
+FINAL = lambda: cta_band('Be The First To <span class="ul-pencil">Crack</span><br>The Creator Code.', 'Don’t just create content. Learn to create value.', '<a class="btn" href="/syllabus">See the syllabus</a>')
 
 # ---------------------------------------------------------------- syllabus
 def s_learn():
