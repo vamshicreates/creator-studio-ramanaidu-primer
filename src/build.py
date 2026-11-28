@@ -466,7 +466,7 @@ def s_admissions(sid='admissions'):
 </section>'''
 
 _FLOW = [('y', 'send', '01', 'Apply', 'Free. Closes 30 Nov 2026'), ('b', 'check', '02', 'Get selected', 'Formal selection'),
-         ('o', 'dollar', '03', 'Then pay tuition', 'Only if selected'), ('g', 'calendar', '04', 'Start Cohort 01', '4 Dec 2026')]
+         ('g', 'calendar', '03', 'Start Cohort 01', '4 Dec 2026')]
 APPLY_FLOW = '<div class="flow" role="list">' + ''.join(
     f'<div class="fs {c} rv d{i%4}s" role="listitem"><span class="num">{n}</span>{ico(ic)}<div><h3 class="d4">{t}</h3><p class="small">{d}</p></div></div>'
     for i, (c, ic, n, t, d) in enumerate(_FLOW)) + '</div>'
@@ -477,9 +477,9 @@ def s_apply():
     <div class="media">{APPLY_FLOW}</div>
     <div class="txt">
       <div class="top">
-        <p class="eyebrow rv" style="--c:var(--yellow)">Admissions &amp; tuition</p>
-        <h2 class="d3 rv d1s" id="tui-h">Apply First.<br>Pay Only If Selected.</h2>
-        <p class="lead rv d2s">The application is free. Tuition is paid only after formal selection.</p>
+        <p class="eyebrow rv" style="--c:var(--yellow)">Admissions</p>
+        <h2 class="d3 rv d1s" id="tui-h">Apply First.<br>Get Accepted Into The Cohort.</h2>
+        <p class="lead rv d2s">The application is free. Get accepted through formal selection to become part of Cohort 01.</p>
         <ul class="small rv d3s" style="display:grid;gap:8px"><li>Applications close <b style="font-weight:500">30 Nov 2026</b></li><li>Cohort 01 begins <b style="font-weight:500">4 Dec 2026</b> at Ramanaidu Studios, Hyderabad</li></ul>
       </div>
       <div class="btns rv"><a class="btn fill" href="{APPLY}">Apply for Cohort 01</a><a class="btn" href="/faqs">Read the FAQs</a></div>

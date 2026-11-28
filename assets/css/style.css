@@ -563,7 +563,7 @@ main{display:block}
 .mod-tile .sq.b{right:12.5%;bottom:10%;background:var(--ink)}
 
 /* Apply flow: coded visual in the site palette */
-.flow{height:100%;min-height:clamp(260px,30vw,520px);display:grid;grid-template-rows:repeat(4,1fr);border:var(--line)}
+.flow{height:100%;min-height:clamp(260px,30vw,520px);display:grid;grid-template-rows:repeat(3,1fr);border:var(--line)}
 .flow .fs{display:grid;grid-template-columns:clamp(28px,3vw,44px) auto 1fr;align-items:center;gap:clamp(12px,1.6vw,24px);padding:clamp(14px,1.6vw,26px) clamp(16px,1.8vw,30px);border-bottom:var(--line)}
 .flow .fs:last-child{border-bottom:0}
 .flow .fs.y{background:var(--yellow)}.flow .fs.b{background:var(--blue)}.flow .fs.o{background:var(--orange)}.flow .fs.g{background:var(--green)}
