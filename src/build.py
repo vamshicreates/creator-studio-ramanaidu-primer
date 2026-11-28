@@ -284,7 +284,7 @@ def s_why_exists(sid='suresh'):
         ('g', 'flag', 'Promise', 'We Will Help You <mark>Become A Creator.</mark>',
          '<p class="small hm">Six decades of storytelling, a real studio lot and working mentors, put to work for people who want to create.</p>'),
     ]
-    q = ''.join(f'<div class="{c} rv d{i}s"><div class="top"><span class="num">0{i+1} · {lab}</span>{ico(ic)}</div><span class="grow"></span><h3 class="d3">{h}</h3>{body}</div>' for i, (c, ic, lab, h, body) in enumerate(quad))
+    q = ''.join(f'<div class="{c} rv d{i}s"><div class="top"><span class="num adv-tag">{lab}</span>{ico(ic)}</div><span class="grow"></span><h3 class="d3">{h}</h3>{body}</div>' for i, (c, ic, lab, h, body) in enumerate(quad))
     return f'''<section class="sec pad-b" id="{sid}" aria-labelledby="why-h">
   <div class="railed pad-t">
     <div class="sec-head sh2" style="padding-bottom:clamp(40px,5vw,80px)"><div style="display:grid;gap:clamp(14px,1.4vw,22px)"><p class="eyebrow rv" style="--c:var(--green)">Why Creator School exists</p><h2 class="d2 rv d1s" id="why-h">Why Ramanaidu Studios Started <span class="tx-g">Creator Studios</span>.</h2></div>
