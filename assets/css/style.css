@@ -267,13 +267,14 @@ main{display:block}
 .video .lbl{position:absolute;left:clamp(12px,1.2vw,18px);bottom:clamp(12px,1.2vw,18px);background:var(--paper);border:var(--line);padding:5px 12px;font-size:clamp(12px,.9vw,14px)}
 
 /* Real video in the block */
-.video.has-video{background:var(--paper);--vpad:clamp(14px,3vw,56px)}
+.video.has-video{background:var(--paper);--vpad:clamp(14px,3vw,56px);border-radius:clamp(16px,1.8vw,32px)}
+.video.has-video video{border-radius:clamp(8px,1vw,18px)}
 .video.has-video::before{z-index:1;pointer-events:none;opacity:0;transition:opacity .3s}
 .video video{position:absolute;inset:var(--vpad,0);width:calc(100% - 2*var(--vpad,0px));height:calc(100% - 2*var(--vpad,0px));object-fit:contain;display:block}
 .video.has-video{place-items:center}
 .video.has-video .play{position:relative;z-index:2;cursor:pointer;background:var(--yellow);transition:transform .3s var(--ease)}
 .video.has-video .play:hover{transform:scale(1.06)}
-.video.has-video .lbl{z-index:2}
+.video.has-video .lbl{z-index:2;border-radius:10px;left:calc(var(--vpad) + 6px);bottom:calc(var(--vpad) + 6px)}
 .video.playing .play,.video.playing .lbl{display:none}
 .video:not(.playing) video{pointer-events:none}
 
