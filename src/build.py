@@ -210,7 +210,7 @@ MENTORS = [
 
 def s_mentors(sid='mentors'):
     rows = ''.join(f'''<div class="row draw" style="--rw:{w}">
-      <div class="k rv"><span class="num muted">Mentor 0{i+1}</span><h3 class="d4">{n}</h3></div>
+      <div class="k rv"><span class="num muted">Mentor {i+1}</span><h3 class="d4">{n}</h3></div>
       <div class="v rv d1s"><p>{r}</p><p class="small muted">Direct mentorship &amp; masterclasses</p></div>
       {cover(k, n, sizes='(max-width: 820px) 100vw, 22vw')}
     </div>''' for i, (k, n, r) in enumerate(MENTORS) for w in [('50%', '100%')[i]])
@@ -231,7 +231,7 @@ GUESTS = [
 
 def s_masterclasses():
     cards = ''.join(f'''<article class="mc">{cover(k, n, sizes='(max-width: 820px) 70vw, 22vw')}
-      <div class="info"><span class="num">Week {w} · Guest lecture 0{i+1}</span><h3 class="d4">{n}</h3><p class="small muted">{r}</p><p class="small"><b>Topic:</b> {t}</p><p class="small muted hm">2-hour interaction with the cohort</p></div></article>''' for i, (k, n, r, w, t) in enumerate(GUESTS))
+      <div class="info"><span class="num">Week {w} · Guest lecture {i+1}</span><h3 class="d4">{n}</h3><p class="small muted">{r}</p><p class="small"><b>Topic:</b> {t}</p><p class="small muted hm">2-hour interaction with the cohort</p></div></article>''' for i, (k, n, r, w, t) in enumerate(GUESTS))
     return f'''<section class="sec pad" id="masterclasses" aria-labelledby="mc-h">
   <div class="strip-head" style="padding-top:0">
     <p class="eyebrow rv" style="--c:var(--yellow)">Guest lectures · 5 working creators</p>
@@ -258,7 +258,7 @@ def s_brands():
         mark = (f'<img src="{src}" alt="{plain} logo" loading="lazy" decoding="async" referrerpolicy="no-referrer">' if src
                 else f'<span class="wm">{name}</span>')
         cells += f'<div class="brand {cls}"><div class="logo">{mark}</div><p class="small muted">{cat}</p></div>'
-    steps = ''.join(f'<li><div class="top"><span class="num muted">0{i+1}</span>{ico(["store", "send", "video"][i])}</div><b>{t}</b><span class="small muted">{d}</span></li>' for i, (t, d) in enumerate([
+    steps = ''.join(f'<li><div class="top"><span class="num muted">{i+1}</span>{ico(["store", "send", "video"][i])}</div><b>{t}</b><span class="small muted">{d}</span></li>' for i, (t, d) in enumerate([
         ('Pick a brand', 'Choose a brand you like and come up with ideas, scripts and concepts in your own style.'),
         ('Pitch it', 'When we are confident in your idea, we share it with the brand.'),
         ('Make it', 'If the brand likes it, you execute the video, with real exposure and a portfolio piece.'),
@@ -303,9 +303,9 @@ def s_legacy(sid='legacy'):
     </div>
   </div>
   <div class="bgrid lg3">
-    <article class="card rv"><span class="num">01 · 1964 · Films</span><div class="lg-logo"><img src="/assets/img/logos/suresh-productions-logo.png" alt="Suresh Productions logo" width="324" height="386" loading="lazy" decoding="async"></div><div class="t"><h3 class="d4">Suresh Productions</h3><p>Dr. D. Ramanaidu produces Ramudu Bheemudu with N.T. Rama Rao, the banner’s first film. More than 150 films in 13 Indian languages follow.</p></div></article>
-    <article class="card rv d1s"><span class="num">02 · Then · Film school</span><div class="lg-logo"><img src="/assets/img/logos/ramanaidu-film-school-logo.png" alt="Ramanaidu Film School logo" width="901" height="414" loading="lazy" decoding="async"></div><div class="t"><h3 class="d4">Ramanaidu Film School</h3><p>The studio starts training the next generation of filmmakers on a working lot.</p></div></article>
-    <article class="card y rv d2s"><span class="num">03 · Now · Creator studios</span><div class="lg-logo"><img src="/assets/logo-ink.svg" alt="Creators’ Studio by Ramanaidu logo" width="3047" height="1090" loading="lazy" decoding="async"></div><div class="t"><h3 class="d4">Creator Studios</h3><p>The same lot opens its doors to content creators. Cohort 1 begins 4 December 2026.</p></div></article>
+    <article class="card rv"><span class="num">1 · 1964 · Films</span><div class="lg-logo"><img src="/assets/img/logos/suresh-productions-logo.png" alt="Suresh Productions logo" width="324" height="386" loading="lazy" decoding="async"></div><div class="t"><h3 class="d4">Suresh Productions</h3><p>Dr. D. Ramanaidu produces Ramudu Bheemudu with N.T. Rama Rao, the banner’s first film. More than 150 films in 13 Indian languages follow.</p></div></article>
+    <article class="card rv d1s"><span class="num">2 · Then · Film school</span><div class="lg-logo"><img src="/assets/img/logos/ramanaidu-film-school-logo.png" alt="Ramanaidu Film School logo" width="901" height="414" loading="lazy" decoding="async"></div><div class="t"><h3 class="d4">Ramanaidu Film School</h3><p>The studio starts training the next generation of filmmakers on a working lot.</p></div></article>
+    <article class="card y rv d2s"><span class="num">3 · Now · Creator studios</span><div class="lg-logo"><img src="/assets/logo-ink.svg" alt="Creators’ Studio by Ramanaidu logo" width="3047" height="1090" loading="lazy" decoding="async"></div><div class="t"><h3 class="d4">Creator Studios</h3><p>The same lot opens its doors to content creators. Cohort 1 begins 4 December 2026.</p></div></article>
   </div>
 </section>'''
 
@@ -316,7 +316,7 @@ MODULES = [('creator-room', 'Story architecture'), ('podcast', 'Audience psychol
 def s_welcome():
     tcol = ['y', 'b', 'o', 'g', 'o', 'y', 'g', 'b']
     ticon = ['layers', 'eye', 'camera', 'sliders', 'heart', 'share', 'trending', 'award']
-    cells = ''.join(f'<div class="{tcol[i]} rv d{i%4}s"><div class="top"><span class="num">0{i+1}</span>{ico(ticon[i])}</div><span class="grow"></span><h3 class="d4">{H.escape(t)}</h3></div>' for i, (k, t) in enumerate(MODULES))
+    cells = ''.join(f'<div class="{tcol[i]} rv d{i%4}s"><div class="top"><span class="num">{i+1}</span>{ico(ticon[i])}</div><span class="grow"></span><h3 class="d4">{H.escape(t)}</h3></div>' for i, (k, t) in enumerate(MODULES))
     return f'''<section class="sec pad-b" id="hero2" aria-labelledby="wel-h">
   <div class="railed pad-t">{head('What you will learn', 'Welcome To The Content Creation World.', side='<p class="lead hm">From story to audience to brand deals, taught inside a working studio.</p>', c='var(--orange)')}</div>
   <div class="cells learn" style="--n:4">{cells}</div>
@@ -346,7 +346,7 @@ def s_advantages(sid='advantages'):
         ('Become A Ramanaidu Studios Alumnus', 'Graduate as an alumnus of Ramanaidu Studios, a name the Telugu film industry has trusted since 1964.', ''),
         ('Create Content Inside The Studio', 'Shoot your own content within the Ramanaidu Studios space, on the same lot where films are made.', 'y'),
     ]
-    cells = ''.join(f'<div class="{c} rv d{i}s"><div class="top"><span class="num adv-tag">Advantage 0{i+1}</span>{ico(["building" if False else "award", "star", "camera"][i])}</div><span class="grow"></span><h3 class="d4">{t}</h3><p class="small">{p}</p></div>' for i, (t, p, c) in enumerate(adv))
+    cells = ''.join(f'<div class="{c} rv d{i}s"><div class="top"><span class="num adv-tag">Advantage {i+1}</span>{ico(["building" if False else "award", "star", "camera"][i])}</div><span class="grow"></span><h3 class="d4">{t}</h3><p class="small">{p}</p></div>' for i, (t, p, c) in enumerate(adv))
     steps = [('Create', 'Make your content in the cohort and inside the studio.'),
              ('Get Incubated', 'If we like your style, Ramanaidu Studios incubates you.'),
              ('Become A Partner', 'Partner with us on your content creation journey.'),
@@ -380,7 +380,7 @@ def s_join(sid='join'):
     steps = [('By 30 Nov 2026', 'Apply', 'Applications opened on 1 November. Applying costs nothing.', True),
              ('Selection', 'Get Selected', 'Formal selection decides who joins Cohort 1.', False),
              ('12 weeks', 'Learn & Create', 'Script, shoot, edit and publish, with full-day shoots on the lot.', False)]
-    li = ''.join(f'<li class="rv d{i%4}s{" hl" if h else ""}"><div class="top"><span class="num muted">0{i+1}</span>{ico(["send", "check", "video"][i])}</div><span class="when">{w}</span><h3 class="d4">{t}</h3><p class="small">{p}</p></li>' for i, (w, t, p, h) in enumerate(steps))
+    li = ''.join(f'<li class="rv d{i%4}s{" hl" if h else ""}"><div class="top"><span class="num muted">{i+1}</span>{ico(["send", "check", "video"][i])}</div><span class="when">{w}</span><h3 class="d4">{t}</h3><p class="small">{p}</p></li>' for i, (w, t, p, h) in enumerate(steps))
     return f'''<section class="sec pad-b" id="{sid}" aria-labelledby="join-h">
   <div class="railed pad-t">{head('How to become a creator', 'Join The Cohort.', side='<p class="lead">Learn and create content the right way.</p>', c='var(--green)')}</div>
   <ol class="steps" style="--n:3">{li}</ol>
@@ -396,7 +396,7 @@ def s_orange(sid='orange'):
     know = ['Creators already influence more than 30% of Indian consumers’ buying decisions.',
             'Revenue for India’s creator ecosystem could grow from $20–25 billion to $100–125 billion by 2030.',
             'Today, about 90% of that revenue comes from brands, so the skills to work with brands matter.']
-    kl = ''.join(f'<li class="rv"><span class="num">0{i+1}</span><p class="d4" style="grid-column:2/-1">{k}</p></li>' for i, k in enumerate(know))
+    kl = ''.join(f'<li class="rv"><span class="num">{i+1}</span><p class="d4" style="grid-column:2/-1">{k}</p></li>' for i, k in enumerate(know))
     return f'''<section class="sec pad-b" id="{sid}" aria-labelledby="or-h">
   <div class="railed pad-t">
     <div class="sec-head sh2"><div style="display:grid;gap:clamp(14px,1.4vw,22px)"><p class="eyebrow rv" style="--c:var(--orange)">The orange economy</p><h2 class="d2 rv d1s" id="or-h">How The Creator Economy Will Shape India.</h2></div>
@@ -410,9 +410,9 @@ def s_orange(sid='orange'):
 
 CAT_ICONS = ['briefcase', 'book', 'scissors', 'store']
 BEST_ICONS = ['briefcase', 'book', 'users']
-BEST = [('01', 'Keep your job', 'No need to quit anything. Class is on Sundays, so your week stays yours.', 'y'),
-        ('02', 'Learn and get better', 'Learn the craft, publish between classes, and improve with feedback every week.', 'b'),
-        ('03', 'Build a base', 'Over months, grow an audience in the content space, in your own domain.', 'g')]
+BEST = [('1', 'Keep your job', 'No need to quit anything. Class is on Sundays, so your week stays yours.', 'y'),
+        ('2', 'Learn and get better', 'Learn the craft, publish between classes, and improve with feedback every week.', 'b'),
+        ('3', 'Build a base', 'Over months, grow an audience in the content space, in your own domain.', 'g')]
 
 CATS = [dict(id='for-professionals', img='creator-room', name='Working Professionals', inc='Software engineers, marketers, designers, accountants', c='var(--yellow)',
              line='You have a job you know well. Build a content base beside it without quitting.',
@@ -444,8 +444,8 @@ WHO_URL = '/who-is-this-for'
 def s_whofor_full(sid='who-detail'):
     best = ''.join(f'<div class="{c} rv d{i}s"><div class="top"><span class="big">{n}</span>{ico(BEST_ICONS[i])}</div><span class="grow"></span><h3 class="d4">{t}</h3><p class="small">{p}</p></div>' for i, (n, t, p, c) in enumerate(BEST))
     cards = ''.join(f'''<article class="profile rv d{i}s">{cover(k["img"], k["name"], sizes='(max-width: 820px) 100vw, 25vw')}
-      <div class="body"><span class="num muted">Profile 0{i+1}</span><h3 class="d4">{H.escape(k["name"])}</h3><ul style="--c:{k["c"]}"><li>{k["inc"]}</li></ul><a class="btn" href="#{k["id"]}" style="align-self:flex-start">See details</a></div></article>''' for i, k in enumerate(CATS))
-    det = ''.join(f'''<article class="cat rv" id="{k["id"]}"><div class="k" style="background:{k["c"]}"><div class="top"><span class="num">Profile 0{i+1}</span>{ico(CAT_ICONS[i])}</div><h3 class="d3">{H.escape(k["name"])}</h3><p>{k["line"]}</p></div><dl class="cd">{''.join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in k["rows"])}</dl></article>''' for i, k in enumerate(CATS))
+      <div class="body"><span class="num muted">Profile {i+1}</span><h3 class="d4">{H.escape(k["name"])}</h3><ul style="--c:{k["c"]}"><li>{k["inc"]}</li></ul><a class="btn" href="#{k["id"]}" style="align-self:flex-start">See details</a></div></article>''' for i, k in enumerate(CATS))
+    det = ''.join(f'''<article class="cat rv" id="{k["id"]}"><div class="k" style="background:{k["c"]}"><div class="top"><span class="num">Profile {i+1}</span>{ico(CAT_ICONS[i])}</div><h3 class="d3">{H.escape(k["name"])}</h3><p>{k["line"]}</p></div><dl class="cd">{''.join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in k["rows"])}</dl></article>''' for i, k in enumerate(CATS))
     return f'''<section class="sec pad-b" id="{sid}" aria-labelledby="who-h">
   <div class="cells" style="--n:3">{best}</div>
   <div class="sec-head sh2" style="padding-top:clamp(64px,8vw,140px)"><div style="display:grid;gap:clamp(14px,1.4vw,22px)"><p class="eyebrow rv" style="--c:var(--orange)">Four kinds of people this fits</p><h2 class="d2 rv d1s">Find Your Door In.</h2></div><p class="lead rv d2s">Keep your day work, learn on Sundays, publish in between, and build your content base over time.</p></div>
@@ -455,7 +455,7 @@ def s_whofor_full(sid='who-detail'):
 
 def s_whofor(sid='who'):
     cols = ['y', 'b', 'o', 'g']
-    cs = ''.join(f'<a class="{cols[i]} rv d{i}s" href="{WHO_URL}#{k["id"]}"><div class="top"><span class="big">0{i+1}</span>{ico(CAT_ICONS[i])}</div><span class="grow"></span><h3 class="d4">{H.escape(k["name"])}</h3><p class="small">{k["inc"]}</p></a>' for i, k in enumerate(CATS))
+    cs = ''.join(f'<a class="{cols[i]} rv d{i}s" href="{WHO_URL}#{k["id"]}"><div class="top"><span class="big">{i+1}</span>{ico(CAT_ICONS[i])}</div><span class="grow"></span><h3 class="d4">{H.escape(k["name"])}</h3><p class="small">{k["inc"]}</p></a>' for i, k in enumerate(CATS))
     return f'''<section class="sec pad-b" id="{sid}" aria-labelledby="who-h">
   <div class="railed pad-t">{head('Who it is for', 'Who Is This Course For?', side='<p class="lead">Anyone, in any domain, alongside their job.</p>', c='var(--green)')}</div>
   <div class="cells" style="--n:4">{cs}</div>
@@ -471,8 +471,8 @@ def s_admissions(sid='admissions'):
   <ol class="dates">{dl}</ol>
 </section>'''
 
-_FLOW = [('y', 'send', '01', 'Apply', 'Free. Closes 30 Nov 2026'), ('b', 'check', '02', 'Get selected', 'Formal selection'),
-         ('g', 'calendar', '03', 'Start Cohort 1', '4 Dec 2026')]
+_FLOW = [('y', 'send', '1', 'Apply', 'Free. Closes 30 Nov 2026'), ('b', 'check', '2', 'Get selected', 'Formal selection'),
+         ('g', 'calendar', '3', 'Start Cohort 1', '4 Dec 2026')]
 APPLY_FLOW = '<div class="flow" role="list">' + ''.join(
     f'<div class="fs {c} rv d{i%4}s" role="listitem"><span class="num">{n}</span>{ico(ic)}<div><h3 class="d4">{t}</h3><p class="small">{d}</p></div></div>'
     for i, (c, ic, n, t, d) in enumerate(_FLOW)) + '</div>'
@@ -508,8 +508,8 @@ def s_explore():
     return f'''<section class="sec pad-b" id="explore" aria-labelledby="exp-h">
   <div class="railed pad-t">{head('Explore Creator School', 'Go Deeper.', side='<p class="lead">Two more things to look at before you apply.</p>', c='var(--orange)')}</div>
   <div class="explore">
-    <a class="xcard rv" href="/syllabus"><span class="num">01</span><div style="display:grid;gap:12px"><h3 class="d3">The Syllabus.</h3><p>Seven modules, from content fundamentals to collaborating with real brands.</p><span class="go"><span>Explore</span><span>→</span></span></div></a>
-    <a class="xcard rv d1s" href="/creators"><span class="num">02</span><div style="display:grid;gap:12px"><h3 class="d3">Creators Who Made It Big.</h3><p>Telugu, Hindi and international creators who started at zero.</p><span class="go"><span>Explore</span><span>→</span></span></div></a>
+    <a class="xcard rv" href="/syllabus"><span class="num">1</span><div style="display:grid;gap:12px"><h3 class="d3">The Syllabus.</h3><p>Seven modules, from content fundamentals to collaborating with real brands.</p><span class="go"><span>Explore</span><span>→</span></span></div></a>
+    <a class="xcard rv d1s" href="/creators"><span class="num">2</span><div style="display:grid;gap:12px"><h3 class="d3">Creators Who Made It Big.</h3><p>Telugu, Hindi and international creators who started at zero.</p><span class="go"><span>Explore</span><span>→</span></span></div></a>
   </div>
 </section>'''
 
@@ -529,11 +529,11 @@ def s_learn():
             ('Understand yourself', 'Analyse yourself and understand yourself.'),
             ('Start creating', 'Start creating content.')])),
         ('Script, shoot, edit, publish, promote', 'Content Creation Skills', ml([
-            ('01 · Script — Writing', 'How to write a good script.'),
-            ('02 · Shoot — Shooting', 'How to shoot effectively and better.'),
-            ('03 · Edit — Editing', 'How to edit effectively.'),
-            ('04 · Publish — Publishing', 'How to put content online.'),
-            ('05 · Promote — Marketing', 'How to promote and market your content.')])),
+            ('1 · Script — Writing', 'How to write a good script.'),
+            ('2 · Shoot — Shooting', 'How to shoot effectively and better.'),
+            ('3 · Edit — Editing', 'How to edit effectively.'),
+            ('4 · Publish — Publishing', 'How to put content online.'),
+            ('5 · Promote — Marketing', 'How to promote and market your content.')])),
         ('Interest, expertise and validation', 'Choosing Your Content', ml([
             ('1 · Your interest', 'Passion.'),
             ('2 · Your expertise', 'Strength.'),
@@ -550,21 +550,21 @@ def s_learn():
             ('CTAs', 'Have a call to action on every piece of content.')])),
         ('Building revenue streams', 'Revenue & Monetisation',
             '<div class="big-stat"><span class="d3">10K</span><span class="small">followers: the minimum target once you build an audience</span></div>' + ml([
-            ('01 · Brand deals', 'Work with brands.'),
-            ('02 · Platform money', 'Earn through the platforms.'),
-            ('03 · Courses & products', 'Sell your own courses and products.'),
-            ('04 · Affiliate marketing', 'Earn on what you recommend.'),
-            ('05 · Your services', 'Calls, consultation and workshops.'),
-            ('06 · Consult for brands', 'Advise brands on content.')], 3)),
+            ('1 · Brand deals', 'Work with brands.'),
+            ('2 · Platform money', 'Earn through the platforms.'),
+            ('3 · Courses & products', 'Sell your own courses and products.'),
+            ('4 · Affiliate marketing', 'Earn on what you recommend.'),
+            ('5 · Your services', 'Calls, consultation and workshops.'),
+            ('6 · Consult for brands', 'Advise brands on content.')], 3)),
         ('How a working creator creates for a brand', 'Brand Collaboration', ml([
-            ('01 · Pick a brand you like', 'Choose any brand you genuinely connect with.'),
-            ('02 · Build the concept', 'Come up with the idea, script, concept and shoot plan, all in your own style.'),
-            ('03 · Pitch it', 'We review your idea. Once we are confident in it, we share it with the brand.'),
-            ('04 · Execute if the brand likes it', 'If the brand says yes, you make the video with them.'),
-            ('05 · Use everything you learned', 'If a brand approached you tomorrow, you would know exactly how to create for it.')], 3)),
+            ('1 · Pick a brand you like', 'Choose any brand you genuinely connect with.'),
+            ('2 · Build the concept', 'Come up with the idea, script, concept and shoot plan, all in your own style.'),
+            ('3 · Pitch it', 'We review your idea. Once we are confident in it, we share it with the brand.'),
+            ('4 · Execute if the brand likes it', 'If the brand says yes, you make the video with them.'),
+            ('5 · Use everything you learned', 'If a brand approached you tomorrow, you would know exactly how to create for it.')], 3)),
     ]
     cols = ['var(--yellow)', 'var(--blue)', 'var(--orange)', 'var(--green)', 'var(--yellow)', 'var(--blue)', 'var(--orange)']
-    m = ''.join(f'<article class="module" id="module-{i+1}"><div class="k rv"><p class="eyebrow" style="--c:{cols[i]}">Module 0{i+1}</p><h3 class="d3">{t}</h3><p class="muted">{s}</p></div><div class="rv d1s">{body}</div></article>' for i, (s, t, body) in enumerate(mods))
+    m = ''.join(f'<article class="module" id="module-{i+1}"><div class="k rv"><p class="eyebrow" style="--c:{cols[i]}">Module {i+1}</p><h3 class="d3">{t}</h3><p class="muted">{s}</p></div><div class="rv d1s">{body}</div></article>' for i, (s, t, body) in enumerate(mods))
     return f'''<section class="sec pad-b" id="learn" aria-labelledby="learn-h">
   <div class="railed pad-t">{head('The syllabus · 7 modules', 'What You Will Learn.', side='<p class="lead">Understand content, find your niche, grow and monetise.</p>', c='var(--blue)')}</div>
   <div class="path">{p}</div>
@@ -589,7 +589,7 @@ def s_program():
     pil = [('Fundamentals', 'Audience psychology, narrative architecture, and attention distribution.', ''),
            ('Ideology', 'Create with purpose. Serve a dedicated tribe over empty views and vanity metrics.', 'y'),
            ('Monetisation', 'Build enduring media equity via direct and indirect revenue streams.', '')]
-    cells = ''.join(f'<div class="{c} rv d{i}s"><span class="num">0{i+1}</span><span class="big" aria-hidden="true">“</span><span class="grow"></span><h3 class="d4">{t}</h3><p class="small">{p}</p></div>' for i, (t, p, c) in enumerate(pil))
+    cells = ''.join(f'<div class="{c} rv d{i}s"><span class="num">{i+1}</span><span class="big" aria-hidden="true">“</span><span class="grow"></span><h3 class="d4">{t}</h3><p class="small">{p}</p></div>' for i, (t, p, c) in enumerate(pil))
     return f'''<section class="sec pad-b" id="program" aria-labelledby="pil-h">
   <div class="railed pad-t">{head('Core philosophy · 3 value pillars', 'People Pay For Value.', side='<p class="lead">Content is how you share it.</p>', c='var(--green)')}</div>
   <div class="cells" style="--n:3">{cells}</div>
