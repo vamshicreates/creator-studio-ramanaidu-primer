@@ -371,15 +371,13 @@ def s_why(sid='why'):
 </section>'''
 
 def s_join(sid='join'):
-    steps = [('By 30 Nov 2026', 'Apply For Free', 'Applications opened on 1 November. Applying costs nothing.', True),
+    steps = [('By 30 Nov 2026', 'Apply', 'Applications opened on 1 November. Applying costs nothing.', True),
              ('Selection', 'Get Selected', 'Formal selection decides who joins Cohort 01.', False),
-             ('4 Dec 2026', 'Start Week 1', 'Walk into Ramanaidu Studios, Hyderabad, for your first week.', False),
-             ('12 weeks', 'Learn & Create', 'Script, shoot, edit and publish, with full-day shoots on the lot.', False),
-             ('Early Apr 2027', 'Demo Day', 'Show your work at the studio showcase.', False)]
-    li = ''.join(f'<li class="rv d{i%4}s{" hl" if h else ""}"><div class="top"><span class="num muted">0{i+1}</span>{ico(["send", "check", "calendar", "video", "award"][i])}</div><span class="when">{w}</span><h3 class="d4">{t}</h3><p class="small">{p}</p></li>' for i, (w, t, p, h) in enumerate(steps))
+             ('12 weeks', 'Learn & Create', 'Script, shoot, edit and publish, with full-day shoots on the lot.', False)]
+    li = ''.join(f'<li class="rv d{i%4}s{" hl" if h else ""}"><div class="top"><span class="num muted">0{i+1}</span>{ico(["send", "check", "video"][i])}</div><span class="when">{w}</span><h3 class="d4">{t}</h3><p class="small">{p}</p></li>' for i, (w, t, p, h) in enumerate(steps))
     return f'''<section class="sec pad-b" id="{sid}" aria-labelledby="join-h">
   <div class="railed pad-t">{head('How to become a creator', 'Join The Cohort.', side='<p class="lead">Learn and create content the right way.</p>', c='var(--green)')}</div>
-  <ol class="steps" style="--n:5">{li}</ol>
+  <ol class="steps" style="--n:3">{li}</ol>
   <div class="wrap btns rv" style="padding-top:clamp(28px,3vw,48px)"><a class="btn fill" href="{APPLY}">Apply for Cohort 01</a><a class="btn" href="/syllabus">See what you will learn</a></div>
 </section>'''
 
