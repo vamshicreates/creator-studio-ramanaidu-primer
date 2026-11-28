@@ -220,6 +220,7 @@ GUESTS = [
     ('ajay', 'Ajay (Aye Jude)', 'Pilot turned travel and aviation vlogger', 6, 'Turning real experiences into stories people watch'),
     ('abhigna', 'Abhigna Vuthuluri', 'Actor, YouTuber and lifestyle creator', 8, 'Building a personal brand: consistency and collaboration'),
     ('vamsi', 'Vamsi Kurapati', 'Telugu business podcast host', 11, 'From content to business: monetising what you build'),
+    ('anil', 'Anil Geela', 'Telugu YouTuber, My Village Show', 12, 'Building a content business'),
 ]
 
 def s_masterclasses():
@@ -227,12 +228,12 @@ def s_masterclasses():
       <div class="info"><span class="num">Week {w} · Guest lecture 0{i+1}</span><h3 class="d4">{n}</h3><p class="small muted">{r}</p><p class="small"><b>Topic:</b> {t}</p><p class="small muted hm">2-hour interaction with the cohort</p></div></article>''' for i, (k, n, r, w, t) in enumerate(GUESTS))
     return f'''<section class="sec pad" id="masterclasses" aria-labelledby="mc-h">
   <div class="strip-head" style="padding-top:0">
-    <p class="eyebrow rv" style="--c:var(--yellow)">Guest lectures · 4 working creators</p>
+    <p class="eyebrow rv" style="--c:var(--yellow)">Guest lectures · 5 working creators</p>
     <h2 class="d2 rv d1s" id="mc-h">Learn From <span style="color:var(--blue)">Creators</span><br>Who Are Doing It Now.</h2>
   </div>
   <div data-rail>
     <div class="mrail rv">{cards}</div>
-    <div class="rail-ctrl"><span class="small muted">Four 2-hour Sunday sessions, in weeks 4, 6, 8 and 11</span><div class="arrows"><button data-dir="-1" aria-label="Previous">←</button><button data-dir="1" aria-label="Next">→</button></div></div>
+    <div class="rail-ctrl"><span class="small muted">Five 2-hour Sunday sessions, in weeks 4, 6, 8, 11 and 12</span><div class="arrows"><button data-dir="-1" aria-label="Previous">←</button><button data-dir="1" aria-label="Next">→</button></div></div>
   </div>
 </section>'''
 
@@ -572,7 +573,7 @@ def s_curriculum():
     ph = [('curriculum-phase1', 'Phase 1 · Weeks 1–4', 'Creator Economy & Story Architecture', ['Audience psychology', 'Narrative architecture', 'Attention distribution', 'Week 4 guest lecture: Dedeepya Abbagani']),
           ('curriculum-phase2', 'Phase 2 · Weeks 5–8', 'Production Craft, Sound & AI Pipelines', ['Production craft and sound', 'Ethical AI for ideation', 'Transcription indexing and editing automation, with your creative judgment in charge', 'Guest lectures: Aye Jude (week 6), Abhigna Vuthuluri (week 8)']),
           ('curriculum-phase3', 'Phase 3 · Weeks 9–10', 'The Studio Shoot On Ramanaidu Lot', ['Full-day production shoots on Stage 01 and Bay 04', 'Sony FX, lighting and audio provided on the lot']),
-          ('curriculum-phase4', 'Phase 4 · Weeks 11–12', 'Monetization & Demo Day', ['Direct and indirect revenue streams', 'Build enduring media equity', 'Week 11 guest lecture: Vamsi Kurapati', 'Demo Day & studio showcase'])]
+          ('curriculum-phase4', 'Phase 4 · Weeks 11–12', 'Monetization & Demo Day', ['Direct and indirect revenue streams', 'Build enduring media equity', 'Week 11 guest lecture: Vamsi Kurapati', 'Week 12 guest lecture: Anil Geela', 'Demo Day & studio showcase'])]
     cards = ''.join(f'''<article class="phase rv d{i}s">{cover(k, t + ' concept image', sizes='(max-width: 820px) 100vw, 25vw')}<div class="body"><span class="num muted">{w}</span><h3 class="d4">{t}</h3><ul class="small">{''.join(f"<li>{x}</li>" for x in pts)}</ul><a class="arrow-link small" href="{APPLY}">Apply now →</a></div></article>''' for i, (k, w, t, pts) in enumerate(ph))
     return f'''<section class="sec pad-b" id="curriculum" aria-labelledby="cur-h">
   <div class="railed pad-t">{head('12-week curriculum sprint', 'The 12-Week Sprint.', side='<p class="lead">Students graduate with work they made, not slides.</p>', c='var(--orange)')}</div>
