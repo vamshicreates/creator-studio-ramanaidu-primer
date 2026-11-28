@@ -392,7 +392,7 @@ def s_orange(sid='orange'):
              ('20 lakh', 'Professionals India’s AVGC sector may need by 2030', ''),
              ('2–2.5M', 'Monetised creators in India today', ''),
              ('$1T+', 'Consumer spending creators could influence by 2030, up from $350–400B now', 'y')]
-    cells = ''.join(f'<div class="{c} rv d{i}s"><div class="top"><span class="big">{n}</span>{ico(["book", "briefcase", "video", "trending"][i])}</div><span class="grow"></span><p class="small">{t}</p></div>' for i, (n, t, c) in enumerate(stats))
+    cells = ''.join(f'<div class="{c} rv d{i}s"><div class="top"><span class="big">{n}</span>{ico(["book", "briefcase", "video", "trending"][i])}</div><span class="grow"></span><p class="stat-t">{t}</p></div>' for i, (n, t, c) in enumerate(stats))
     know = ['Creators already influence more than 30% of Indian consumers’ buying decisions.',
             'Revenue for India’s creator ecosystem could grow from $20–25 billion to $100–125 billion by 2030.',
             'Today, about 90% of that revenue comes from brands, so the skills to work with brands matter.']
@@ -400,9 +400,9 @@ def s_orange(sid='orange'):
     return f'''<section class="sec pad-b" id="{sid}" aria-labelledby="or-h">
   <div class="railed pad-t">
     <div class="sec-head sh2"><div style="display:grid;gap:clamp(14px,1.4vw,22px)"><p class="eyebrow rv" style="--c:var(--orange)">The orange economy</p><h2 class="d2 rv d1s" id="or-h">How The Creator Economy Will Shape India.</h2></div>
-    <div class="rv d2s" style="display:grid;gap:14px"><p>The orange economy is the part of the economy built on creativity: content, film, music, animation, gaming, comics and live events.</p><p class="hm">In the Union Budget 2026–27, Finance Minister Nirmala Sitharaman named it a growth priority and proposed AVGC Content Creator Labs in 15,000 secondary schools and 500 colleges, set up with the Indian Institute of Creative Technologies, Mumbai.</p><p class="small muted hm">Nirmala Sitharaman · Union Finance Minister · Budget speech, 1 Feb 2026</p></div></div>
+    <div class="rv d2s" style="display:grid;gap:14px"><p>The orange economy is the part of the economy built on creativity: content, film, music, animation, gaming, comics and live events.</p><p class="hm">In the Union Budget 2026–27, the Government of India named it a growth priority and proposed AVGC Content Creator Labs in 15,000 secondary schools and 500 colleges, set up with the Indian Institute of Creative Technologies, Mumbai.</p><p class="small muted hm">Government of India · Union Budget 2026–27, 1 Feb 2026</p></div></div>
   </div>
-  <div class="cells" style="--n:4">{cells}</div>
+  <div class="cells stats" style="--n:4">{cells}</div>
   <div class="sec-head" style="padding-top:clamp(48px,5vw,90px);padding-bottom:clamp(18px,2vw,30px)"><p class="eyebrow rv" style="--c:var(--orange)">What you should know</p></div>
   <ol class="reasons">{kl}</ol>
   <p class="wrap small muted hm" style="padding-top:18px;max-width:70em">Sources: Union Budget 2026–27 speech (1 Feb 2026), as reported by ANI, Business Today and Inc42; BCG, “From Content to Commerce: Mapping India’s Creator Economy” (WAVES 2025).</p>

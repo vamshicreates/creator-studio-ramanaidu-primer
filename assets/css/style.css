@@ -245,6 +245,8 @@ main{display:block}
 .cells .grow{flex:1}
 .cells .y{background:var(--yellow)}.cells .b{background:var(--blue)}.cells .o{background:var(--orange)}.cells .g{background:var(--green)}.cells .k{background:var(--ink);color:var(--paper)}
 .cells .big{font-family:var(--display);letter-spacing:-.05em;-webkit-text-stroke:.017em currentColor;font-size:clamp(40px,5vw,84px);line-height:1}
+.cells.stats .big{font-size:clamp(36px,3.7vw,62px)}
+.cells.stats .stat-t{font-size:clamp(17px,1.5vw,25px);line-height:1.3;font-weight:500;letter-spacing:-.01em}
 .cells .short{min-height:0}
 
 /* Steps / timeline */
@@ -607,3 +609,4 @@ main{display:block}
   .cells.learn .num{font-size:13px}
 }
 @media (max-width:520px){.cells.quad .top .num.adv-tag{font-size:13px;padding:6px 10px;border-radius:10px;white-space:nowrap}}
+@media (max-width:520px){.cells.stats .big{font-size:40px}.cells.stats .stat-t{font-size:17px}}
