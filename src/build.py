@@ -83,7 +83,7 @@ def nav():
     <button class="burger" id="burger" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span></button>
     <div class="menu" id="menu" aria-hidden="true">
       <nav aria-label="Site">{groups}<div><a class="solo" href="/">Home</a></div></nav>
-      <div class="mbtns"><a class="btn fill" href="{APPLY}">Apply for Cohort 01</a><a class="btn" href="/syllabus">See the syllabus</a></div>
+      <div class="mbtns"><a class="btn fill" href="{APPLY}">Apply for Cohort 1</a><a class="btn" href="/syllabus">See the syllabus</a></div>
     </div>
   </div>
   <div class="nav-cta"><a class="tl" href="/syllabus">Syllabus</a><a class="tl" href="/creators">Creators</a><a class="tl" href="/mentors">Mentors</a><a class="btn" href="{APPLY}">Apply now</a></div>
@@ -98,7 +98,7 @@ def cta_band(title, sub, extra=''):
     <div class="mid">
       <h2 class="d3 rv">{title}</h2>
       <p class="rv d1s">{sub}</p>
-      <div class="btns rv d2s" style="justify-content:center"><a class="btn fill" href="{APPLY}">Apply for Cohort 01</a>{extra}</div>
+      <div class="btns rv d2s" style="justify-content:center"><a class="btn fill" href="{APPLY}">Apply for Cohort 1</a>{extra}</div>
     </div>
     {graph([(1,3,'y'),(2,3,'y'),(1,7,'o'),(4,6,'b')])}
   </div>
@@ -119,7 +119,7 @@ def footer():
       <p><b style="font-weight:500">Creators’ Studio by Ramanaidu</b><br>Ramanaidu Studios, Jubilee Hills, Hyderabad (Est. 1964)</p>
       <p style="margin-top:10px">Built &amp; operated by <b style="font-weight:500">Melbourne MAMA Creative Space</b></p>
     </div>
-    <div class="base"><span>© 2026 Creators’ Studio by Ramanaidu. All Rights Reserved.</span><span>Cohort 01 · Applications open 1 Nov 2026</span></div>
+    <div class="base"><span>© 2026 Creators’ Studio by Ramanaidu. All Rights Reserved.</span><span>Cohort 1 · Applications open 1 Nov 2026</span></div>
   </div>
 </footer>'''
 
@@ -191,8 +191,8 @@ def s_hero():
     <div class="mid">
       <h1 class="d1 rv" id="hero-h">Creator School, <span class="ul-y">Built</span> Inside <span class="tx-g">Ramanaidu Studios</span>.</h1>
       <p class="rv d1s">We train you to become a leading content creator.</p>
-      <div class="btns rv d2s" style="justify-content:center"><a class="btn fill" href="{APPLY}">Apply for Cohort 01</a><a class="btn" href="/syllabus">See the syllabus</a></div>
-      <p class="meta rv d3s"><span><b>Cohort 01</b> begins 4 Dec 2026</span><span>Apply free by 30 Nov 2026</span></p>
+      <div class="btns rv d2s" style="justify-content:center"><a class="btn fill" href="{APPLY}">Apply for Cohort 1</a><a class="btn" href="/syllabus">See the syllabus</a></div>
+      <p class="meta rv d3s"><span><b>Cohort 1</b> begins 4 Dec 2026</span><span>Apply free by 30 Nov 2026</span></p>
     </div>
     <div class="diag">{DIAG}</div>
     <div class="stripe"></div>
@@ -301,7 +301,7 @@ def s_legacy(sid='legacy'):
   <div class="bgrid lg3">
     <article class="card rv"><span class="num">01 · 1964 · Films</span><div class="lg-logo"><img src="/assets/img/logos/suresh-productions-logo.png" alt="Suresh Productions logo" width="324" height="386" loading="lazy" decoding="async"></div><div class="t"><h3 class="d4">Suresh Productions</h3><p>Dr. D. Ramanaidu produces Ramudu Bheemudu with N.T. Rama Rao, the banner’s first film. More than 150 films in 13 Indian languages follow.</p></div></article>
     <article class="card rv d1s"><span class="num">02 · Then · Film school</span><div class="lg-logo"><img src="/assets/img/logos/ramanaidu-film-school-logo.png" alt="Ramanaidu Film School logo" width="901" height="414" loading="lazy" decoding="async"></div><div class="t"><h3 class="d4">Ramanaidu Film School</h3><p>The studio starts training the next generation of filmmakers on a working lot.</p></div></article>
-    <article class="card y rv d2s"><span class="num">03 · Now · Creator studios</span><div class="lg-logo"><img src="/assets/logo-ink.svg" alt="Creators’ Studio by Ramanaidu logo" width="3047" height="1090" loading="lazy" decoding="async"></div><div class="t"><h3 class="d4">Creator Studios</h3><p>The same lot opens its doors to content creators. Cohort 01 begins 4 December 2026.</p></div></article>
+    <article class="card y rv d2s"><span class="num">03 · Now · Creator studios</span><div class="lg-logo"><img src="/assets/logo-ink.svg" alt="Creators’ Studio by Ramanaidu logo" width="3047" height="1090" loading="lazy" decoding="async"></div><div class="t"><h3 class="d4">Creator Studios</h3><p>The same lot opens its doors to content creators. Cohort 1 begins 4 December 2026.</p></div></article>
   </div>
 </section>'''
 
@@ -316,7 +316,7 @@ def s_welcome():
     return f'''<section class="sec pad-b" id="hero2" aria-labelledby="wel-h">
   <div class="railed pad-t">{head('What you will learn', 'Welcome To The Content Creation World.', side='<p class="lead hm">From story to audience to brand deals, taught inside a working studio.</p>', c='var(--orange)')}</div>
   <div class="cells learn" style="--n:4">{cells}</div>
-  <div class="wrap btns rv" style="padding-top:clamp(28px,3vw,48px)"><a class="btn fill" href="{APPLY}">Apply for Cohort 01</a><a class="btn" href="/syllabus">See the full syllabus</a></div>
+  <div class="wrap btns rv" style="padding-top:clamp(28px,3vw,48px)"><a class="btn fill" href="{APPLY}">Apply for Cohort 1</a><a class="btn" href="/syllabus">See the full syllabus</a></div>
 </section>'''
 
 def s_lot(sid='lot'):
@@ -353,7 +353,7 @@ def s_advantages(sid='advantages'):
   <div class="cells" style="--n:3">{cells}</div>
   <div class="sec-head sh2" style="padding-top:clamp(64px,8vw,140px)"><h2 class="d2 inc-h rv d1s"><span class="inc-if">If We Like Your Content Style…</span> We Incubate You. You Become Our Partner.</h2><p class="lead rv d2s hm">Creators whose style stands out get incubated by Ramanaidu Studios and partner with us on their content creation journey.</p></div>
   <div class="cells two-sm" style="--n:4">{st}</div>
-  <div class="wrap rv" style="padding-top:clamp(28px,3vw,48px)"><a class="btn fill" href="{APPLY}">Apply for Cohort 01</a></div>
+  <div class="wrap rv" style="padding-top:clamp(28px,3vw,48px)"><a class="btn fill" href="{APPLY}">Apply for Cohort 1</a></div>
 </section>'''
 
 REASONS = [('Star Fame, On Their Own Terms', 'Creators build a name that people recognise and trust. Their audiences follow them for who they are.'),
@@ -374,13 +374,13 @@ def s_why(sid='why'):
 
 def s_join(sid='join'):
     steps = [('By 30 Nov 2026', 'Apply', 'Applications opened on 1 November. Applying costs nothing.', True),
-             ('Selection', 'Get Selected', 'Formal selection decides who joins Cohort 01.', False),
+             ('Selection', 'Get Selected', 'Formal selection decides who joins Cohort 1.', False),
              ('12 weeks', 'Learn & Create', 'Script, shoot, edit and publish, with full-day shoots on the lot.', False)]
     li = ''.join(f'<li class="rv d{i%4}s{" hl" if h else ""}"><div class="top"><span class="num muted">0{i+1}</span>{ico(["send", "check", "video"][i])}</div><span class="when">{w}</span><h3 class="d4">{t}</h3><p class="small">{p}</p></li>' for i, (w, t, p, h) in enumerate(steps))
     return f'''<section class="sec pad-b" id="{sid}" aria-labelledby="join-h">
   <div class="railed pad-t">{head('How to become a creator', 'Join The Cohort.', side='<p class="lead">Learn and create content the right way.</p>', c='var(--green)')}</div>
   <ol class="steps" style="--n:3">{li}</ol>
-  <div class="wrap btns rv" style="padding-top:clamp(28px,3vw,48px)"><a class="btn fill" href="{APPLY}">Apply for Cohort 01</a><a class="btn" href="/syllabus">See what you will learn</a></div>
+  <div class="wrap btns rv" style="padding-top:clamp(28px,3vw,48px)"><a class="btn fill" href="{APPLY}">Apply for Cohort 1</a><a class="btn" href="/syllabus">See what you will learn</a></div>
 </section>'''
 
 def s_orange(sid='orange'):
@@ -455,7 +455,7 @@ def s_whofor(sid='who'):
     return f'''<section class="sec pad-b" id="{sid}" aria-labelledby="who-h">
   <div class="railed pad-t">{head('Who it is for', 'Who Is This Course For?', side='<p class="lead">Anyone, in any domain, alongside their job.</p>', c='var(--green)')}</div>
   <div class="cells" style="--n:4">{cs}</div>
-  <div class="wrap btns rv" style="padding-top:clamp(28px,3vw,48px)"><a class="btn fill" href="{WHO_URL}">Learn more</a><a class="btn" href="{APPLY}">Apply for Cohort 01</a></div>
+  <div class="wrap btns rv" style="padding-top:clamp(28px,3vw,48px)"><a class="btn fill" href="{WHO_URL}">Learn more</a><a class="btn" href="{APPLY}">Apply for Cohort 1</a></div>
 </section>'''
 
 def s_admissions(sid='admissions'):
@@ -463,12 +463,12 @@ def s_admissions(sid='admissions'):
              ('4 Dec', 'Week 1', 'Cohort begins', '2026'), ('Early Apr', 'Finale', 'Demo Day & studio showcase', '2027')]
     dl = ''.join(f'<li class="rv"><span class="d4">{a}</span><span class="small muted" style="text-transform:uppercase;letter-spacing:.06em">{b}</span><span>{c}</span><span class="num">{y}</span></li>' for a, b, c, y in dates)
     return f'''<section class="sec pad-b" id="{sid}" aria-labelledby="adm-h">
-  <div class="railed pad-t"><div class="sec-head sh2"><div style="display:grid;gap:clamp(14px,1.4vw,22px)"><p class="eyebrow rv" style="--c:var(--yellow)">Key dates</p><h2 class="d2 rv d1s" id="adm-h">Cohort 01.</h2></div><p class="lead rv d2s">Twelve weeks from first idea to Demo Day at Ramanaidu Studios.</p></div></div>
+  <div class="railed pad-t"><div class="sec-head sh2"><div style="display:grid;gap:clamp(14px,1.4vw,22px)"><p class="eyebrow rv" style="--c:var(--yellow)">Key dates</p><h2 class="d2 rv d1s" id="adm-h">Cohort 1.</h2></div><p class="lead rv d2s">Twelve weeks from first idea to Demo Day at Ramanaidu Studios.</p></div></div>
   <ol class="dates">{dl}</ol>
 </section>'''
 
 _FLOW = [('y', 'send', '01', 'Apply', 'Free. Closes 30 Nov 2026'), ('b', 'check', '02', 'Get selected', 'Formal selection'),
-         ('g', 'calendar', '03', 'Start Cohort 01', '4 Dec 2026')]
+         ('g', 'calendar', '03', 'Start Cohort 1', '4 Dec 2026')]
 APPLY_FLOW = '<div class="flow" role="list">' + ''.join(
     f'<div class="fs {c} rv d{i%4}s" role="listitem"><span class="num">{n}</span>{ico(ic)}<div><h3 class="d4">{t}</h3><p class="small">{d}</p></div></div>'
     for i, (c, ic, n, t, d) in enumerate(_FLOW)) + '</div>'
@@ -481,10 +481,10 @@ def s_apply():
       <div class="top">
         <p class="eyebrow rv" style="--c:var(--yellow)">Admissions</p>
         <h2 class="d3 rv d1s" id="tui-h">Apply First.<br>Get Accepted Into The Cohort.</h2>
-        <p class="lead rv d2s">The application is free. Get accepted through formal selection to become part of Cohort 01.</p>
-        <ul class="small rv d3s" style="display:grid;gap:8px"><li>Applications close <b style="font-weight:500">30 Nov 2026</b></li><li>Cohort 01 begins <b style="font-weight:500">4 Dec 2026</b> at Ramanaidu Studios, Hyderabad</li></ul>
+        <p class="lead rv d2s">The application is free. Get accepted through formal selection to become part of Cohort 1.</p>
+        <ul class="small rv d3s" style="display:grid;gap:8px"><li>Applications close <b style="font-weight:500">30 Nov 2026</b></li><li>Cohort 1 begins <b style="font-weight:500">4 Dec 2026</b> at Ramanaidu Studios, Hyderabad</li></ul>
       </div>
-      <div class="btns rv"><a class="btn fill" href="{APPLY}">Apply for Cohort 01</a><a class="btn" href="/faqs">Read the FAQs</a></div>
+      <div class="btns rv"><a class="btn fill" href="{APPLY}">Apply for Cohort 1</a><a class="btn" href="/faqs">Read the FAQs</a></div>
     </div>
   </div>
 </section>'''
@@ -566,7 +566,7 @@ def s_learn():
   <div class="path">{p}</div>
   <div style="height:clamp(40px,5vw,80px)"></div>
   {m}
-  <div class="wrap rv" style="padding-top:clamp(20px,2vw,32px)"><a class="btn fill" href="{APPLY}">Apply for Cohort 01</a></div>
+  <div class="wrap rv" style="padding-top:clamp(20px,2vw,32px)"><a class="btn fill" href="{APPLY}">Apply for Cohort 1</a></div>
 </section>'''
 
 def s_curriculum():
@@ -629,7 +629,7 @@ def s_creators():
 def build():
     pages = {
         'index.html': page('/', 'Creator School at Ramanaidu Studios, Hyderabad',
-            'Creators’ Studio by Ramanaidu: a 12-week creator program inside Ramanaidu Studios, Hyderabad. Cohort 01 begins 4 Dec 2026.',
+            'Creators’ Studio by Ramanaidu: a 12-week creator program inside Ramanaidu Studios, Hyderabad. Cohort 1 begins 4 Dec 2026.',
             '\n'.join([s_hero(), s_why_exists(), s_why(), s_orange(), s_legacy(), s_mentors(), s_masterclasses(), s_welcome(), s_brands(), s_advantages(),
                        s_whofor(), s_join(), s_apply(), s_faq(), FINAL()])),
         'why-us.html': page('/why-us', 'Why Ramanaidu Studios | Creator School',
@@ -637,7 +637,7 @@ def build():
             '\n'.join([phero('Why Ramanaidu Studios', 'Why Ramanaidu Studios.', 'Sixty years of films, a film school on a working lot, and now a school for content creators.', 'suresh', 'D. Suresh Babu', pos='50% 20%'),
                        s_why_exists('suresh'), s_legacy(), s_advantages(), FINAL()]), og='suresh'),
         'why-create.html': page('/why-create', 'Why become a creator | Creator School',
-            'Why become a content creator, how to join Cohort 01, and how the orange economy will shape India.',
+            'Why become a content creator, how to join Cohort 1, and how the orange economy will shape India.',
             '\n'.join([phero('Why create', 'Creators Are The New Superstars.', 'Fame on your own terms, income from brands, and a voice that is heard. Here is why, and how to start.', 'podcast', 'A creator recording a podcast'),
                        s_why(), s_join(), s_orange(), FINAL()]), og='podcast'),
         'syllabus.html': page('/syllabus', 'Syllabus | Creator School',
@@ -653,7 +653,7 @@ def build():
             '\n'.join([phero('Mentors', 'Mentors & The Lot.', 'Direct mentorship, working-creator masterclasses and full-day shoots on a real studio lot.', 'rana', 'Rana Daggubati', pos='50% 22%'),
                        s_mentors(), s_masterclasses(), FINAL()]), og='rana'),
         'admissions.html': page('/admissions', 'Admissions | Creator School',
-            'Who Creator School is for, Cohort 01 key dates, and how admissions and tuition work: apply free, pay only if selected.',
+            'Who Creator School is for, Cohort 1 key dates, and how admissions and tuition work: apply free, pay only if selected.',
             '\n'.join([phero('Admissions', 'Admissions.', 'Apply free by 30 November 2026. Tuition is paid only after formal selection.', 'editing', 'Creators editing together'),
                        s_whofor(), s_admissions(), s_apply(), FINAL()]), og='editing'),
         'who-is-this-for.html': page('/who-is-this-for', 'Who Is This For | Creator School',
