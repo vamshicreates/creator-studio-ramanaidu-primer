@@ -190,6 +190,8 @@ main{display:block}
 .card{border:var(--line);padding:clamp(12px,1.2vw,18px);display:flex;flex-direction:column;justify-content:space-between;gap:clamp(18px,2.6vw,48px);aspect-ratio:3/4;background:var(--paper)}
 .card.y{background:var(--yellow)}.card.b{background:var(--blue)}.card.o{background:var(--orange)}.card.g{background:var(--green)}
 .card .t{display:grid;gap:clamp(10px,1vw,16px)}
+.inc-h{font-size:clamp(28px,3.7vw,60px);line-height:1.16;max-width:16em}
+.inc-h .inc-if{display:block;color:var(--orange)}
 .num.adv-tag{display:inline-flex;align-items:center;border:var(--line);border-radius:14px;background:var(--paper);padding:clamp(8px,.8vw,12px) clamp(16px,1.5vw,24px);font-size:clamp(16px,1.35vw,22px);font-weight:500;line-height:1.1}
 .card p{font-size:clamp(13px,1vw,16px)}
 .bgrid .cover{aspect-ratio:3/4}

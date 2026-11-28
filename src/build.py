@@ -345,11 +345,11 @@ def s_advantages(sid='advantages'):
              ('Get Incubated', 'If we like your style, Ramanaidu Studios incubates you.'),
              ('Become A Partner', 'Partner with us on your content creation journey.'),
              ('Join The Network', 'Stay associated with the Ramanaidu Studios network.')]
-    st = ''.join(f'<div class="{"o" if i==1 else ""} rv d{i%4}s"><div class="top"><span class="num">Step 0{i+1}</span>{ico(["camera", "zap", "users", "flag"][i])}</div><span class="grow"></span><h3 class="d4">{t}</h3><p class="small">{p}</p></div>' for i, (t, p) in enumerate(steps))
+    st = ''.join(f'<div class="{"o" if i==1 else ""} rv d{i%4}s"><div class="top"><span class="num adv-tag">Step {i+1}</span>{ico(["camera", "zap", "users", "flag"][i])}</div><span class="grow"></span><h3 class="d4">{t}</h3><p class="small">{p}</p></div>' for i, (t, p) in enumerate(steps))
     return f'''<section class="sec pad-b" id="{sid}" aria-labelledby="adv-h">
   <div class="railed pad-t">{head('The Ramanaidu Studios advantage', 'Why Join This Cohort At Ramanaidu Studios.', side='<p class="lead hm">Other courses give you lessons. This cohort puts you inside Ramanaidu Studios, and keeps you connected long after Demo Day.</p>', c='var(--yellow)')}</div>
   <div class="cells" style="--n:3">{cells}</div>
-  <div class="sec-head sh2" style="padding-top:clamp(64px,8vw,140px)"><div style="display:grid;gap:clamp(14px,1.4vw,22px)"><p class="eyebrow rv" style="--c:var(--orange)">If we like your content style…</p><h2 class="d2 rv d1s">We Incubate You. You Become Our Partner.</h2></div><p class="lead rv d2s hm">Creators whose style stands out get incubated by Ramanaidu Studios and partner with us on their content creation journey.</p></div>
+  <div class="sec-head sh2" style="padding-top:clamp(64px,8vw,140px)"><h2 class="d2 inc-h rv d1s"><span class="inc-if">If We Like Your Content Style…</span> We Incubate You. You Become Our Partner.</h2><p class="lead rv d2s hm">Creators whose style stands out get incubated by Ramanaidu Studios and partner with us on their content creation journey.</p></div>
   <div class="cells two-sm" style="--n:4">{st}</div>
   <div class="wrap rv" style="padding-top:clamp(28px,3vw,48px)"><a class="btn fill" href="{APPLY}">Apply for Cohort 01</a></div>
 </section>'''
