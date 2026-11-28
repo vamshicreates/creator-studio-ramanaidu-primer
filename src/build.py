@@ -200,7 +200,6 @@ def s_hero():
 MENTORS = [
     ('suresh', 'D. Suresh Babu', 'Managing Director, Suresh Productions & Ramanaidu Studios'),
     ('rana', 'Rana Daggubati', 'Actor, Producer, Spirit Media'),
-    ('mihika', 'Miheeka Daggubati', 'Founder, Mudita Tribe & Antidote Atelier'),
 ]
 
 def s_mentors(sid='mentors'):
@@ -208,7 +207,7 @@ def s_mentors(sid='mentors'):
       <div class="k rv"><span class="num muted">Mentor 0{i+1}</span><h3 class="d4">{n}</h3></div>
       <div class="v rv d1s"><p>{r}</p><p class="small muted">Direct mentorship &amp; masterclasses</p></div>
       {cover(k, n, sizes='(max-width: 820px) 100vw, 22vw')}
-    </div>''' for i, (k, n, r) in enumerate(MENTORS) for w in [('38%', '62%', '100%')[i]])
+    </div>''' for i, (k, n, r) in enumerate(MENTORS) for w in [('50%', '100%')[i]])
     return f'''<section class="sec" id="{sid}" aria-labelledby="men-h">
   <div class="railed pad-t">
     <div class="sec-head"><p class="eyebrow rv" style="--c:var(--blue)">Direct mentorship &amp; masterclasses</p><h2 class="d2 rv d1s" id="men-h">Brains Behind<br>The Cohort.</h2></div>
@@ -649,7 +648,7 @@ def build():
             '\n'.join([phero('Creators', 'Creators Who Made It Big.', 'Thirteen creators who started at zero. Learn from their journeys.', 'creator-room', 'A creator at a desk with a cinema camera'),
                        s_creators(), FINAL()]), og='creator-room'),
         'mentors.html': page('/mentors', 'Mentors and the lot | Creator School',
-            'Mentors D. Suresh Babu, Rana Daggubati and Miheeka Daggubati, working-creator masterclasses, and full-day shoots on the Ramanaidu lot.',
+            'Mentors D. Suresh Babu and Rana Daggubati, working-creator masterclasses, and full-day shoots on the Ramanaidu lot.',
             '\n'.join([phero('Mentors', 'Mentors & The Lot.', 'Direct mentorship, working-creator masterclasses and full-day shoots on a real studio lot.', 'rana', 'Rana Daggubati', pos='50% 22%'),
                        s_mentors(), s_masterclasses(), FINAL()]), og='rana'),
         'admissions.html': page('/admissions', 'Admissions | Creator School',
