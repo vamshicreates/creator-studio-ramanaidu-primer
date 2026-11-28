@@ -188,7 +188,7 @@ def head(eyebrow, title, lead='', c='var(--orange)', side='', cls=''):
 def s_hero():
     return f'''<section class="hero" aria-labelledby="hero-h">
   <div class="hero-band illus">
-    {img('hello-aspiring-creators', 'Hello Aspiring Creators: a microphone, camera, clapperboard, ring light, headphones, notepad and phone tripod on a glass shelf', sizes='100vw', eager=True, widths=(640, 1280, 1920, 2560))}
+    {img('hello-aspiring-creators-uw', 'Hello Aspiring Creators: a microphone, camera, clapperboard, ring light, headphones, notepad and phone tripod on a glass shelf', sizes='(max-width: 820px) 210vw, 100vw', eager=True, widths=(640, 1280, 1920, 2560, 3840))}
   </div>
   <div class="hero-grid">
     {graph([(3,0,'b'),(2,4,'y'),(0,5,'o')], 'in')}
