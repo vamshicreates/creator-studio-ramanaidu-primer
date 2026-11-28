@@ -159,6 +159,8 @@ def page(path, title, desc, body, og='campus-front'):
 </html>
 '''
 
+FAQ_TITLE = '<span style="color:var(--blue)">F.A.Q About Creator Studios.</span>'
+
 def phero(crumb, title, lead, image, alt, cells=((1,1,'y'),(0,3,'o'),(2,4,'b')), pos=None):
     return f'''<section class="phero">
   <div class="phero-grid">
@@ -495,7 +497,7 @@ FAQS = [('Who is this for?', 'Anyone who wants to become a creator in their own 
 
 def s_faq(sid='faq', h=True):
     items = ''.join(f'<details class="rv"{" open" if i==0 else ""}><summary><span class="d4">{q}</span><span class="pl" aria-hidden="true"></span></summary><p class="a">{a}</p></details>' for i, (q, a) in enumerate(FAQS))
-    top = f'<div class="railed pad-t">{head("FAQs", "Before You Hit Record.", side="<p class=lead>Ask away. Here is what applicants ask us most.</p>", c="var(--blue)")}</div>' if h else '<div class="pad-t"></div>'
+    top = f'<div class="railed pad-t">{head("FAQs", FAQ_TITLE, side="<p class=lead>Ask away. Here is what applicants ask us most.</p>", c="var(--blue)")}</div>' if h else '<div class="pad-t"></div>'
     return f'<section class="sec pad-b" id="{sid}" aria-labelledby="faq-h">{top}<div class="faq">{items}</div></section>'
 
 def s_explore():
@@ -660,7 +662,7 @@ def build():
                        s_whofor_full(), s_apply(), FINAL()]), og='creator-room'),
         'faqs.html': page('/faqs', 'FAQs | Creator School',
             'Answers to common questions about Creator School at Ramanaidu Studios: equipment, shoots, AI and payment.',
-            '\n'.join([phero('FAQs', 'Before You Hit Record.', 'Answers to the questions applicants ask us most.', 'phase2', 'A Creator School session', cells=((2,1,'b'),(0,2,'y'))),
+            '\n'.join([phero('FAQs', FAQ_TITLE, 'Answers to the questions applicants ask us most.', 'phase2', 'A Creator School session', cells=((2,1,'b'),(0,2,'y'))),
                        s_faq(h=False), FINAL()]), og='phase2'),
     }
     for name, html in pages.items():
