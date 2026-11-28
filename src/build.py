@@ -8,6 +8,10 @@ import json, os, html as H
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIMS = json.load(open(os.path.join(ROOT, 'src', 'dims.json')))
 SITE = 'https://creator-school-ramanaidu-studios.vercel.app'
+import hashlib as _hl
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+_ver = lambda rel: _hl.md5(open(os.path.join(_ROOT, rel), 'rb').read()).hexdigest()[:10]
+CSS_V, JS_V = _ver('assets/css/style.css'), _ver('assets/js/main.js')
 
 def e(s): return H.escape(s, quote=True)
 
@@ -145,7 +149,7 @@ def page(path, title, desc, body, og='campus-front'):
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/assets/fonts/federo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/inter-tight-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/style.css?v=40">
+<link rel="stylesheet" href="/assets/css/style.css?v={CSS_V}">
 </head>
 <body>
 <a class="sr" href="#main">Skip to content</a>
@@ -154,7 +158,7 @@ def page(path, title, desc, body, og='campus-front'):
 {body}
 </main>
 {footer()}
-<script src="/assets/js/main.js?v=20" defer></script>
+<script src="/assets/js/main.js?v={JS_V}" defer></script>
 </body>
 </html>
 '''
