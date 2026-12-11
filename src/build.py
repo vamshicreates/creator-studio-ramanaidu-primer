@@ -7,7 +7,7 @@ import json, os, html as H
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIMS = json.load(open(os.path.join(ROOT, 'src', 'dims.json')))
-SITE = 'https://creator-school-ramanaidu-studios.vercel.app'
+SITE = 'https://creatorstudiobyrfs.com'
 import hashlib as _hl
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _ver = lambda rel: _hl.md5(open(os.path.join(_ROOT, rel), 'rb').read()).hexdigest()[:10]
