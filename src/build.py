@@ -222,11 +222,11 @@ def s_mentors(sid='mentors'):
 </section>'''
 
 GUESTS = [
-    ('dedeepya', 'Dedeepya Abbagani', 'Working creator', 4, 'Finding your niche, and sticking with it'),
-    ('ajay', 'Ajay (Aye Jude)', 'Pilot turned travel and aviation vlogger', 6, 'Turning real experiences into stories people watch'),
-    ('abhigna', 'Abhigna Vuthuluri', 'Actor, YouTuber and lifestyle creator', 8, 'Building a personal brand: consistency and collaboration'),
-    ('vamsi', 'Vamsi Kurapati', 'Telugu business podcast host', 11, 'From content to business: monetising what you build'),
-    ('anil', 'Anil Geela', 'Telugu YouTuber, My Village Show', 12, 'Building a content business'),
+    ('creator-1', 'Creator 1', 'Working creator', 4, 'Finding your niche, and sticking with it'),
+    ('creator-2', 'Creator 2', 'Pilot turned travel and aviation vlogger', 6, 'Turning real experiences into stories people watch'),
+    ('creator-3', 'Creator 3', 'Actor, YouTuber and lifestyle creator', 8, 'Building a personal brand: consistency and collaboration'),
+    ('creator-4', 'Creator 4', 'Telugu business podcast host', 11, 'From content to business: monetising what you build'),
+    ('creator-5', 'Creator 5', 'Telugu YouTuber, My Village Show', 12, 'Building a content business'),
 ]
 
 def s_masterclasses():
