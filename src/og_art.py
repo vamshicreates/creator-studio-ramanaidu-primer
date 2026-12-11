@@ -14,15 +14,17 @@ S = f'stroke="{K}" stroke-width="7" stroke-linejoin="round" stroke-linecap="roun
 
 
 def frame(bg, body, tag):
+    fs = min(104, 700 / (len(tag) * 0.72))
     grid = ''.join(f'<path d="M{x} 0V1000" />' for x in range(50, 800, 50)) + \
            ''.join(f'<path d="M0 {y}H800" />' for y in range(50, 1000, 50))
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
 <rect width="800" height="1000" fill="{bg}"/>
 <g stroke="{K}" stroke-opacity=".13" stroke-width="2">{grid}</g>
-{body}
+<g transform="translate(56 34) scale(0.86)">{body}</g>
 <g transform="translate(40 40)"><rect width="150" height="60" rx="30" fill="{W}" {S}/>
 <text x="75" y="41" text-anchor="middle" font-family="Inter Tight, Inter, Helvetica, Arial, sans-serif" font-weight="800" font-size="30" letter-spacing="2" fill="{K}">OG</text></g>
-<text x="760" y="955" text-anchor="end" font-family="Inter Tight, Inter, Helvetica, Arial, sans-serif" font-weight="800" font-size="34" letter-spacing="6" fill="{K}">{tag}</text>
+<rect x="0" y="860" width="800" height="140" fill="{K}"/>
+<text x="400" y="{930 + fs * .36:.0f}" text-anchor="middle" font-family="Inter Tight, Inter, Helvetica, Arial, sans-serif" font-weight="900" font-size="{fs:.0f}" letter-spacing="3" fill="{W}">{tag}</text>
 </svg>'''
 
 
