@@ -222,11 +222,11 @@ def s_mentors(sid='mentors'):
 </section>'''
 
 GUESTS = [
-    ('og-fashion', 'OG of Fashion', 'Fashion creator', 4, 'Finding your niche, and sticking with it'),
-    ('og-tech', 'OG of Tech', 'Tech creator', 6, 'Turning real experiences into stories people watch'),
-    ('og-entertainment', 'OG of Entertainment', 'Entertainment creator', 8, 'Building a personal brand: consistency and collaboration'),
-    ('og-podcast', 'OG of Podcast', 'Podcast host', 11, 'From content to business: monetising what you build'),
-    ('og-lifestyle', 'OG of Lifestyle', 'Lifestyle creator', 12, 'Building a content business'),
+    ('og-fashion', 'OG Of Fashion', 'Fashion creator', 4, 'Finding your niche, and sticking with it'),
+    ('og-tech', 'OG Of Tech', 'Tech creator', 6, 'Turning real experiences into stories people watch'),
+    ('og-entertainment', 'OG Of Entertainment', 'Entertainment creator', 8, 'Building a personal brand: consistency and collaboration'),
+    ('og-podcast', 'OG Of Podcast', 'Podcast host', 11, 'From content to business: monetising what you build'),
+    ('og-lifestyle', 'OG Of Lifestyle', 'Lifestyle creator', 12, 'Building a content business'),
 ]
 
 def s_masterclasses():

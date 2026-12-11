@@ -13,18 +13,17 @@ SW = lambda w: f'stroke="{K}" stroke-width="{w}" stroke-linejoin="round" stroke-
 S = f'stroke="{K}" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"'
 
 
-def frame(bg, body, tag):
-    fs = min(104, 700 / (len(tag) * 0.72))
+def frame(bg, body, tag, band, ink):
+    tag = 'OG Of ' + tag
+    fs = min(92, 740 / (len(tag) * 0.53))
     grid = ''.join(f'<path d="M{x} 0V1000" />' for x in range(50, 800, 50)) + \
            ''.join(f'<path d="M0 {y}H800" />' for y in range(50, 1000, 50))
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
 <rect width="800" height="1000" fill="{bg}"/>
 <g stroke="{K}" stroke-opacity=".13" stroke-width="2">{grid}</g>
 <g transform="translate(56 34) scale(0.86)">{body}</g>
-<g transform="translate(40 40)"><rect width="150" height="60" rx="30" fill="{W}" {S}/>
-<text x="75" y="41" text-anchor="middle" font-family="Inter Tight, Inter, Helvetica, Arial, sans-serif" font-weight="800" font-size="30" letter-spacing="2" fill="{K}">OG</text></g>
-<rect x="0" y="860" width="800" height="140" fill="{K}"/>
-<text x="400" y="{930 + fs * .36:.0f}" text-anchor="middle" font-family="Inter Tight, Inter, Helvetica, Arial, sans-serif" font-weight="900" font-size="{fs:.0f}" letter-spacing="3" fill="{W}">{tag}</text>
+<rect x="0" y="860" width="800" height="140" fill="{band}"/>
+<text x="400" y="{930 + fs * .36:.0f}" text-anchor="middle" font-family="Inter Tight, Inter, Helvetica, Arial, sans-serif" font-weight="900" font-size="{fs:.0f}" fill="{ink}">{tag}</text>
 </svg>'''
 
 
@@ -49,7 +48,7 @@ def fashion():
                 f'<circle cx="-30" cy="50" r="12" fill="{Y}" {S}/><circle cx="30" cy="50" r="12" fill="{Y}" {S}/></g>')
     body = (f'<circle cx="400" cy="560" r="300" fill="{W}" {S}/>' + hanger + dress + scissors
             + sparkle(160, 300, 38, W) + sparkle(650, 260, 28, B) + sparkle(150, 760, 26, O))
-    return frame(Y, body, 'FASHION')
+    return frame(Y, body, 'Fashion', B, W)
 
 
 def tech():
@@ -68,7 +67,7 @@ def tech():
                f'<circle cx="150" cy="820" r="14" fill="{W}" {S}/><circle cx="150" cy="880" r="14" fill="{W}" {S}/>'
                f'<circle cx="420" cy="780" r="14" fill="{G}" {S}/><circle cx="470" cy="850" r="14" fill="{Y}" {S}/>')
     cursor = f'<path d="M560 180 L560 290 L588 262 L610 305 L630 295 L608 252 L645 250Z" fill="{W}" {S}/>'
-    return frame(B, laptop + chip + circuit + cursor + sparkle(180, 220, 30, Y), 'TECH')
+    return frame(B, laptop + chip + circuit + cursor + sparkle(180, 220, 30, Y), 'Tech', Y, B)
 
 
 def entertainment():
@@ -94,7 +93,7 @@ def entertainment():
     star = lambda cx, cy, r, c: f'<path d="M' + ' L'.join(
         f'{cx + (r if i % 2 == 0 else r * .45) * math.cos(math.pi * i / 5 - math.pi / 2):.1f} {cy + (r if i % 2 == 0 else r * .45) * math.sin(math.pi * i / 5 - math.pi / 2):.1f}'
         for i in range(10)) + f'Z" fill="{c}" {S}/>'
-    return frame(O, burst + board + top + reel + star(150, 860, 50, W) + star(660, 870, 34, B) + star(140, 240, 30, G), 'ENTERTAINMENT')
+    return frame(O, burst + board + top + reel + star(150, 860, 50, W) + star(660, 870, 34, B) + star(140, 240, 30, G), 'Entertainment', B, W)
 
 
 def podcast():
@@ -111,7 +110,7 @@ def podcast():
     onair = (f'<rect x="270" y="855" width="260" height="70" rx="35" fill="{O}" {S}/>'
              f'<circle cx="310" cy="890" r="12" fill="{W}"/>'
              f'<text x="420" y="903" text-anchor="middle" font-family="Inter Tight, Inter, Helvetica, Arial, sans-serif" font-weight="800" font-size="34" letter-spacing="3" fill="{W}">ON AIR</text>')
-    return frame(G, waves + mic + onair, 'PODCAST')
+    return frame(G, waves + mic + onair, 'Podcast', W, G)
 
 
 def lifestyle():
@@ -128,7 +127,7 @@ def lifestyle():
         f'<path d="M600 700 Q{600 + dx * .4} {700 + dy * .6} {600 + dx} {700 + dy} Q{600 + dx * .8} {700 + dy * .2} 600 700Z" fill="{G}" {S}/>'
         for dx, dy in [(-110, -110), (100, -130), (-30, -200), (60, -220), (130, -40), (-130, -20)])
     plant = leaves + f'<path d="M530 700 H670 L650 860 H550Z" fill="{O}" {S}/><path d="M520 700 H680 V735 H520Z" fill="{O}" {S}/>'
-    return frame(W, sun + cup + plant + sparkle(140, 220, 32, O) + sparkle(680, 140, 26, B), 'LIFESTYLE')
+    return frame(W, sun + cup + plant + sparkle(140, 220, 32, O) + sparkle(680, 140, 26, B), 'Lifestyle', G, W)
 
 
 ART = {'fashion': fashion, 'tech': tech, 'entertainment': entertainment, 'podcast': podcast, 'lifestyle': lifestyle}
