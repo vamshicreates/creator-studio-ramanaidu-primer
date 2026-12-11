@@ -14,8 +14,7 @@ S = f'stroke="{K}" stroke-width="7" stroke-linejoin="round" stroke-linecap="roun
 
 
 def frame(bg, body, tag, band, ink):
-    tag = 'OG Of ' + tag
-    fs = min(92, 740 / (len(tag) * 0.53))
+    fs = min(110, 740 / (len(tag) * 0.6))
     grid = ''.join(f'<path d="M{x} 0V1000" />' for x in range(50, 800, 50)) + \
            ''.join(f'<path d="M0 {y}H800" />' for y in range(50, 1000, 50))
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
