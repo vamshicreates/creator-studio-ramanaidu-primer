@@ -139,5 +139,5 @@ if __name__ == '__main__':
         for w in (640, 1280, 1920):
             with tempfile.NamedTemporaryFile(suffix='.png') as t:
                 subprocess.run(['rsvg-convert', '-w', str(w), '-h', str(w * 5 // 4), svg, '-o', t.name], check=True)
-                Image.open(t.name).convert('RGB').save(f'{ROOT}/assets/img/og-{key}-{w}.webp', quality=88, method=6)
+                Image.open(t.name).convert('RGB').save(f'{ROOT}/assets/img/og-{key}-v2-{w}.webp', quality=88, method=6)
         print('rendered', key)
