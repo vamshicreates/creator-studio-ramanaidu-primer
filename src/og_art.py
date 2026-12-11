@@ -20,9 +20,7 @@ def frame(bg, body, tag, band, ink):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
 <rect width="800" height="1000" fill="{bg}"/>
 <g stroke="{K}" stroke-opacity=".13" stroke-width="2">{grid}</g>
-<g transform="translate(56 34) scale(0.86)">{body}</g>
-<defs><filter id="sh" x="-20%" y="-40%" width="140%" height="180%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#000" flood-opacity=".55"/><feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#000" flood-opacity=".45"/></filter></defs>
-<text x="400" y="{935 + fs * .36:.0f}" text-anchor="middle" font-family="Inter Tight, Inter, Helvetica, Arial, sans-serif" font-weight="900" font-size="{fs:.0f}" fill="{G if tag == 'Lifestyle' else W}" filter="url(#sh)">{tag}</text>
+<g transform="translate(32 30) scale(0.92)">{body}</g>
 </svg>'''
 
 
@@ -139,5 +137,5 @@ if __name__ == '__main__':
         for w in (640, 1280, 1920):
             with tempfile.NamedTemporaryFile(suffix='.png') as t:
                 subprocess.run(['rsvg-convert', '-w', str(w), '-h', str(w * 5 // 4), svg, '-o', t.name], check=True)
-                Image.open(t.name).convert('RGB').save(f'{ROOT}/assets/img/og-{key}-v3-{w}.webp', quality=88, method=6)
+                Image.open(t.name).convert('RGB').save(f'{ROOT}/assets/img/og-{key}-v4-{w}.webp', quality=88, method=6)
         print('rendered', key)
