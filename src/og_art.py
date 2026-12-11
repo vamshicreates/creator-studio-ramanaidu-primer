@@ -21,8 +21,8 @@ def frame(bg, body, tag, band, ink):
 <rect width="800" height="1000" fill="{bg}"/>
 <g stroke="{K}" stroke-opacity=".13" stroke-width="2">{grid}</g>
 <g transform="translate(56 34) scale(0.86)">{body}</g>
-<rect x="0" y="860" width="800" height="140" fill="{band}"/>
-<text x="400" y="{930 + fs * .36:.0f}" text-anchor="middle" font-family="Inter Tight, Inter, Helvetica, Arial, sans-serif" font-weight="900" font-size="{fs:.0f}" fill="{ink}">{tag}</text>
+<defs><filter id="sh" x="-20%" y="-40%" width="140%" height="180%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#000" flood-opacity=".55"/><feDropShadow dx="0" dy="2" stdDeviation="1.5" flood-color="#000" flood-opacity=".45"/></filter></defs>
+<text x="400" y="{935 + fs * .36:.0f}" text-anchor="middle" font-family="Inter Tight, Inter, Helvetica, Arial, sans-serif" font-weight="900" font-size="{fs:.0f}" fill="{G if tag == 'Lifestyle' else W}" filter="url(#sh)">{tag}</text>
 </svg>'''
 
 
@@ -139,5 +139,5 @@ if __name__ == '__main__':
         for w in (640, 1280, 1920):
             with tempfile.NamedTemporaryFile(suffix='.png') as t:
                 subprocess.run(['rsvg-convert', '-w', str(w), '-h', str(w * 5 // 4), svg, '-o', t.name], check=True)
-                Image.open(t.name).convert('RGB').save(f'{ROOT}/assets/img/og-{key}-v2-{w}.webp', quality=88, method=6)
+                Image.open(t.name).convert('RGB').save(f'{ROOT}/assets/img/og-{key}-v3-{w}.webp', quality=88, method=6)
         print('rendered', key)
