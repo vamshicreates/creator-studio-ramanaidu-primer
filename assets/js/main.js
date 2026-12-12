@@ -86,3 +86,83 @@
     btns.forEach(function(x){x.addEventListener('click',function(){sel(x)})});
   });
 })();
+
+/* Apply form (pop-up). Every "Apply" link to /admissions#apply opens it.
+   Submissions go to a Google Apps Script web app that appends a row to the
+   "Creator Studio – Cohort 1 Applications" Google Sheet (src/apps-script.gs). */
+(function(){
+  var ENDPOINT='https://script.google.com/macros/s/AKfycbzZjOdkQdTD9fxEd81MuGsFhwvSMtHjyPwL3QYanrL8RfmkwOzz866Wn9rh1d4kb-BbFQ/exec';
+  var d=document,b=d.body,last=null;
+  var TYPES=['Fashion & Beauty','Tech','Entertainment & Comedy','Podcast','Lifestyle & Vlogs','Education & Teaching','Food & Cooking','Finance & Business','Other'];
+  var opts=TYPES.map(function(t){return '<option>'+t+'</option>'}).join('');
+  var wrap=d.createElement('div');
+  wrap.className='apply-modal';wrap.hidden=true;
+  wrap.innerHTML=
+   '<div class="am-scrim" data-close></div>'+
+   '<div class="am-box" role="dialog" aria-modal="true" aria-labelledby="am-h">'+
+    '<button type="button" class="am-x" data-close aria-label="Close">&times;</button>'+
+    '<div class="am-body">'+
+     '<p class="eyebrow" style="--c:var(--yellow)">Cohort 1 · Begins February 2027</p>'+
+     '<h2 class="d4" id="am-h">Apply for Cohort 1.</h2>'+
+     '<p class="small muted">Free to apply. Applications close 31 Jan 2027.</p>'+
+     '<form class="am-form" novalidate>'+
+      '<label><span>Full name *</span><input name="name" autocomplete="name" required maxlength="120"></label>'+
+      '<label><span>Email *</span><input name="email" type="email" autocomplete="email" required maxlength="200"></label>'+
+      '<label><span>What kind of creator do you want to become? *</span><select name="type" required><option value="" selected disabled>Choose one</option>'+opts+'</select></label>'+
+      '<label class="am-other" hidden><span>Tell us your niche *</span><input name="other" maxlength="60"></label>'+
+      '<label><span>Instagram or YouTube link <em>(if you have one)</em></span><input name="link" type="url" inputmode="url" placeholder="https://instagram.com/yourhandle" maxlength="300"></label>'+
+      '<label><span>What challenges do you face in content creation? *</span><textarea name="challenges" rows="4" required maxlength="3000"></textarea></label>'+
+      '<label class="am-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>'+
+      '<p class="am-err small" role="alert" hidden></p>'+
+      '<button class="btn fill am-send" type="submit">Submit application</button>'+
+     '</form>'+
+     '<div class="am-done" hidden><h2 class="d4">Thank you.</h2><p class="lead">Your application is in. We will email you about the next steps for Cohort 1.</p><button type="button" class="btn" data-close>Close</button></div>'+
+    '</div>'+
+   '</div>';
+  b.appendChild(wrap);
+  var form=wrap.querySelector('form'),err=wrap.querySelector('.am-err'),send=wrap.querySelector('.am-send'),
+      other=wrap.querySelector('.am-other'),done=wrap.querySelector('.am-done');
+
+  function open(e){
+    if(e)e.preventDefault();
+    last=d.activeElement;wrap.hidden=false;b.classList.add('am-open');
+    setTimeout(function(){form.hidden?done.querySelector('button').focus():form.name.focus()},30);
+  }
+  function close(){wrap.hidden=true;b.classList.remove('am-open');if(last&&last.focus)last.focus()}
+  d.addEventListener('click',function(e){
+    var a=e.target.closest('a[href$="#apply"]');
+    if(a&&!/tuition/i.test(a.textContent))return open(e);
+    if(e.target.closest('[data-close]')&&wrap.contains(e.target))close();
+  });
+  d.addEventListener('keydown',function(e){if(e.key==='Escape'&&!wrap.hidden)close()});
+  form.type.addEventListener('change',function(){other.hidden=form.type.value!=='Other';form.other.required=!other.hidden});
+
+  function fail(msg){err.textContent=msg;err.hidden=false}
+  form.addEventListener('submit',function(e){
+    e.preventDefault();err.hidden=true;
+    var f=form,email=f.email.value.trim(),link=f.link.value.trim();
+    if(!f.name.value.trim())return fail('Please enter your name.'),f.name.focus();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return fail('Please enter a valid email.'),f.email.focus();
+    if(!f.type.value)return fail('Please choose the kind of creator you want to become.'),f.type.focus();
+    if(f.type.value==='Other'&&!f.other.value.trim())return fail('Please tell us your niche.'),f.other.focus();
+    if(link&&!/^https?:\/\//i.test(link))link='https://'+link;
+    if(!f.challenges.value.trim())return fail('Please tell us about your challenges.'),f.challenges.focus();
+    var data=new URLSearchParams({
+      name:f.name.value.trim(),email:email,
+      type:f.type.value==='Other'?'Other: '+f.other.value.trim():f.type.value,
+      link:link,challenges:f.challenges.value.trim(),website:f.website.value,page:location.pathname
+    });
+    send.disabled=true;send.textContent='Sending…';
+    function ok(){form.hidden=true;done.hidden=false;done.querySelector('button').focus();form.reset();other.hidden=true}
+    function bad(){fail('Something went wrong. Please try again in a moment.')}
+    function reset(){send.disabled=false;send.textContent='Submit application'}
+    fetch(ENDPOINT,{method:'POST',body:data})
+      .then(function(r){return r.json()})
+      .then(function(j){j&&j.ok?ok():bad()})
+      .catch(function(){
+        // Some browsers block reading Google's reply; send again without reading it.
+        return fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:data}).then(ok,bad);
+      })
+      .then(reset,reset);
+  });
+})();
