@@ -123,7 +123,7 @@ def footer():
       <p><b style="font-weight:500">Creators’ Studio by Ramanaidu</b><br>Ramanaidu Studios, Jubilee Hills, Hyderabad (Est. 1964)</p>
       <p style="margin-top:10px">Built &amp; operated by <b style="font-weight:500">Melbourne MAMA Creative Space</b></p>
     </div>
-    <div class="base"><span>© 2026 Creators’ Studio by Ramanaidu. All Rights Reserved.</span><span>Cohort 1 · Applications open 1 Nov 2026</span></div>
+    <div class="base"><span>© 2026 Creators’ Studio by Ramanaidu. All Rights Reserved.</span><span>Cohort 1 · Begins February 2027</span></div>
   </div>
 </footer>'''
 
@@ -196,7 +196,7 @@ def s_hero():
       <h1 class="d1 rv" id="hero-h">Creator School, <span class="ul-y">Built</span> Inside <span class="tx-g">Ramanaidu Studios</span>.</h1>
       <p class="rv d1s">We train you to become a leading content creator.</p>
       <div class="btns rv d2s" style="justify-content:center"><a class="btn fill" href="{APPLY}">Apply for Cohort 1</a><a class="btn" href="/syllabus">See the syllabus</a></div>
-      <p class="meta rv d3s"><span><b>Cohort 1</b> begins 4 Dec 2026</span><span>Apply free by 30 Nov 2026</span></p>
+      <p class="meta rv d3s"><span><b>Cohort 1</b> begins February 2027</span><span>Apply free by 31 Jan 2027</span></p>
     </div>
     <div class="diag">{DIAG}</div>
     <div class="stripe"></div>
@@ -305,7 +305,7 @@ def s_legacy(sid='legacy'):
   <div class="bgrid lg3">
     <article class="card rv"><span class="num">1 · 1964 · Films</span><div class="lg-logo"><img src="/assets/img/logos/suresh-productions-logo.png" alt="Suresh Productions logo" width="324" height="386" loading="lazy" decoding="async"></div><div class="t"><h3 class="d4">Suresh Productions</h3><p>Dr. D. Ramanaidu produces Ramudu Bheemudu with N.T. Rama Rao, the banner’s first film. More than 150 films in 13 Indian languages follow.</p></div></article>
     <article class="card rv d1s"><span class="num">2 · Then · Film school</span><div class="lg-logo"><img src="/assets/img/logos/ramanaidu-film-school-logo.png" alt="Ramanaidu Film School logo" width="901" height="414" loading="lazy" decoding="async"></div><div class="t"><h3 class="d4">Ramanaidu Film School</h3><p>The studio starts training the next generation of filmmakers on a working lot.</p></div></article>
-    <article class="card y rv d2s"><span class="num">3 · Now · Creator studios</span><div class="lg-logo"><img src="/assets/logo-ink.svg" alt="Creators’ Studio by Ramanaidu logo" width="3047" height="1090" loading="lazy" decoding="async"></div><div class="t"><h3 class="d4">Creator Studios</h3><p>The same lot opens its doors to content creators. Cohort 1 begins 4 December 2026.</p></div></article>
+    <article class="card y rv d2s"><span class="num">3 · Now · Creator studios</span><div class="lg-logo"><img src="/assets/logo-ink.svg" alt="Creators’ Studio by Ramanaidu logo" width="3047" height="1090" loading="lazy" decoding="async"></div><div class="t"><h3 class="d4">Creator Studios</h3><p>The same lot opens its doors to content creators. Cohort 1 begins February 2027.</p></div></article>
   </div>
 </section>'''
 
@@ -363,7 +363,7 @@ def s_why(sid='why'):
 </section>'''
 
 def s_join(sid='join'):
-    steps = [('By 30 Nov 2026', 'Apply', 'Applications opened on 1 November. Applying costs nothing.', True),
+    steps = [('By 31 Jan 2027', 'Apply', 'Applications are open now. Applying costs nothing.', True),
              ('Selection', 'Get Selected', 'Formal selection decides who joins Cohort 1.', False),
              ('12 weeks', 'Learn & Create', 'Script, shoot, edit and publish, with full-day shoots on the lot.', False)]
     li = ''.join(f'<li class="rv d{i%4}s{" hl" if h else ""}"><div class="top"><span class="num muted">{i+1}</span>{ico(["send", "check", "video"][i])}</div><span class="when">{w}</span><h3 class="d4">{t}</h3><p class="small">{p}</p></li>' for i, (w, t, p, h) in enumerate(steps))
@@ -449,16 +449,16 @@ def s_whofor(sid='who'):
 </section>'''
 
 def s_admissions(sid='admissions'):
-    dates = [('1 Nov', 'Applications', 'Applications open', '2026'), ('30 Nov', 'Applications', 'Applications close', '2026'),
-             ('4 Dec', 'Week 1', 'Cohort begins', '2026'), ('Early Apr', 'Finale', 'Demo Day & studio showcase', '2027')]
+    dates = [('1 Nov', 'Applications', 'Applications open', '2026'), ('31 Jan', 'Applications', 'Applications close', '2027'),
+             ('Feb', 'Week 1', 'Cohort begins', '2027'), ('May', 'Finale', 'Demo Day & studio showcase', '2027')]
     dl = ''.join(f'<li class="rv"><span class="d4">{a}</span><span class="small muted" style="text-transform:uppercase;letter-spacing:.06em">{b}</span><span>{c}</span><span class="num">{y}</span></li>' for a, b, c, y in dates)
     return f'''<section class="sec pad-b" id="{sid}" aria-labelledby="adm-h">
   <div class="railed pad-t"><div class="sec-head sh2"><div style="display:grid;gap:clamp(14px,1.4vw,22px)"><p class="eyebrow rv" style="--c:var(--yellow)">Key dates</p><h2 class="d2 rv d1s" id="adm-h">Cohort 1.</h2></div><p class="lead rv d2s">Twelve weeks from first idea to Demo Day at Ramanaidu Studios.</p></div></div>
   <ol class="dates">{dl}</ol>
 </section>'''
 
-_FLOW = [('y', 'send', '1', 'Apply', 'Free. Closes 30 Nov 2026'), ('b', 'check', '2', 'Get selected', 'Formal selection'),
-         ('g', 'calendar', '3', 'Start Cohort 1', '4 Dec 2026')]
+_FLOW = [('y', 'send', '1', 'Apply', 'Free. Closes 31 Jan 2027'), ('b', 'check', '2', 'Get selected', 'Formal selection'),
+         ('g', 'calendar', '3', 'Start Cohort 1', 'Feb 2027')]
 APPLY_FLOW = '<div class="flow" role="list">' + ''.join(
     f'<div class="fs {c} rv d{i%4}s" role="listitem"><span class="num">{n}</span>{ico(ic)}<div><h3 class="d4">{t}</h3><p class="small">{d}</p></div></div>'
     for i, (c, ic, n, t, d) in enumerate(_FLOW)) + '</div>'
@@ -472,7 +472,7 @@ def s_apply():
         <p class="eyebrow rv" style="--c:var(--yellow)">Admissions</p>
         <h2 class="d3 rv d1s" id="tui-h">Apply First.<br>Get Accepted Into The Cohort.</h2>
         <p class="lead rv d2s">The application is free. Get accepted through formal selection to become part of Cohort 1.</p>
-        <ul class="small rv d3s" style="display:grid;gap:8px"><li>Applications close <b style="font-weight:500">30 Nov 2026</b></li><li>Cohort 1 begins <b style="font-weight:500">4 Dec 2026</b> at Ramanaidu Studios, Hyderabad</li></ul>
+        <ul class="small rv d3s" style="display:grid;gap:8px"><li>Applications close <b style="font-weight:500">31 Jan 2027</b></li><li>Cohort 1 begins <b style="font-weight:500">February 2027</b> at Ramanaidu Studios, Hyderabad</li></ul>
       </div>
       <div class="btns rv"><a class="btn fill" href="{APPLY}">Apply for Cohort 1</a><a class="btn" href="/faqs">Read the FAQs</a></div>
     </div>
@@ -560,10 +560,10 @@ def s_learn():
 </section>'''
 
 def s_curriculum():
-    ph = [('curriculum-phase1', 'Phase 1 · Weeks 1–4', 'Creator Economy & Story Architecture', ['Audience psychology', 'Narrative architecture', 'Attention distribution', 'Week 4 guest lecture: Dedeepya Abbagani']),
-          ('curriculum-phase2', 'Phase 2 · Weeks 5–8', 'Production Craft, Sound & AI Pipelines', ['Production craft and sound', 'Ethical AI for ideation', 'Transcription indexing and editing automation, with your creative judgment in charge', 'Guest lectures: Aye Jude (week 6), Abhigna Vuthuluri (week 8)']),
+    ph = [('curriculum-phase1', 'Phase 1 · Weeks 1–4', 'Creator Economy & Story Architecture', ['Audience psychology', 'Narrative architecture', 'Attention distribution', 'Week 4 guest lecture: OG Of Fashion']),
+          ('curriculum-phase2', 'Phase 2 · Weeks 5–8', 'Production Craft, Sound & AI Pipelines', ['Production craft and sound', 'Ethical AI for ideation', 'Transcription indexing and editing automation, with your creative judgment in charge', 'Guest lectures: OG Of Tech (week 6), OG Of Entertainment (week 8)']),
           ('curriculum-phase3', 'Phase 3 · Weeks 9–10', 'The Studio Shoot On Ramanaidu Lot', ['Full-day production shoots on Stage 01 and Bay 04', 'Sony FX, lighting and audio provided on the lot']),
-          ('curriculum-phase4', 'Phase 4 · Weeks 11–12', 'Monetization & Demo Day', ['Direct and indirect revenue streams', 'Build enduring media equity', 'Week 11 guest lecture: Vamsi Kurapati', 'Week 12 guest lecture: Anil Geela', 'Demo Day & studio showcase'])]
+          ('curriculum-phase4', 'Phase 4 · Weeks 11–12', 'Monetization & Demo Day', ['Direct and indirect revenue streams', 'Build enduring media equity', 'Week 11 guest lecture: OG Of Podcast', 'Week 12 guest lecture: OG Of Lifestyle', 'Demo Day & studio showcase'])]
     cards = ''.join(f'''<article class="phase rv d{i}s">{cover(k, t + ' concept image', sizes='(max-width: 820px) 100vw, 25vw')}<div class="body"><span class="num muted">{w}</span><h3 class="d4">{t}</h3><ul class="small">{''.join(f"<li>{x}</li>" for x in pts)}</ul><a class="arrow-link small" href="{APPLY}">Apply now →</a></div></article>''' for i, (k, w, t, pts) in enumerate(ph))
     return f'''<section class="sec pad-b" id="curriculum" aria-labelledby="cur-h">
   <div class="railed pad-t">{head('12-week curriculum sprint', 'The 12-Week Sprint.', side='<p class="lead">Students graduate with work they made, not slides.</p>', c='var(--orange)')}</div>
@@ -619,7 +619,7 @@ def s_creators():
 def build():
     pages = {
         'index.html': page('/', 'Creator School at Ramanaidu Studios, Hyderabad',
-            'Creators’ Studio by Ramanaidu: a 12-week creator program inside Ramanaidu Studios, Hyderabad. Cohort 1 begins 4 Dec 2026.',
+            'Creators’ Studio by Ramanaidu: a 12-week creator program inside Ramanaidu Studios, Hyderabad. Cohort 1 begins February 2027.',
             '\n'.join([s_hero(), s_why_exists(), s_why(), s_orange(), s_legacy(), s_mentors(), s_masterclasses(), s_brands(), s_advantages(),
                        s_whofor(), s_join(), s_apply(), s_faq(), FINAL()])),
         'why-us.html': page('/why-us', 'Why Ramanaidu Studios | Creator School',
@@ -644,7 +644,7 @@ def build():
                        s_mentors(), s_masterclasses(), FINAL()]), og='rana'),
         'admissions.html': page('/admissions', 'Admissions | Creator School',
             'Who Creator School is for, Cohort 1 key dates, and how admissions and tuition work: apply free, pay only if selected.',
-            '\n'.join([phero('Admissions', 'Admissions.', 'Apply free by 30 November 2026. Tuition is paid only after formal selection.', 'editing', 'Creators editing together'),
+            '\n'.join([phero('Admissions', 'Admissions.', 'Apply free by 31 January 2027. Tuition is paid only after formal selection.', 'editing', 'Creators editing together'),
                        s_whofor(), s_admissions(), s_apply(), FINAL()]), og='editing'),
         'who-is-this-for.html': page('/who-is-this-for', 'Who Is This For | Creator School',
             'Who Creator School is for: anyone who wants to become a creator in any domain while keeping their job. Working professionals, teachers, makers and business owners.',
