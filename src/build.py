@@ -339,7 +339,7 @@ def s_advantages(sid='advantages'):
              ('Join The Network', 'Stay associated with the Ramanaidu Studios network.')]
     st = ''.join(f'<div class="{"o" if i==1 else ""} rv d{i%4}s"><div class="top"><span class="num adv-tag">Step {i+1}</span>{ico(["camera", "zap", "users", "flag"][i])}</div><span class="grow"></span><h3 class="d4">{t}</h3><p class="small">{p}</p></div>' for i, (t, p) in enumerate(steps))
     return f'''<section class="sec pad-b" id="{sid}" aria-labelledby="adv-h">
-  <div class="railed pad-t">{head('The Ramanaidu Studios advantage', 'Why Join This Cohort At Ramanaidu Studios.', side='<p class="lead hm">Other courses give you lessons. This cohort puts you inside Ramanaidu Studios, and keeps you connected long after Demo Day.</p>', c='var(--yellow)')}</div>
+  <div class="railed pad-t">{head('The Ramanaidu Studios advantage', 'Why Join This Cohort At Ramanaidu Studios.', side='<p class="lead hm">Other courses give you lessons. This cohort puts you inside Ramanaidu Studios, and keeps you connected long after the course ends.</p>', c='var(--yellow)')}</div>
   <div class="cells" style="--n:3">{cells}</div>
   <div class="sec-head sh2" style="padding-top:clamp(64px,8vw,140px)"><h2 class="d2 inc-h rv d1s"><span class="inc-if">If We Like Your Content Style…</span> We Incubate You. You Become Our Partner.</h2><p class="lead rv d2s hm">Creators whose style stands out get incubated by Ramanaidu Studios and partner with us on their content creation journey.</p></div>
   <div class="cells two-sm" style="--n:4">{st}</div>
@@ -450,10 +450,10 @@ def s_whofor(sid='who'):
 
 def s_admissions(sid='admissions'):
     dates = [('1 Nov', 'Applications', 'Applications open', '2026'), ('31 Jan', 'Applications', 'Applications close', '2027'),
-             ('Feb', 'Week 1', 'Cohort begins', '2027'), ('May', 'Finale', 'Demo Day & studio showcase', '2027')]
+             ('Feb', 'Week 1', 'Cohort begins', '2027')]
     dl = ''.join(f'<li class="rv"><span class="d4">{a}</span><span class="small muted" style="text-transform:uppercase;letter-spacing:.06em">{b}</span><span>{c}</span><span class="num">{y}</span></li>' for a, b, c, y in dates)
     return f'''<section class="sec pad-b" id="{sid}" aria-labelledby="adm-h">
-  <div class="railed pad-t"><div class="sec-head sh2"><div style="display:grid;gap:clamp(14px,1.4vw,22px)"><p class="eyebrow rv" style="--c:var(--yellow)">Key dates</p><h2 class="d2 rv d1s" id="adm-h">Cohort 1.</h2></div><p class="lead rv d2s">Twelve weeks from first idea to Demo Day at Ramanaidu Studios.</p></div></div>
+  <div class="railed pad-t"><div class="sec-head sh2"><div style="display:grid;gap:clamp(14px,1.4vw,22px)"><p class="eyebrow rv" style="--c:var(--yellow)">Key dates</p><h2 class="d2 rv d1s" id="adm-h">Cohort 1.</h2></div><p class="lead rv d2s">Twelve weeks from first idea to published work at Ramanaidu Studios.</p></div></div>
   <ol class="dates">{dl}</ol>
 </section>'''
 
@@ -563,7 +563,7 @@ def s_curriculum():
     ph = [('curriculum-phase1', 'Phase 1 · Weeks 1–4', 'Creator Economy & Story Architecture', ['Audience psychology', 'Narrative architecture', 'Attention distribution', 'Week 4 guest lecture: OG Of Fashion']),
           ('curriculum-phase2', 'Phase 2 · Weeks 5–8', 'Production Craft, Sound & AI Pipelines', ['Production craft and sound', 'Ethical AI for ideation', 'Transcription indexing and editing automation, with your creative judgment in charge', 'Guest lectures: OG Of Tech (week 6), OG Of Entertainment (week 8)']),
           ('curriculum-phase3', 'Phase 3 · Weeks 9–10', 'The Studio Shoot On Ramanaidu Lot', ['Full-day production shoots on Stage 01 and Bay 04', 'Sony FX, lighting and audio provided on the lot']),
-          ('curriculum-phase4', 'Phase 4 · Weeks 11–12', 'Monetization & Demo Day', ['Direct and indirect revenue streams', 'Build enduring media equity', 'Week 11 guest lecture: OG Of Podcast', 'Week 12 guest lecture: OG Of Lifestyle', 'Demo Day & studio showcase'])]
+          ('curriculum-phase4', 'Phase 4 · Weeks 11–12', 'Monetization', ['Direct and indirect revenue streams', 'Build enduring media equity', 'Week 11 guest lecture: OG Of Podcast', 'Week 12 guest lecture: OG Of Lifestyle'])]
     cards = ''.join(f'''<article class="phase rv d{i}s">{cover(k, t + ' concept image', sizes='(max-width: 820px) 100vw, 25vw')}<div class="body"><span class="num muted">{w}</span><h3 class="d4">{t}</h3><ul class="small">{''.join(f"<li>{x}</li>" for x in pts)}</ul><a class="arrow-link small" href="{APPLY}">Apply now →</a></div></article>''' for i, (k, w, t, pts) in enumerate(ph))
     return f'''<section class="sec pad-b" id="curriculum" aria-labelledby="cur-h">
   <div class="railed pad-t">{head('12-week curriculum sprint', 'The 12-Week Sprint.', side='<p class="lead">Students graduate with work they made, not slides.</p>', c='var(--orange)')}</div>
