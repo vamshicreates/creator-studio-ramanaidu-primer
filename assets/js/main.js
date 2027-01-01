@@ -114,9 +114,10 @@
       '<label><span>What challenges do you face in content creation? *</span><textarea name="challenges" rows="4" required maxlength="3000"></textarea></label>'+
       '<label class="am-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>'+
       '<p class="am-err small" role="alert" hidden></p>'+
+      '<p class="small muted">By applying, you agree to our <a class="ml" href="/terms" target="_blank" rel="noopener">Terms &amp; Conditions</a> and <a class="ml" href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>. Content created or shot within the cohort is owned by us and may be used for marketing.</p>'+
       '<button class="btn fill am-send" type="submit">Submit application</button>'+
      '</form>'+
-     '<div class="am-done" hidden><h2 class="d4">Thank you.</h2><p class="lead">Your application is in. We will email you about the next steps for Cohort 1.</p><button type="button" class="btn" data-close>Close</button></div>'+
+     '<div class="am-done" hidden><h2 class="d4">Thank you.</h2><p class="lead">Your application is in. We will email you about the next steps for Cohort 1. Questions? Write to <a class="ml" href="mailto:info@creatorstudiobyrfs.com">info@creatorstudiobyrfs.com</a>.</p><button type="button" class="btn" data-close>Close</button></div>'+
     '</div>'+
    '</div>';
   b.appendChild(wrap);
@@ -154,7 +155,7 @@
     });
     send.disabled=true;send.textContent='Sending…';
     function ok(){form.hidden=true;done.hidden=false;done.querySelector('button').focus();form.reset();other.hidden=true}
-    function bad(){fail('Something went wrong. Please try again in a moment.')}
+    function bad(){fail('Something went wrong. Please try again, or email info@creatorstudiobyrfs.com.')}
     function reset(){send.disabled=false;send.textContent='Submit application'}
     fetch(ENDPOINT,{method:'POST',body:data})
       .then(function(r){return r.json()})
