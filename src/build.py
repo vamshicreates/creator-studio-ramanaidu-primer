@@ -4,6 +4,7 @@ Run:  python3 src/build.py      (writes the .html pages into the repo root)
 No build step on Vercel: the generated HTML is committed.
 """
 import json, os, html as H
+from legal import EMAIL, MAIL, UPDATED, PRIVACY, TERMS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIMS = json.load(open(os.path.join(ROOT, 'src', 'dims.json')))
@@ -121,9 +122,10 @@ def footer():
     </div>
     <div class="small">
       <p><b style="font-weight:500">Creators’ Studio by Ramanaidu</b><br>Ramanaidu Studios, Jubilee Hills, Hyderabad (Est. 1964)</p>
+      <p style="margin-top:10px">Email: {MAIL}</p>
       <p style="margin-top:10px">Built &amp; operated by <b style="font-weight:500">Melbourne MAMA Creative Space</b></p>
     </div>
-    <div class="base"><span>© 2026 Creators’ Studio by Ramanaidu. All Rights Reserved.</span><span>Cohort 1 · Begins February 2027</span></div>
+    <div class="base"><span>© 2026–2027 Creators’ Studio by Ramanaidu. All Rights Reserved.</span><span class="legal-links"><a href="/privacy">Privacy Policy</a><a href="/terms">Terms &amp; Conditions</a></span><span>Cohort 1 · Begins February 2027</span></div>
   </div>
 </footer>'''
 
@@ -472,7 +474,7 @@ def s_apply():
         <p class="eyebrow rv" style="--c:var(--yellow)">Admissions</p>
         <h2 class="d3 rv d1s" id="tui-h">Apply First.<br>Get Accepted Into The Cohort.</h2>
         <p class="lead rv d2s">The application is free. Get accepted through formal selection to become part of Cohort 1.</p>
-        <ul class="small rv d3s" style="display:grid;gap:8px"><li>Applications close <b style="font-weight:500">31 Jan 2027</b></li><li>Cohort 1 begins <b style="font-weight:500">February 2027</b> at Ramanaidu Studios, Hyderabad</li></ul>
+        <ul class="small rv d3s" style="display:grid;gap:8px"><li>Applications close <b style="font-weight:500">31 Jan 2027</b></li><li>Cohort 1 begins <b style="font-weight:500">February 2027</b> at Ramanaidu Studios, Hyderabad</li><li>Questions? Email {MAIL}</li></ul>
       </div>
       <div class="btns rv"><a class="btn fill" href="{APPLY}">Apply for Cohort 1</a><a class="btn" href="/faqs">Read the FAQs</a></div>
     </div>
@@ -483,7 +485,9 @@ FAQS = [('Who is this for?', 'Anyone who wants to become a creator in their own 
         ('Do I need equipment or followers?', 'No. A smartphone is enough to start. Studio gear (Sony FX, lighting, audio) is provided on the lot.'),
         ('Do I shoot at Ramanaidu Studios?', 'Yes. Weeks 9 and 10 are full-day production shoots on Stage 01 and Bay 04.'),
         ('Is AI included?', 'Yes. Ethical AI for ideation, transcription indexing, and editing automation, keeping your creative judgment in charge.'),
-        ('How does payment work?', 'The application is free. Tuition is paid only after formal selection.')]
+        ('How does payment work?', 'The application is free. Tuition is paid only after formal selection.'),
+        ('Who owns the content made in the cohort?', 'Creators’ Studio owns all content created or shot within the cohort, and may use it for marketing. Work you made before the cohort stays yours. See the <a class="ml" href="/terms#cohort-content">Terms &amp; Conditions</a>.'),
+        ('How do I contact you?', f'Email us at {MAIL}.')]
 
 def s_faq(sid='faq', h=True):
     items = ''.join(f'<details class="rv"{" open" if i==0 else ""}><summary><span class="d4">{q}</span><span class="pl" aria-hidden="true"></span></summary><p class="a">{a}</p></details>' for i, (q, a) in enumerate(FAQS))
@@ -615,6 +619,14 @@ def s_creators():
   <p class="wrap small muted" style="padding-top:18px;max-width:70em">Subscriber counts are approximate, as of late 2026. Earnings are third-party estimates, not figures the creators have shared, and are labelled with their source: Forbes Top Creators 2025, exchange4media (2025 media estimates of net worth), Celebrity Net Worth, and NetWorthSpot models of YouTube ad revenue. “Not public” means no reliable estimate was found.</p>
 </section>'''
 
+# ---------------------------------------------------------------- legal
+def s_legal(sections):
+    toc = ''.join(f'<li><a href="#{i}">{t}</a></li>' for i, t, _ in sections)
+    block = lambda b: f'<p>{b}</p>' if isinstance(b, str) else '<ul>' + ''.join(f'<li>{x}</li>' for x in b) + '</ul>'
+    body = ''.join(f'<section class="lg-s" id="{i}" aria-labelledby="{i}-h"><h2 class="d4" id="{i}-h"><span class="num">{n}</span>{t}</h2><div class="lg-b">{"".join(map(block, bs))}</div></section>'
+                   for n, (i, t, bs) in enumerate(sections, 1))
+    return f'''<div class="legal wrap pad-b"><nav class="lg-toc" aria-label="On this page"><p class="eyebrow" style="--c:var(--yellow)">On this page</p><ol>{toc}</ol></nav><div>{body}</div></div>'''
+
 # ---------------------------------------------------------------- pages
 def build():
     pages = {
@@ -654,6 +666,14 @@ def build():
             'Answers to common questions about Creators’ Studio by Ramanaidu: equipment, shoots, AI and payment.',
             '\n'.join([phero('FAQs', FAQ_TITLE, 'Answers to the questions applicants ask us most.', 'phase2', 'A Creators’ Studio session', cells=((2,1,'b'),(0,2,'y'))),
                        s_faq(h=False), FINAL()]), og='phase2'),
+        'privacy.html': page('/privacy', 'Privacy Policy | Creators’ Studio by Ramanaidu',
+            'What personal data Creators’ Studio by Ramanaidu collects, how we use it, and your rights.',
+            '\n'.join([phero('Privacy Policy', 'Privacy Policy.', f'What we collect, why we collect it, and your choices. Last updated {UPDATED}.', 'campus-front', 'Ramanaidu Studios campus', cells=((1,1,'g'),(0,3,'y'))),
+                       s_legal(PRIVACY)])),
+        'terms.html': page('/terms', 'Terms & Conditions | Creators’ Studio by Ramanaidu',
+            'Terms for applying to and joining Creators’ Studio by Ramanaidu: content ownership, marketing consent, education materials, tuition and conduct.',
+            '\n'.join([phero('Terms &amp; Conditions', 'Terms &amp; Conditions.', f'The rules for using this site, applying and joining the cohort. Last updated {UPDATED}.', 'studio-space', 'A student crew shooting on the lot', cells=((1,1,'b'),(0,3,'o'))),
+                       s_legal(TERMS)]), og='studio-space'),
     }
     for name, html in pages.items():
         open(os.path.join(ROOT, name), 'w', encoding='utf-8').write(html)
