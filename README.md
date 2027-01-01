@@ -5,7 +5,7 @@ white paper, 1px black rules, graph-paper grids, and yellow / blue / orange / gr
 
 - **Type:** Federo (display, tightened with negative tracking and a light stroke) + Inter Tight (text), both Google Fonts.
 - **Palette:** `#FED933` yellow, `#377EF0` blue, `#FE6D2E` orange, `#00AD6F` green, black ink on white.
-- **Pages:** `/`, `/why-us`, `/why-create`, `/syllabus`, `/creators`, `/mentors`, `/admissions`, `/faqs`, `/privacy`, `/terms` (clean URLs on Vercel).
+- **Pages:** `/`, `/why-us`, `/why-create`, `/syllabus`, `/creators`, `/mentors`, `/admissions`, `/apply`, `/faqs`, `/privacy`, `/terms` (clean URLs on Vercel).
 - **Content & images:** carried over from the previous site (`vamshicreates/creator-school-ramanaidu-studios`). Images are responsive WebP at 640 / 1280 / 1920 px.
 
 ## Edit
