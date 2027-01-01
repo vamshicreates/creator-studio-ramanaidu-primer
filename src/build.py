@@ -13,6 +13,7 @@ import hashlib as _hl
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 _ver = lambda rel: _hl.md5(open(os.path.join(_ROOT, rel), 'rb').read()).hexdigest()[:10]
 CSS_V, JS_V = _ver('assets/css/style.css'), _ver('assets/js/main.js')
+VID_V, POSTER_V = _ver('assets/video/creator-school.mp4'), _ver('assets/video/creator-school-poster.webp')
 
 def e(s): return H.escape(s, quote=True)
 
@@ -359,8 +360,8 @@ def s_why(sid='why'):
     return f'''<section class="sec pad-b" id="{sid}" aria-labelledby="wc-h">
   <div class="railed pad-t">{head('Why create', 'Why You Should Become A Content Creator.', side='<p class="lead">Creators are the new superstars.</p>', c='var(--blue)')}</div>
   <div class="wrap" style="margin-bottom:clamp(28px,3vw,50px)"><div class="video has-video rv" data-video>
-    <video src="/assets/video/creator-school.mp4" poster="/assets/video/creator-school-poster.webp" preload="none" playsinline controls aria-label="Why become a content creator: Creators’ Studio film"></video>
-    <button class="play" aria-label="Play the Creators’ Studio film"></button><span class="lbl">Watch · Why create · 0:51</span></div></div>
+    <video src="/assets/video/creator-school.mp4?v={VID_V}" poster="/assets/video/creator-school-poster.webp?v={POSTER_V}" preload="none" playsinline controls aria-label="Why become a content creator: Creators’ Studio film"></video>
+    <button class="play" aria-label="Play the Creators’ Studio film"></button><span class="lbl">Watch · Why create · 0:41</span></div></div>
   <ol class="reasons">{li}</ol>
 </section>'''
 
