@@ -87,55 +87,32 @@
   });
 })();
 
-/* Apply form (pop-up). Every "Apply" link to /admissions#apply opens it.
+/* Apply page (/apply): cohort summary first, then the form.
    Submissions go to a Google Apps Script web app that appends a row to the
    "Creator Studio – Cohort 1 Applications" Google Sheet (src/apps-script.gs). */
 (function(){
+  var d=document,ap=d.getElementById('ap');
+  if(!ap)return;
   var ENDPOINT='https://script.google.com/macros/s/AKfycbzZjOdkQdTD9fxEd81MuGsFhwvSMtHjyPwL3QYanrL8RfmkwOzz866Wn9rh1d4kb-BbFQ/exec';
-  var d=document,b=d.body,last=null;
-  var TYPES=['Fashion & Beauty','Tech','Entertainment & Comedy','Podcast','Lifestyle & Vlogs','Education & Teaching','Food & Cooking','Finance & Business','Other'];
-  var opts=TYPES.map(function(t){return '<option>'+t+'</option>'}).join('');
-  var wrap=d.createElement('div');
-  wrap.className='apply-modal';wrap.hidden=true;
-  wrap.innerHTML=
-   '<div class="am-scrim" data-close></div>'+
-   '<div class="am-box" role="dialog" aria-modal="true" aria-labelledby="am-h">'+
-    '<button type="button" class="am-x" data-close aria-label="Close">&times;</button>'+
-    '<div class="am-body">'+
-     '<p class="eyebrow" style="--c:var(--yellow)">Cohort 1 · Begins February 2027</p>'+
-     '<h2 class="d4" id="am-h">Apply for Cohort 1.</h2>'+
-     '<p class="small muted">Free to apply. Applications close 31 Jan 2027.</p>'+
-     '<form class="am-form" novalidate>'+
-      '<label><span>Full name *</span><input name="name" autocomplete="name" required maxlength="120"></label>'+
-      '<label><span>Email *</span><input name="email" type="email" autocomplete="email" required maxlength="200"></label>'+
-      '<label><span>What kind of creator do you want to become? *</span><select name="type" required><option value="" selected disabled>Choose one</option>'+opts+'</select></label>'+
-      '<label class="am-other" hidden><span>Tell us your niche *</span><input name="other" maxlength="60"></label>'+
-      '<label><span>Instagram or YouTube link <em>(if you have one)</em></span><input name="link" type="url" inputmode="url" placeholder="https://instagram.com/yourhandle" maxlength="300"></label>'+
-      '<label><span>What challenges do you face in content creation? *</span><textarea name="challenges" rows="4" required maxlength="3000"></textarea></label>'+
-      '<label class="am-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>'+
-      '<p class="am-err small" role="alert" hidden></p>'+
-      '<p class="small muted">By applying, you agree to our <a class="ml" href="/terms" target="_blank" rel="noopener">Terms &amp; Conditions</a> and <a class="ml" href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>. Content created or shot within the cohort is owned by us and may be used for marketing.</p>'+
-      '<button class="btn fill am-send" type="submit">Submit application</button>'+
-     '</form>'+
-     '<div class="am-done" hidden><h2 class="d4">Thank you.</h2><p class="lead">Your application is in. We will email you about the next steps for Cohort 1. Questions? Write to <a class="ml" href="mailto:info@creatorstudiobyrfs.com">info@creatorstudiobyrfs.com</a>.</p><button type="button" class="btn" data-close>Close</button></div>'+
-    '</div>'+
-   '</div>';
-  b.appendChild(wrap);
-  var form=wrap.querySelector('form'),err=wrap.querySelector('.am-err'),send=wrap.querySelector('.am-send'),
-      other=wrap.querySelector('.am-other'),done=wrap.querySelector('.am-done');
+  var form=ap.querySelector('form'),err=ap.querySelector('.am-err'),send=ap.querySelector('.am-send'),
+      other=ap.querySelector('.am-other'),done=ap.querySelector('.am-done'),fill=ap.querySelector('.ap-fill');
+  var from='';
+  try{var ref=new URL(d.referrer);if(ref.origin===location.origin&&ref.pathname!==location.pathname)from=' (from '+ref.pathname+')'}catch(x){}
 
-  function open(e){
-    if(e)e.preventDefault();
-    last=d.activeElement;wrap.hidden=false;b.classList.add('am-open');
-    setTimeout(function(){form.hidden?done.querySelector('button').focus():form.name.focus()},30);
+  /* #form shows the form, anything else shows the summary, so Back works. */
+  function show(moved){
+    var on=location.hash==='#form';
+    ap.classList.toggle('filling',on);
+    if(on||moved)scrollTo({top:0,behavior:'instant'});
+    if(on)(done.hidden?d.getElementById('am-h'):done.querySelector('h2')).focus({preventScroll:true});
   }
-  function close(){wrap.hidden=true;b.classList.remove('am-open');if(last&&last.focus)last.focus()}
+  addEventListener('hashchange',function(){show(true)});
   d.addEventListener('click',function(e){
-    var a=e.target.closest('a[href$="#apply"]');
-    if(a&&!/tuition/i.test(a.textContent))return open(e);
-    if(e.target.closest('[data-close]')&&wrap.contains(e.target))close();
+    var a=e.target.closest('a[href="/apply"]');
+    if(a){e.preventDefault();location.hash==='#form'?show(true):location.hash='form'}
   });
-  d.addEventListener('keydown',function(e){if(e.key==='Escape'&&!wrap.hidden)close()});
+  show(false);
+
   form.type.addEventListener('change',function(){other.hidden=form.type.value!=='Other';form.other.required=!other.hidden});
 
   function fail(msg){err.textContent=msg;err.hidden=false}
@@ -151,10 +128,10 @@
     var data=new URLSearchParams({
       name:f.name.value.trim(),email:email,
       type:f.type.value==='Other'?'Other: '+f.other.value.trim():f.type.value,
-      link:link,challenges:f.challenges.value.trim(),website:f.website.value,page:location.pathname
+      link:link,challenges:f.challenges.value.trim(),website:f.website.value,page:'/apply'+from
     });
     send.disabled=true;send.textContent='Sending…';
-    function ok(){form.hidden=true;done.hidden=false;done.querySelector('button').focus();form.reset();other.hidden=true}
+    function ok(){fill.hidden=true;done.hidden=false;form.reset();other.hidden=true;show(true)}
     function bad(){fail('Something went wrong. Please try again, or email info@creatorstudiobyrfs.com.')}
     function reset(){send.disabled=false;send.textContent='Submit application'}
     fetch(ENDPOINT,{method:'POST',body:data})
