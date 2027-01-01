@@ -66,7 +66,7 @@ def ico(n, cls=''):
     cls = f'{cls} {next(_ICC)}'.strip()
     return f'<span class="ic {cls}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">{ICONS[n]}</svg></span>'
 
-APPLY = '/admissions#apply'
+APPLY = '/apply'
 
 # ---------------------------------------------------------------- chrome
 MENU = [
@@ -619,6 +619,61 @@ def s_creators():
   <p class="wrap small muted" style="padding-top:18px;max-width:70em">Subscriber counts are approximate, as of late 2026. Earnings are third-party estimates, not figures the creators have shared, and are labelled with their source: Forbes Top Creators 2025, exchange4media (2025 media estimates of net worth), Celebrity Net Worth, and NetWorthSpot models of YouTube ad revenue. “Not public” means no reliable estimate was found.</p>
 </section>'''
 
+# ---------------------------------------------------------------- apply page
+CREATOR_TYPES = ['Fashion & Beauty', 'Tech', 'Entertainment & Comedy', 'Podcast', 'Lifestyle & Vlogs', 'Education & Teaching', 'Food & Cooking', 'Finance & Business', 'Other']
+
+def s_apply_page():
+    cells = ''.join(f'<div class="{c}"><div class="top"><span class="big">{b}</span>{ico(ic)}</div><span class="grow"></span><h3 class="d4">{t}</h3><p class="small">{d}</p></div>' for c, b, ic, t, d in [
+        ('y', '12', 'calendar', 'Weeks', 'Classes on Sundays. Publish in between, around your work.'),
+        ('', '7', 'book', 'Modules', 'From finding your niche to growth, monetisation and brand work.'),
+        ('b', '5', 'mic', 'Guest lectures', 'Two-hour Sunday sessions with working creators.'),
+        ('', '2', 'video', 'Weeks of shoots', 'Full-day production on Stage 01 and Bay 04, with gear provided.')])
+    facts = ''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in [
+        ('Who it is for', 'Anyone, in any domain, alongside their job. No followers needed, and a smartphone is enough to start.'),
+        ('Mentors', 'D. Suresh Babu and Rana Daggubati.'),
+        ('Where', 'Ramanaidu Studios, Jubilee Hills, Hyderabad.'),
+        ('Begins', 'February 2027.'),
+        ('Apply by', '31 January 2027.'),
+        ('Cost', 'Applying is free. Tuition is paid only after formal selection.'),
+        ('After you apply', 'We review your application and email you about the next steps.')])
+    opts = ''.join(f'<option>{e(t)}</option>' for t in CREATOR_TYPES)
+    return f'''<div class="ap" id="ap">
+<section class="ap-sum" id="summary" aria-labelledby="ap-h">
+  <div class="wrap ap-head">
+    <p class="eyebrow" style="--c:var(--yellow)">Cohort 1 · Begins February 2027</p>
+    <h1 class="d2" id="ap-h">Your 12 Weeks At <span class="tx-g">Ramanaidu Studios</span>.</h1>
+    <p class="lead">Here is the cohort in short. When you are ready, begin your application.</p>
+    <div class="btns"><a class="btn fill" href="#form" data-begin>Begin application</a><a class="btn" href="/syllabus">See the syllabus</a></div>
+    <p class="small muted">Free to apply. Five short questions.</p>
+  </div>
+  <div class="cells two-sm" style="--n:4">{cells}</div>
+  <dl class="wrap ap-facts">{facts}</dl>
+  <div class="wrap btns ap-end"><a class="btn fill" href="#form" data-begin>Begin application</a></div>
+</section>
+<section class="ap-form wrap" id="form" aria-labelledby="am-h">
+  <div class="ap-card">
+    <div class="ap-fill">
+      <a class="small ml" href="#summary" data-back>← Back to the summary</a>
+      <h2 class="d3" id="am-h" tabindex="-1">Apply for Cohort 1.</h2>
+      <p class="small muted">Free to apply. Applications close 31 Jan 2027.</p>
+      <form class="am-form" novalidate>
+        <label><span>Full name *</span><input name="name" autocomplete="name" required maxlength="120"></label>
+        <label><span>Email *</span><input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+        <label><span>What kind of creator do you want to become? *</span><select name="type" required><option value="" selected disabled>Choose one</option>{opts}</select></label>
+        <label class="am-other" hidden><span>Tell us your niche *</span><input name="other" maxlength="60"></label>
+        <label><span>Instagram or YouTube link <em>(if you have one)</em></span><input name="link" type="url" inputmode="url" placeholder="https://instagram.com/yourhandle" maxlength="300"></label>
+        <label><span>What challenges do you face in content creation? *</span><textarea name="challenges" rows="4" required maxlength="3000"></textarea></label>
+        <label class="am-hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+        <p class="small muted">By applying, you agree to our <a class="ml" href="/terms" target="_blank" rel="noopener">Terms &amp; Conditions</a> and <a class="ml" href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>. Content created or shot within the cohort is owned by us and may be used for marketing.</p>
+        <p class="am-err small" role="alert" hidden></p>
+        <button class="btn fill am-send" type="submit">Submit application</button>
+      </form>
+    </div>
+    <div class="am-done" hidden><h2 class="d3" tabindex="-1">Thank you.</h2><p class="lead">Your application is in. We will email you about the next steps for Cohort 1. Questions? Write to {MAIL}.</p><a class="btn" href="/">Back to home</a></div>
+  </div>
+</section>
+</div>'''
+
 # ---------------------------------------------------------------- legal
 def s_legal(sections):
     toc = ''.join(f'<li><a href="#{i}">{t}</a></li>' for i, t, _ in sections)
@@ -666,6 +721,9 @@ def build():
             'Answers to common questions about Creators’ Studio by Ramanaidu: equipment, shoots, AI and payment.',
             '\n'.join([phero('FAQs', FAQ_TITLE, 'Answers to the questions applicants ask us most.', 'phase2', 'A Creators’ Studio session', cells=((2,1,'b'),(0,2,'y'))),
                        s_faq(h=False), FINAL()]), og='phase2'),
+        'apply.html': page('/apply', 'Apply for Cohort 1 | Creators’ Studio by Ramanaidu',
+            'The Creators’ Studio cohort in short, and the application: 12 weeks at Ramanaidu Studios, Hyderabad. Free to apply by 31 January 2027.',
+            s_apply_page(), og='editing'),
         'privacy.html': page('/privacy', 'Privacy Policy | Creators’ Studio by Ramanaidu',
             'What personal data Creators’ Studio by Ramanaidu collects, how we use it, and your rights.',
             '\n'.join([phero('Privacy Policy', 'Privacy Policy.', f'What we collect, why we collect it, and your choices. Last updated {UPDATED}.', 'campus-front', 'Ramanaidu Studios campus', cells=((1,1,'g'),(0,3,'y'))),
